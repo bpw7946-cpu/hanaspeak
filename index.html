@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HanaSpeak" />
-<link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json" />
   <title>HanaSpeak — 日文口說反射訓練</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -18,9 +18,7 @@
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
-    .jp-font {
-      font-family: 'Noto Sans JP', 'Noto Sans TC', sans-serif;
-    }
+    .jp-font { font-family: 'Noto Sans JP', 'Noto Sans TC', sans-serif; }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes pulse-ring {
@@ -61,18 +59,18 @@
           <span>🎯</span>
           <span id="today-count" class="font-bold text-emerald-400">0</span>
         </div>
-        <button id="btn-open-settings" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200" title="設定 API Key 與語速">
-          ⚙️
-        </button>
+        <button id="btn-open-settings" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200" title="設定 API Key 與語速">⚙️</button>
       </div>
     </div>
 
-    <!-- Mode Tabs -->
-    <div class="max-w-2xl mx-auto px-4 pb-2 flex gap-1.5 text-xs">
-      <button data-tab="drill" class="tab-btn flex-1 py-1.5 rounded-lg font-medium bg-rose-500 text-white transition">句庫練習</button>
-      <button data-tab="quiz" class="tab-btn flex-1 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">隨機盲測</button>
-      <button data-tab="favorites" class="tab-btn flex-1 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">收藏夾 (<span id="fav-count">0</span>)</button>
-      <button data-tab="ai" class="tab-btn flex-1 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">✨ AI 生成</button>
+    <!-- Mode Tabs (scrollable for mobile) -->
+    <div class="max-w-2xl mx-auto px-4 pb-2 flex gap-1.5 text-xs overflow-x-auto hide-scrollbar">
+      <button data-tab="drill" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg font-medium bg-rose-500 text-white transition">句庫</button>
+      <button data-tab="vocab" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">單字 (<span id="vocab-count">0</span>)</button>
+      <button data-tab="tags" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🏷️ 標籤</button>
+      <button data-tab="quiz" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">盲測</button>
+      <button data-tab="favorites" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">收藏 (<span id="fav-count">0</span>)</button>
+      <button data-tab="ai" class="tab-btn shrink-0 px-3 py-1.5 rounded-lg font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">✨ AI 生成</button>
     </div>
   </header>
 
@@ -81,10 +79,8 @@
 
     <!-- VIEW 1: DRILL (句庫練習) -->
     <section id="view-drill">
-      <!-- Category Pills -->
       <div id="category-bar" class="flex gap-2 overflow-x-auto hide-scrollbar pb-3 mb-2"></div>
 
-      <!-- Display Toggles -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white p-2.5 rounded-xl border border-slate-200 shadow-sm text-xs">
         <div class="flex items-center gap-1.5 flex-wrap">
           <button id="toggle-kana" class="px-2.5 py-1 rounded-md border border-slate-300 bg-slate-100 text-slate-700 font-medium">隱假名</button>
@@ -98,11 +94,28 @@
         </div>
       </div>
 
-      <!-- Cards Container -->
       <div id="cards-container" class="space-y-4"></div>
     </section>
 
-    <!-- VIEW 2: QUIZ (隨機盲測) -->
+    <!-- VIEW 2: VOCAB (單字與變形練習) -->
+    <section id="view-vocab" class="hidden">
+      <div class="flex items-center justify-between mb-3">
+        <p class="text-xs text-slate-500">點擊任一變形或例句，即可聽發音並開口跟讀。</p>
+        <button onclick="switchTab('ai'); selectAiMode('word');" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500 text-white shadow-sm hover:bg-rose-600">+ AI 新增單字</button>
+      </div>
+      <div id="vocab-container" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 3: TAGS (標籤分類重複練習) -->
+    <section id="view-tags" class="hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mb-4">
+        <p class="text-xs text-slate-500 mb-2">選擇標籤，集中重複練習該標籤下的所有句子與單字：</p>
+        <div id="tags-filter-bar" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div id="tags-content-container" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 4: QUIZ (隨機盲測) -->
     <section id="view-quiz" class="hidden">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center">
         <div class="flex items-center justify-between text-xs text-slate-500 mb-4">
@@ -114,11 +127,8 @@
         <h2 id="quiz-prompt-zh" class="text-xl font-bold text-slate-900 mb-2">題目載入中...</h2>
         <p id="quiz-hint" class="text-xs text-rose-600 font-medium mb-6"></p>
 
-        <!-- Countdown / Mic -->
         <div class="flex flex-col items-center gap-3 mb-5">
-          <button id="btn-quiz-mic" class="relative w-16 h-16 rounded-full bg-rose-500 text-white flex items-center justify-center text-2xl shadow-lg hover:bg-rose-600 transition">
-            🎙️
-          </button>
+          <button id="btn-quiz-mic" class="relative w-16 h-16 rounded-full bg-rose-500 text-white flex items-center justify-center text-2xl shadow-lg hover:bg-rose-600 transition">🎙️</button>
           <p id="quiz-transcript" class="text-sm text-slate-600 min-h-[20px] jp-font"></p>
         </div>
 
@@ -130,41 +140,70 @@
       </div>
     </section>
 
-    <!-- VIEW 3: FAVORITES (難句收藏夾) -->
+    <!-- VIEW 5: FAVORITES (難句收藏夾) -->
     <section id="view-favorites" class="hidden">
-      <div class="mb-3 flex items-center justify-between">
+      <div class="mb-3">
         <p class="text-sm text-slate-600">專門集中複習容易卡住的句子：</p>
       </div>
       <div id="favorites-container" class="space-y-4"></div>
     </section>
 
-    <!-- VIEW 4: AI GENERATOR (AI 自訂情境) -->
+    <!-- VIEW 6: AI GENERATOR (AI 情境 / 指定單字 / 隨機單字) -->
     <section id="view-ai" class="hidden">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-        <h2 class="text-base font-bold text-slate-900 mb-1">✨ AI 自訂情境句庫生成</h2>
-        <p class="text-xs text-slate-500 mb-4">輸入你想練習的情境（例如：在日本買演唱會週邊、看醫生、跟同事約吃飯、搭計程車），系統會自動生成 3 組高頻句與「丁寧語／自然口語／簡短版」3 種說法，並直接存進你的句庫。</p>
+        <h2 class="text-base font-bold text-slate-900 mb-3">✨ AI 練習生成器</h2>
 
-        <div class="space-y-3">
+        <!-- AI Mode Switcher -->
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl mb-4 text-xs">
+          <button data-aimode="random" class="ai-mode-btn py-2 rounded-lg font-bold bg-white text-slate-900 shadow-sm">🎲 隨機單字</button>
+          <button data-aimode="word" class="ai-mode-btn py-2 rounded-lg font-medium text-slate-600">📖 指定單字</button>
+          <button data-aimode="topic" class="ai-mode-btn py-2 rounded-lg font-medium text-slate-600">💬 情境句庫</button>
+        </div>
+
+        <!-- Difficulty -->
+        <div class="mb-3">
+          <label class="block text-xs font-medium text-slate-700 mb-1">難度等級</label>
+          <select id="ai-level-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="N5-N4（簡單常用、旅遊日常）">N5–N4（簡單常用、旅遊日常）</option>
+            <option value="N3（自然日常會話）">N3（自然日常會話）</option>
+            <option value="N2-N1（道地口語、職場進階）">N2–N1（道地口語、職場進階）</option>
+          </select>
+        </div>
+
+        <!-- Mode: Random Word -->
+        <div id="ai-panel-random" class="space-y-3">
+          <p class="text-xs text-slate-500">AI 會自動隨機挑選一個符合難度的實用日文單字，並產生<strong>各種變形（ます/て/た/ない等）</strong>與<strong>3 句常用例句</strong>，直接加入「單字」分頁。</p>
+          <button id="btn-ai-random-word" class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow transition">
+            🎲 AI 隨機生成單字練習
+          </button>
+        </div>
+
+        <!-- Mode: Specific Word -->
+        <div id="ai-panel-word" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">輸入你想練習的日文單字</label>
+            <input id="ai-word-input" type="text" placeholder="例如：飲む、買う、眠い、行く..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+          <button id="btn-ai-spec-word" class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow transition">
+            📖 產生此單字的變形與例句
+          </button>
+        </div>
+
+        <!-- Mode: Topic Sentences -->
+        <div id="ai-panel-topic" class="hidden space-y-3">
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">想練習的情境主題</label>
             <input id="ai-topic-input" type="text" placeholder="例如：買週邊排隊、問路、退稅..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500" />
           </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-700 mb-1">難度等級</label>
-            <select id="ai-level-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="N5-N4（簡單常用、旅遊日常）">N5–N4（簡單常用、旅遊日常）</option>
-              <option value="N3（自然日常會話）">N3（自然日常會話）</option>
-              <option value="N2-N1（道地口語、職場進階）">N2–N1（道地口語、職場進階）</option>
-            </select>
-          </div>
           <button id="btn-ai-generate" class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow transition">
-            🚀 生成專屬句庫
+            💬 生成專屬情境句庫
           </button>
-          <p id="ai-status" class="text-xs text-center text-slate-500 min-h-[18px]"></p>
         </div>
 
+        <p id="ai-status" class="text-xs text-center text-slate-500 min-h-[20px] mt-3"></p>
+
         <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
-          💡 使用此功能需先點右上角 <strong>⚙️ 設定</strong> 填入你自己的 <strong>Gemini API Key</strong>（金鑰只會保存在你的手機/瀏覽器本機，不會上傳到任何伺服器）。
+          💡 使用 AI 生成功能需先點右上角 <strong>⚙️ 設定</strong> 填入你自己的 <strong>Gemini API Key</strong>（金鑰只保存在本機）。
         </div>
       </div>
     </section>
@@ -185,21 +224,13 @@
       <div id="modal-romaji" class="text-xs text-slate-400 mb-2"></div>
       <div id="modal-note" class="text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-600 mb-4"></div>
 
-      <!-- Playback Controls -->
       <div class="grid grid-cols-2 gap-2.5 mb-5">
-        <button id="btn-modal-play" class="py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 flex items-center justify-center gap-1.5">
-          🔊 聽發音
-        </button>
-        <button id="btn-modal-loop" class="py-2.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm hover:bg-slate-200 flex items-center justify-center gap-1.5">
-          🔁 連播 3 次
-        </button>
+        <button id="btn-modal-play" class="py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 flex items-center justify-center gap-1.5">🔊 聽發音</button>
+        <button id="btn-modal-loop" class="py-2.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm hover:bg-slate-200 flex items-center justify-center gap-1.5">🔁 連播 3 次</button>
       </div>
 
-      <!-- Mic / Evaluation Area -->
       <div class="border-t border-slate-100 pt-4 text-center">
-        <button id="btn-modal-mic" class="relative mx-auto w-20 h-20 rounded-full bg-rose-500 text-white flex items-center justify-center text-3xl shadow-lg hover:bg-rose-600 transition mb-2">
-          🎙️
-        </button>
+        <button id="btn-modal-mic" class="relative mx-auto w-20 h-20 rounded-full bg-rose-500 text-white flex items-center justify-center text-3xl shadow-lg hover:bg-rose-600 transition mb-2">🎙️</button>
         <p id="modal-mic-status" class="text-xs text-slate-500 mb-3">點擊麥克風開口跟著唸</p>
 
         <div id="modal-eval-box" class="hidden bg-slate-50 rounded-2xl p-3 border border-slate-200 mb-3 text-left">
@@ -214,6 +245,22 @@
         <button id="btn-modal-manual" class="w-full py-2.5 rounded-xl border-2 border-emerald-500 text-emerald-700 font-bold text-sm hover:bg-emerald-50 transition">
           ✅ 我已唸順一次（進度 +1）
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tag Editor Modal -->
+  <div id="tag-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base">🏷️ 管理標籤</h3>
+        <button id="btn-close-tag-modal" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+      <p id="tag-modal-target-title" class="text-xs text-slate-500 mb-3"></p>
+      <div id="tag-modal-list" class="flex flex-wrap gap-2 mb-4"></div>
+      <div class="flex gap-2">
+        <input id="input-new-tag" type="text" placeholder="輸入新標籤（如：容易念錯）" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        <button id="btn-add-custom-tag" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-bold">新增</button>
       </div>
     </div>
   </div>
@@ -240,7 +287,7 @@
   </div>
 
   <script>
-    // ======= 豐富內建句庫 =======
+    // ======= 預設句庫 =======
     const DEFAULT_DATA = [
       {
         id: "izakaya", name: "居酒屋點餐", icon: "🍺",
@@ -394,32 +441,89 @@
       }
     ];
 
-    // ======= 狀態管理 =======
+    // ======= 預設單字庫（含變形與例句） =======
+    const DEFAULT_VOCAB = [
+      {
+        id: "v_taberu", word: "食べる", kana: "たべる", romaji: "taberu", meaning: "吃", pos: "一段動詞 (第二類)",
+        forms: [
+          { label: "ます形 (禮貌)", jp: "食べます", kana: "たべます", note: "肯定現在／未來" },
+          { label: "て形 (連接/請求)", jp: "食べて", kana: "たべて", note: "接 ください＝請吃" },
+          { label: "た形 (過去)", jp: "食べた", kana: "たべた", note: "吃過了／剛吃了" },
+          { label: "ない形 (否定)", jp: "食べない", kana: "たべない", note: "不吃" },
+          { label: "たい形 (想做)", jp: "食べたい", kana: "たべたい", note: "想吃" },
+          { label: "可能形 (能做)", jp: "食べられる", kana: "たべられる", note: "口語常簡稱 食べれる" }
+        ],
+        examples: [
+          { type: "例句 1", jp: "これ、食べてみてください。", kana: "これ、たべてみてください。", zh: "請吃吃看這個。" },
+          { type: "例句 2", jp: "ラーメンが食べたいです。", kana: "らーめんがたべたいです。", zh: "我想吃拉麵。" },
+          { type: "例句 3", jp: "もう食べましたか？", kana: "もうたべましたか？", zh: "你已經吃過了嗎？" }
+        ]
+      },
+      {
+        id: "v_iku", word: "行く", kana: "いく", romaji: "iku", meaning: "去", pos: "五段動詞 (特殊て形)",
+        forms: [
+          { label: "ます形 (禮貌)", jp: "行きます", kana: "いきます", note: "要去" },
+          { label: "て形 (特殊音便)", jp: "行って", kana: "いって", note: "注意不是 いいて！" },
+          { label: "た形 (過去)", jp: "行った", kana: "いった", note: "去了" },
+          { label: "ない形 (否定)", jp: "行かない", kana: "いかない", note: "不去" },
+          { label: "たい形 (想做)", jp: "行きたい", kana: "いきたい", note: "想去" },
+          { label: "可能形 (能做)", jp: "行ける", kana: "いける", note: "能去／去得了" }
+        ],
+        examples: [
+          { type: "例句 1", jp: "日本に行きたいです。", kana: "にほんにいきたいです。", zh: "我想去日本。" },
+          { type: "例句 2", jp: "明日、行けますか？", kana: "あした、いけますか？", zh: "明天你能去嗎？" },
+          { type: "例句 3", jp: "ちょっとコンビニに行ってきます。", kana: "ちょっとこんびににいってきます。", zh: "我去一下便利商店。" }
+        ]
+      },
+      {
+        id: "v_takai", word: "高い", kana: "たかい", romaji: "takai", meaning: "高／貴", pos: "い形容詞",
+        forms: [
+          { label: "禮貌肯定", jp: "高いです", kana: "たかいです", note: "很高／很貴" },
+          { label: "否定", jp: "高くない", kana: "たかくない", note: "不貴／不高" },
+          { label: "過去肯定", jp: "高かった", kana: "たかかった", note: "之前很貴" },
+          { label: "て形 (連接)", jp: "高くて", kana: "たかくて", note: "又貴又…" },
+          { label: "副詞化", jp: "高く", kana: "たかく", note: "接動詞（如 高く飛ぶ）" }
+        ],
+        examples: [
+          { type: "例句 1", jp: "ちょっと高いですね。", kana: "ちょっとたかいですね。", zh: "有點貴呢。" },
+          { type: "例句 2", jp: "思ったより高くなかったです。", kana: "おもったよりたかくなかったです。", zh: "沒有想像中那麼貴。" }
+        ]
+      }
+    ];
+
+    // ======= 狀態管理（沿用原本 Storage Key 保留舊進度） =======
     const STORAGE_KEY = 'hanaspeak_v2_data';
+    const VOCAB_KEY = 'hanaspeak_v3_vocab';
     const STATE_KEY = 'hanaspeak_v2_state';
 
     let categories = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || DEFAULT_DATA;
+    let vocabList = JSON.parse(localStorage.getItem(VOCAB_KEY) || 'null') || DEFAULT_VOCAB;
     let state = JSON.parse(localStorage.getItem(STATE_KEY) || 'null') || {
-      progress: {},     // { "iz1_0": 2 }
-      favorites: [],    // [ "iz1", "kb1" ]
+      progress: {},
+      favorites: [],
       streak: 0,
       lastDate: null,
       todayCount: 0,
       apiKey: '',
       speechRate: 0.95
     };
+    if (!state.tags) state.tags = ['易忘', '動詞變化', '旅遊必備'];
+    if (!state.itemTags) state.itemTags = {}; // { "iz1": ["旅遊必備"], "v_taberu": ["動詞變化"] }
 
     let activeTab = 'drill';
     let activeCategoryId = categories[0]?.id || 'izakaya';
+    let activeTagFilter = state.tags[0] || '';
     let hideKana = false;
     let hideZh = false;
     let showRomaji = false;
     let currentModalTarget = null;
     let currentQuizItem = null;
+    let currentTagTargetId = null;
     let loopTimer = null;
 
     function saveAll() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(categories));
+      localStorage.setItem(VOCAB_KEY, JSON.stringify(vocabList));
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
       updateStatsUI();
     }
@@ -428,11 +532,7 @@
       const today = new Date().toISOString().slice(0, 10);
       if (state.lastDate !== today) {
         const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        if (state.lastDate === yesterday) {
-          state.streak += 1;
-        } else {
-          state.streak = 1;
-        }
+        state.streak = (state.lastDate === yesterday) ? state.streak + 1 : 1;
         state.lastDate = today;
         state.todayCount = 0;
       }
@@ -444,9 +544,10 @@
       document.getElementById('streak-count').textContent = state.streak;
       document.getElementById('today-count').textContent = state.todayCount;
       document.getElementById('fav-count').textContent = state.favorites.length;
+      document.getElementById('vocab-count').textContent = vocabList.length;
     }
 
-    // ======= 語音朗讀 (TTS) =======
+    // ======= 語音 (TTS / STT) =======
     function speakJP(text, onEnd) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -466,14 +567,11 @@
       function next() {
         if (count >= times) return;
         count++;
-        speakJP(text, () => {
-          if (count < times) loopTimer = setTimeout(next, 600);
-        });
+        speakJP(text, () => { if (count < times) loopTimer = setTimeout(next, 600); });
       }
       next();
     }
 
-    // ======= 語音辨識 (STT) =======
     function startSpeechRecognition(onResult, onStart, onEnd, onError) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
@@ -485,10 +583,7 @@
       rec.interimResults = false;
       rec.maxAlternatives = 1;
       rec.onstart = () => onStart && onStart();
-      rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        onResult && onResult(transcript);
-      };
+      rec.onresult = (e) => onResult && onResult(e.results[0][0].transcript);
       rec.onerror = (e) => onError && onError(e);
       rec.onend = () => onEnd && onEnd();
       rec.start();
@@ -496,31 +591,85 @@
 
     function calcSimilarity(a, b) {
       const clean = s => s.replace(/[、。！？\s〜～,.!?]/g, '');
-      const s1 = clean(a);
-      const s2 = clean(b);
+      const s1 = clean(a), s2 = clean(b);
       if (!s1 || !s2) return 0;
       if (s1 === s2) return 100;
       let match = 0;
       const used = {};
       for (let ch of s1) {
         const idx = s2.indexOf(ch);
-        if (idx !== -1 && !used[idx]) {
-          match++;
-          used[idx] = true;
-        }
+        if (idx !== -1 && !used[idx]) { match++; used[idx] = true; }
       }
       return Math.min(100, Math.round((match / Math.max(s1.length, s2.length)) * 100));
     }
 
-    // ======= 渲染函式 =======
+    // ======= 標籤工具 =======
+    window.openTagModal = function(itemId, title) {
+      currentTagTargetId = itemId;
+      document.getElementById('tag-modal-target-title').textContent = `為「${title}」加上標籤：`;
+      renderTagModalList();
+      document.getElementById('tag-modal').classList.remove('hidden');
+    };
+
+    function renderTagModalList() {
+      const assigned = state.itemTags[currentTagTargetId] || [];
+      const list = document.getElementById('tag-modal-list');
+      list.innerHTML = state.tags.map(t => {
+        const active = assigned.includes(t);
+        return `<button onclick="toggleItemTag('${t.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+          active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-100 text-slate-700 border-slate-200'
+        }">${active ? '✓ ' : '+ '}${t}</button>`;
+      }).join('');
+    }
+
+    window.toggleItemTag = function(tag) {
+      if (!currentTagTargetId) return;
+      if (!state.itemTags[currentTagTargetId]) state.itemTags[currentTagTargetId] = [];
+      const arr = state.itemTags[currentTagTargetId];
+      const idx = arr.indexOf(tag);
+      if (idx === -1) arr.push(tag);
+      else arr.splice(idx, 1);
+      saveAll();
+      renderTagModalList();
+      if (activeTab === 'drill') renderCards();
+      if (activeTab === 'vocab') renderVocab();
+      if (activeTab === 'tags') renderTagsView();
+      if (activeTab === 'favorites') renderFavorites();
+    };
+
+    document.getElementById('btn-add-custom-tag').onclick = () => {
+      const inp = document.getElementById('input-new-tag');
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!state.tags.includes(val)) state.tags.push(val);
+      if (currentTagTargetId) {
+        if (!state.itemTags[currentTagTargetId]) state.itemTags[currentTagTargetId] = [];
+        if (!state.itemTags[currentTagTargetId].includes(val)) state.itemTags[currentTagTargetId].push(val);
+      }
+      inp.value = '';
+      saveAll();
+      renderTagModalList();
+      if (activeTab === 'drill') renderCards();
+      if (activeTab === 'vocab') renderVocab();
+      if (activeTab === 'tags') renderTagsView();
+    };
+    document.getElementById('btn-close-tag-modal').onclick = () => {
+      document.getElementById('tag-modal').classList.add('hidden');
+    };
+
+    function renderTagBadges(itemId) {
+      const tags = state.itemTags[itemId] || [];
+      if (!tags.length) return '';
+      return `<div class="flex flex-wrap gap-1 mt-1.5">${tags.map(t => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">#${t}</span>`).join('')}</div>`;
+    }
+
+    // ======= 渲染：句庫卡片 =======
     function renderCategoryBar() {
       const bar = document.getElementById('category-bar');
       bar.innerHTML = categories.map(cat => {
         const active = cat.id === activeCategoryId;
         return `<button onclick="selectCategory('${cat.id}')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition shadow-sm border ${
-          active
-            ? 'bg-slate-900 text-white border-slate-900'
-            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+          active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
         }">${cat.icon} ${cat.name}</button>`;
       }).join('');
     }
@@ -532,7 +681,7 @@
         const prog = Math.min(3, state.progress[key] || 0);
         const badgeColor = v.type === '丁寧語' ? 'bg-blue-50 text-blue-700' : (v.type === '自然口語' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700');
         return `
-          <div onclick="openDrillModal('${item.id}', ${idx})" class="p-3 rounded-xl border border-slate-100 hover:border-rose-300 bg-slate-50/70 hover:bg-white transition cursor-pointer">
+          <div onclick="openDrillModalCustom('${key}', '${v.type}', '${item.zh.replace(/'/g, "\\'")}', '${v.jp.replace(/'/g, "\\'")}', '${(v.kana||'').replace(/'/g, "\\'")}', '${(v.romaji||'').replace(/'/g, "\\'")}', '${(v.note||'').replace(/'/g, "\\'")}')" class="p-3 rounded-xl border border-slate-100 hover:border-rose-300 bg-slate-50/70 hover:bg-white transition cursor-pointer">
             <div class="flex items-center justify-between mb-1">
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeColor}">${v.type}</span>
               <span class="text-[11px] font-bold ${prog >= 3 ? 'text-emerald-600' : 'text-slate-400'}">${prog >= 3 ? '✓ 已熟練' : `練習 ${prog}/3`}</span>
@@ -543,7 +692,7 @@
                 ${hideKana ? '' : `<p class="text-xs text-rose-600 jp-font mt-0.5">${v.kana}</p>`}
                 ${showRomaji ? `<p class="text-[11px] text-slate-400 mt-0.5">${v.romaji}</p>` : ''}
               </div>
-              <button onclick="event.stopPropagation(); speakJP('${v.jp.replace(/'/g, "\\'")}')" class="shrink-0 w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-sm hover:bg-slate-100 shadow-sm" title="聽發音">🔊</button>
+              <button onclick="event.stopPropagation(); speakJP('${v.jp.replace(/'/g, "\\'")}')" class="shrink-0 w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-sm hover:bg-slate-100 shadow-sm">🔊</button>
             </div>
           </div>
         `;
@@ -555,10 +704,12 @@
             <div>
               <h3 class="text-base font-bold text-slate-900 ${hideZh ? 'blur-sm select-none hover:blur-none transition' : ''}">${item.zh}</h3>
               <p class="text-xs text-slate-500 mt-0.5">${item.hint || ''}</p>
+              ${renderTagBadges(item.id)}
             </div>
-            <button onclick="toggleFavorite('${item.id}')" class="text-xl leading-none p-1" title="加入難句收藏">
-              ${isFav ? '⭐' : '☆'}
-            </button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="openTagModal('${item.id}', '${item.zh.replace(/'/g, "\\'")}')" class="text-xs px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600 font-bold" title="管理標籤">🏷️+</button>
+              <button onclick="toggleFavorite('${item.id}')" class="text-xl leading-none p-1" title="加入收藏">${isFav ? '⭐' : '☆'}</button>
+            </div>
           </div>
           <div class="space-y-2">${variantsHTML}</div>
         </article>
@@ -567,57 +718,132 @@
 
     function renderCards() {
       const cat = categories.find(c => c.id === activeCategoryId) || categories[0];
-      const container = document.getElementById('cards-container');
-      container.innerHTML = cat.items.map(buildCardHTML).join('');
+      document.getElementById('cards-container').innerHTML = cat.items.map(buildCardHTML).join('');
     }
 
-    function renderFavorites() {
-      const allItems = categories.flatMap(c => c.items);
-      const favItems = allItems.filter(it => state.favorites.includes(it.id));
-      const container = document.getElementById('favorites-container');
-      if (favItems.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">還沒有收藏的難句喔！在句庫點擊右上角 ☆ 即可加入。</div>`;
+    // ======= 渲染：單字與變形卡片 =======
+    function buildVocabCardHTML(v) {
+      const formsHTML = (v.forms || []).map((f, idx) => {
+        const key = `${v.id}_f${idx}`;
+        const prog = Math.min(3, state.progress[key] || 0);
+        return `
+          <div onclick="openDrillModalCustom('${key}', '${f.label.replace(/'/g, "\\'")}', '${v.word}（${v.meaning}）的 ${f.label}', '${f.jp.replace(/'/g, "\\'")}', '${(f.kana||'').replace(/'/g, "\\'")}', '', '${(f.note||'').replace(/'/g, "\\'")}')" class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-rose-300 cursor-pointer transition flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold text-indigo-600">${f.label}</div>
+              <div class="text-sm font-bold text-slate-900 jp-font">${f.jp} <span class="text-xs font-normal text-rose-600">(${f.kana})</span></div>
+              ${f.note ? `<div class="text-[10px] text-slate-500">${f.note}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[10px] font-bold ${prog >= 3 ? 'text-emerald-600' : 'text-slate-400'}">${prog}/3</span>
+              <button onclick="event.stopPropagation(); speakJP('${f.jp.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-full bg-white border border-slate-200 text-xs">🔊</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const exHTML = (v.examples || []).map((ex, idx) => {
+        const key = `${v.id}_e${idx}`;
+        const prog = Math.min(3, state.progress[key] || 0);
+        return `
+          <div onclick="openDrillModalCustom('${key}', '${ex.type}', '${ex.zh.replace(/'/g, "\\'")}', '${ex.jp.replace(/'/g, "\\'")}', '${(ex.kana||'').replace(/'/g, "\\'")}', '', '單字 ${v.word} 例句')" class="p-2.5 rounded-xl bg-rose-50/40 border border-rose-100 hover:border-rose-300 cursor-pointer transition flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-slate-900 jp-font">${ex.jp}</p>
+              <p class="text-xs text-rose-600 jp-font">${ex.kana}</p>
+              <p class="text-xs text-slate-600 mt-0.5">${ex.zh}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[10px] font-bold ${prog >= 3 ? 'text-emerald-600' : 'text-slate-400'}">${prog}/3</span>
+              <button onclick="event.stopPropagation(); speakJP('${ex.jp.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-full bg-white border border-slate-200 text-xs">🔊</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <div class="flex items-baseline gap-2">
+                <h3 class="text-xl font-bold text-slate-900 jp-font">${v.word}</h3>
+                <span class="text-sm text-rose-600 jp-font">${v.kana}</span>
+                <button onclick="speakJP('${v.word.replace(/'/g, "\\'")}')" class="text-sm">🔊</button>
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5"><strong>${v.meaning}</strong> · <span class="text-slate-400">${v.pos || ''}</span></p>
+              ${renderTagBadges(v.id)}
+            </div>
+            <button onclick="openTagModal('${v.id}', '${v.word}')" class="text-xs px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600 font-bold">🏷️+</button>
+          </div>
+          <div class="mb-3">
+            <h4 class="text-[11px] font-bold text-slate-400 uppercase mb-1.5">常見變形（點擊可練習）</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${formsHTML}</div>
+          </div>
+          <div>
+            <h4 class="text-[11px] font-bold text-slate-400 uppercase mb-1.5">常用例句</h4>
+            <div class="space-y-1.5">${exHTML}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderVocab() {
+      document.getElementById('vocab-container').innerHTML = vocabList.map(buildVocabCardHTML).join('');
+    }
+
+    // ======= 渲染：標籤分頁 =======
+    function renderTagsView() {
+      const bar = document.getElementById('tags-filter-bar');
+      if (!activeTagFilter || !state.tags.includes(activeTagFilter)) activeTagFilter = state.tags[0] || '';
+      bar.innerHTML = state.tags.map(t => {
+        const active = t === activeTagFilter;
+        const count = Object.values(state.itemTags).filter(arr => arr.includes(t)).length;
+        return `<button onclick="selectTagFilter('${t.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+          active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-700 border-slate-200'
+        }">#${t} (${count})</button>`;
+      }).join('');
+
+      const container = document.getElementById('tags-content-container');
+      const matchedSentences = categories.flatMap(c => c.items).filter(it => (state.itemTags[it.id] || []).includes(activeTagFilter));
+      const matchedVocab = vocabList.filter(v => (state.itemTags[v.id] || []).includes(activeTagFilter));
+
+      if (!matchedSentences.length && !matchedVocab.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">「#${activeTagFilter}」目前還沒有項目。<br/>在句子或單字右上角點擊 <strong>🏷️+</strong> 即可加入！</div>`;
         return;
       }
-      container.innerHTML = favItems.map(buildCardHTML).join('');
+      container.innerHTML = matchedVocab.map(buildVocabCardHTML).join('') + matchedSentences.map(buildCardHTML).join('');
     }
 
-    function findItemById(id) {
-      for (const c of categories) {
-        const found = c.items.find(it => it.id === id);
-        if (found) return { item: found, cat: c };
-      }
-      return null;
-    }
-
-    window.selectCategory = function(id) {
-      activeCategoryId = id;
-      renderCategoryBar();
-      renderCards();
+    window.selectTagFilter = function(t) {
+      activeTagFilter = t;
+      renderTagsView();
     };
 
+    function renderFavorites() {
+      const favItems = categories.flatMap(c => c.items).filter(it => state.favorites.includes(it.id));
+      const container = document.getElementById('favorites-container');
+      container.innerHTML = favItems.length
+        ? favItems.map(buildCardHTML).join('')
+        : `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">還沒有收藏的難句喔！在句庫點擊右上角 ☆ 即可加入。</div>`;
+    }
+
+    window.selectCategory = function(id) { activeCategoryId = id; renderCategoryBar(); renderCards(); };
     window.toggleFavorite = function(id) {
       const idx = state.favorites.indexOf(id);
-      if (idx === -1) state.favorites.push(id);
-      else state.favorites.splice(idx, 1);
+      if (idx === -1) state.favorites.push(id); else state.favorites.splice(idx, 1);
       saveAll();
       if (activeTab === 'drill') renderCards();
       if (activeTab === 'favorites') renderFavorites();
+      if (activeTab === 'tags') renderTagsView();
     };
 
-    // ======= Modal 互動 =======
-    window.openDrillModal = function(itemId, varIdx) {
-      const res = findItemById(itemId);
-      if (!res) return;
-      const v = res.item.variants[varIdx];
-      currentModalTarget = { itemId, varIdx, v, item: res.item };
-
-      document.getElementById('modal-variant-badge').textContent = v.type;
-      document.getElementById('modal-zh').textContent = res.item.zh;
-      document.getElementById('modal-jp').textContent = v.jp;
-      document.getElementById('modal-kana').textContent = v.kana;
-      document.getElementById('modal-romaji').textContent = v.romaji;
-      document.getElementById('modal-note').textContent = '💡 ' + (v.note || '反覆跟讀到不用思考就能講出來。');
+    // ======= 通用跟讀 Modal =======
+    window.openDrillModalCustom = function(progressKey, badge, zh, jp, kana, romaji, note) {
+      currentModalTarget = { progressKey, jp };
+      document.getElementById('modal-variant-badge').textContent = badge;
+      document.getElementById('modal-zh').textContent = zh;
+      document.getElementById('modal-jp').textContent = jp;
+      document.getElementById('modal-kana').textContent = kana;
+      document.getElementById('modal-romaji').textContent = romaji;
+      document.getElementById('modal-note').textContent = '💡 ' + (note || '反覆跟讀到不用思考就能講出來。');
       document.getElementById('modal-eval-box').classList.add('hidden');
       document.getElementById('modal-mic-status').textContent = '點擊麥克風開口跟著唸';
       document.getElementById('drill-modal').classList.remove('hidden');
@@ -628,14 +854,17 @@
       clearTimeout(loopTimer);
       document.getElementById('drill-modal').classList.add('hidden');
     };
+    document.getElementById('btn-modal-play').onclick = () => currentModalTarget && speakJP(currentModalTarget.jp);
+    document.getElementById('btn-modal-loop').onclick = () => currentModalTarget && loopSpeak(currentModalTarget.jp, 3);
 
-    document.getElementById('btn-modal-play').onclick = () => {
-      if (currentModalTarget) speakJP(currentModalTarget.v.jp);
-    };
-
-    document.getElementById('btn-modal-loop').onclick = () => {
-      if (currentModalTarget) loopSpeak(currentModalTarget.v.jp, 3);
-    };
+    function incrementProgressKey(key) {
+      state.progress[key] = (state.progress[key] || 0) + 1;
+      recordPractice();
+      if (activeTab === 'drill') renderCards();
+      if (activeTab === 'vocab') renderVocab();
+      if (activeTab === 'tags') renderTagsView();
+      if (activeTab === 'favorites') renderFavorites();
+    }
 
     document.getElementById('btn-modal-mic').onclick = () => {
       if (!currentModalTarget) return;
@@ -643,15 +872,15 @@
       const status = document.getElementById('modal-mic-status');
       startSpeechRecognition(
         (transcript) => {
-          const score = calcSimilarity(transcript, currentModalTarget.v.jp);
+          const score = calcSimilarity(transcript, currentModalTarget.jp);
           document.getElementById('modal-eval-box').classList.remove('hidden');
           document.getElementById('modal-recognized').textContent = transcript;
           const scoreEl = document.getElementById('modal-score');
           scoreEl.textContent = `相似度 ${score}%`;
           if (score >= 70) {
             scoreEl.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
-            document.getElementById('modal-feedback').textContent = '太棒了！發音非常準確，已自動幫你進度 +1！';
-            incrementProgress(currentModalTarget.itemId, currentModalTarget.varIdx);
+            document.getElementById('modal-feedback').textContent = '太棒了！發音非常準確，已自動進度 +1！';
+            incrementProgressKey(currentModalTarget.progressKey);
           } else {
             scoreEl.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700';
             document.getElementById('modal-feedback').textContent = '很接近囉！可以再聽一次發音，放慢速度跟著唸看看。';
@@ -663,24 +892,16 @@
       );
     };
 
-    function incrementProgress(itemId, varIdx) {
-      const key = `${itemId}_${varIdx}`;
-      state.progress[key] = (state.progress[key] || 0) + 1;
-      recordPractice();
-      renderCards();
-      if (activeTab === 'favorites') renderFavorites();
-    }
-
     document.getElementById('btn-modal-manual').onclick = () => {
       if (!currentModalTarget) return;
-      incrementProgress(currentModalTarget.itemId, currentModalTarget.varIdx);
+      incrementProgressKey(currentModalTarget.progressKey);
       const btn = document.getElementById('btn-modal-manual');
-      const oldText = btn.textContent;
+      const old = btn.textContent;
       btn.textContent = '🎉 已紀錄 +1！';
-      setTimeout(() => { btn.textContent = oldText; }, 900);
+      setTimeout(() => btn.textContent = old, 900);
     };
 
-    // ======= 隨機盲測 (Quiz) =======
+    // ======= 盲測 =======
     function loadNextQuiz() {
       const pool = categories.flatMap(c => c.items.map(item => ({ item, cat: c })));
       if (!pool.length) return;
@@ -692,63 +913,120 @@
       document.getElementById('quiz-transcript').textContent = '';
       document.getElementById('quiz-answer-box').classList.add('hidden');
     }
-
     document.getElementById('btn-quiz-next').onclick = loadNextQuiz;
     document.getElementById('btn-quiz-reveal').onclick = () => {
       if (!currentQuizItem) return;
       const box = document.getElementById('quiz-answer-box');
       box.innerHTML = currentQuizItem.item.variants.map(v => `
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-bold text-rose-600">${v.type}</span>
-            <p class="text-base font-bold text-slate-900 jp-font">${v.jp}</p>
-            <p class="text-xs text-slate-500 jp-font">${v.kana}</p>
-          </div>
+          <div><span class="text-[11px] font-bold text-rose-600">${v.type}</span><p class="text-base font-bold text-slate-900 jp-font">${v.jp}</p><p class="text-xs text-slate-500 jp-font">${v.kana}</p></div>
           <button onclick="speakJP('${v.jp.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-full bg-white border border-slate-200 shrink-0">🔊</button>
         </div>
       `).join('');
       box.classList.remove('hidden');
     };
-
     document.getElementById('btn-quiz-mic').onclick = () => {
       const btn = document.getElementById('btn-quiz-mic');
       const txt = document.getElementById('quiz-transcript');
       startSpeechRecognition(
-        (transcript) => {
-          txt.textContent = `你說的是：「${transcript}」`;
-          recordPractice();
-          document.getElementById('btn-quiz-reveal').click();
-        },
+        (t) => { txt.textContent = `你說的是：「${t}」`; recordPractice(); document.getElementById('btn-quiz-reveal').click(); },
         () => { btn.classList.add('recording-ring'); txt.textContent = '聆聽中...'; },
-        () => { btn.classList.remove('recording-ring'); },
+        () => btn.classList.remove('recording-ring'),
         () => { btn.classList.remove('recording-ring'); txt.textContent = '辨識失敗，請再試一次'; }
       );
     };
 
-    // ======= AI 生成功能 (Gemini API) =======
+    // ======= AI 生成功能（隨機單字／指定單字／情境句庫） =======
+    window.selectAiMode = function(mode) {
+      document.querySelectorAll('.ai-mode-btn').forEach(b => {
+        const active = b.dataset.aimode === mode;
+        b.className = `ai-mode-btn py-2 rounded-lg transition ${active ? 'font-bold bg-white text-slate-900 shadow-sm' : 'font-medium text-slate-600'}`;
+      });
+      ['random', 'word', 'topic'].forEach(m => {
+        document.getElementById(`ai-panel-${m}`).classList.toggle('hidden', m !== mode);
+      });
+    };
+    document.querySelectorAll('.ai-mode-btn').forEach(b => b.onclick = () => selectAiMode(b.dataset.aimode));
+
+    async function callGeminiJSON(prompt) {
+      if (!state.apiKey) {
+        document.getElementById('settings-modal').classList.remove('hidden');
+        throw new Error('請先填入 Gemini API Key');
+      }
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json" }
+        })
+      });
+      if (!res.ok) throw new Error('API 呼叫失敗，請確認 API Key 是否正確');
+      const data = await res.json();
+      return JSON.parse(data.candidates[0].content.parts[0].text);
+    }
+
+    async function generateVocabWord(targetWord) {
+      const level = document.getElementById('ai-level-select').value;
+      const status = document.getElementById('ai-status');
+      const existing = vocabList.map(v => v.word).join(', ');
+      status.textContent = targetWord ? `🤖 正在為「${targetWord}」產生變形與例句...` : '🎲 正在隨機挑選單字並產生變形與例句...';
+
+      const taskDesc = targetWord
+        ? `請針對日文單字「${targetWord}」（難度參考：${level}）產生完整的學習卡片。`
+        : `請隨機挑選 1 個非常實用、尚未出現在 [${existing}] 裡面的日文動詞或形容詞（難度：${level}），產生完整的學習卡片。`;
+
+      const prompt = `你是一位專業的日文老師。${taskDesc}
+請嚴格只回傳 JSON（不要加 markdown），格式如下：
+{
+  "word": "日文原形",
+  "kana": "純平假名",
+  "romaji": "羅馬拼音",
+  "meaning": "繁體中文意思",
+  "pos": "詞性（例如：五段動詞、一段動詞、い形容詞、な形容詞）",
+  "forms": [
+    { "label": "變形名稱（如 ます形/て形/た形/ない形/たい形/可能形）", "jp": "變形後寫法", "kana": "假名", "note": "簡短用法說明" }
+  ],
+  "examples": [
+    { "type": "例句 1", "jp": "自然實用日文例句", "kana": "純假名", "zh": "繁體中文翻譯" }
+  ]
+}
+請提供 5 個最常用的變形與 3 個口語常用例句。`;
+
+      try {
+        const parsed = await callGeminiJSON(prompt);
+        parsed.id = 'v_' + Date.now();
+        vocabList.unshift(parsed);
+        saveAll();
+        status.textContent = `🎉 已新增單字「${parsed.word}」！`;
+        document.getElementById('ai-word-input').value = '';
+        switchTab('vocab');
+      } catch (err) {
+        status.textContent = '❌ ' + err.message;
+      }
+    }
+
+    document.getElementById('btn-ai-random-word').onclick = () => generateVocabWord(null);
+    document.getElementById('btn-ai-spec-word').onclick = () => {
+      const w = document.getElementById('ai-word-input').value.trim();
+      if (!w) { document.getElementById('ai-status').textContent = '請先輸入想練習的日文單字'; return; }
+      generateVocabWord(w);
+    };
+
     document.getElementById('btn-ai-generate').onclick = async () => {
       const topic = document.getElementById('ai-topic-input').value.trim();
       const level = document.getElementById('ai-level-select').value;
       const status = document.getElementById('ai-status');
       if (!topic) { status.textContent = '請先輸入想練習的情境主題'; return; }
-      if (!state.apiKey) {
-        status.textContent = '請先點右上角 ⚙️ 填入 Gemini API Key';
-        document.getElementById('settings-modal').classList.remove('hidden');
-        return;
-      }
-
-      status.textContent = '🤖 正在為你生成專屬日文句庫，請稍候...';
-      document.getElementById('btn-ai-generate').disabled = true;
-
+      status.textContent = '🤖 正在生成專屬情境句庫...';
       const prompt = `你是一位專業的日文口說老師。請針對情境「${topic}」與難度「${level}」，產生 3 個最常用、最實用的核心中文句子。每個句子都要提供 3 種日文說法：「丁寧語」、「自然口語」、「簡短版」。
-請嚴格只回傳 JSON 格式（不要加 markdown \`\`\`json），結構如下：
+請嚴格只回傳 JSON：
 {
   "name": "${topic}",
   "icon": "✨",
   "items": [
     {
-      "zh": "中文意思",
-      "hint": "簡短使用時機提示",
+      "zh": "中文意思", "hint": "簡短使用時機提示",
       "variants": [
         { "type": "丁寧語", "jp": "日文", "kana": "純假名", "romaji": "羅馬拼音", "note": "語氣說明" },
         { "type": "自然口語", "jp": "日文", "kana": "純假名", "romaji": "羅馬拼音", "note": "語氣說明" },
@@ -757,56 +1035,41 @@
     }
   ]
 }`;
-
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        });
-        if (!res.ok) throw new Error('API 呼叫失敗，請確認 API Key 是否正確');
-        const data = await res.json();
-        const text = data.candidates[0].content.parts[0].text;
-        const parsed = JSON.parse(text);
+        const parsed = await callGeminiJSON(prompt);
         const newId = 'ai_' + Date.now();
         parsed.id = newId;
         parsed.items.forEach((it, i) => it.id = `${newId}_${i}`);
         categories.unshift(parsed);
         activeCategoryId = newId;
         saveAll();
-        status.textContent = '🎉 生成完成！已加入你的句庫。';
+        status.textContent = '🎉 生成完成！';
         document.getElementById('ai-topic-input').value = '';
         switchTab('drill');
       } catch (err) {
-        status.textContent = '❌ 發生錯誤：' + err.message;
-      } finally {
-        document.getElementById('btn-ai-generate').disabled = false;
+        status.textContent = '❌ ' + err.message;
       }
     };
 
     // ======= Tabs & Controls =======
-    function switchTab(tab) {
+    window.switchTab = function(tab) {
       activeTab = tab;
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
-        btn.className = `tab-btn flex-1 py-1.5 rounded-lg font-medium transition ${
+        btn.className = `tab-btn shrink-0 px-3 py-1.5 rounded-lg font-medium transition ${
           active ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
         }`;
       });
-      ['drill', 'quiz', 'favorites', 'ai'].forEach(v => {
+      ['drill', 'vocab', 'tags', 'quiz', 'favorites', 'ai'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
       });
       if (tab === 'drill') { renderCategoryBar(); renderCards(); }
+      if (tab === 'vocab') renderVocab();
+      if (tab === 'tags') renderTagsView();
       if (tab === 'quiz') loadNextQuiz();
       if (tab === 'favorites') renderFavorites();
-    }
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.onclick = () => switchTab(btn.dataset.tab);
-    });
+    };
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
 
     function setupToggle(id, getter, setter) {
       const el = document.getElementById(id);
@@ -835,14 +1098,11 @@
       };
     });
 
-    // Settings
     document.getElementById('btn-open-settings').onclick = () => {
       document.getElementById('input-api-key').value = state.apiKey || '';
       document.getElementById('settings-modal').classList.remove('hidden');
     };
-    document.getElementById('btn-close-settings').onclick = () => {
-      document.getElementById('settings-modal').classList.add('hidden');
-    };
+    document.getElementById('btn-close-settings').onclick = () => document.getElementById('settings-modal').classList.add('hidden');
     document.getElementById('btn-save-settings').onclick = () => {
       state.apiKey = document.getElementById('input-api-key').value.trim();
       saveAll();
@@ -851,12 +1111,8 @@
     };
     document.getElementById('btn-reset-progress').onclick = () => {
       if (confirm('確定要清空所有練習熟練度與連續天數嗎？')) {
-        state.progress = {};
-        state.streak = 0;
-        state.todayCount = 0;
-        saveAll();
-        renderCards();
-        document.getElementById('settings-modal').classList.add('hidden');
+        state.progress = {}; state.streak = 0; state.todayCount = 0;
+        saveAll(); renderCards(); document.getElementById('settings-modal').classList.add('hidden');
       }
     };
 
