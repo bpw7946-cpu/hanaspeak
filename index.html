@@ -384,8 +384,8 @@
   </div>
 
   <!-- Floating Mini-Dictionary Bottom Sheet (Language Reactor 風格) -->
-  <div id="word-popup-backdrop" class="fixed inset-0 z-50 hidden bg-violet-950/30 backdrop-blur-[1px] flex items-end justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-purple-200 animate-slide-up">
+  <div id="word-popup-backdrop" class="fixed inset-0 z-50 hidden bg-violet-950/40 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white/95 w-full max-w-xs rounded-3xl p-5 shadow-2xl border-2 border-purple-200/90 ring-4 ring-pink-200/30">
       <div class="flex items-start justify-between gap-2 mb-2">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -1561,6 +1561,7 @@
       document.getElementById('article-list-panel').classList.add('hidden');
       document.getElementById('article-reader-panel').classList.remove('hidden');
       document.getElementById('reader-title').textContent = art.title;
+      pushNavState('article-reader');
 
       const tokensEl = document.getElementById('reader-tokens');
       tokensEl.innerHTML = (art.tokens || []).map((tk, idx) => {
@@ -1609,6 +1610,7 @@
           activeVocabPos = 'ALL';
           vocabSearchQuery = matchedVocab.word;
           document.getElementById('vocab-search-input').value = matchedVocab.word;
+          pushNavState('vocab-from-article');
           switchTab('vocab');
         };
       } else {
@@ -1636,6 +1638,7 @@
               activeVocabPos = 'ALL';
               vocabSearchQuery = parsed.word;
               document.getElementById('vocab-search-input').value = parsed.word;
+              pushNavState('vocab-from-article');
               switchTab('vocab');
             };
           } catch (err) {
@@ -1645,9 +1648,10 @@
       }
 
       document.getElementById('word-popup-backdrop').classList.remove('hidden');
+      pushNavState('word-popup');
     };
 
-    window.returnToArticle = function() {
+    window.returnToArticle = function(fromPopState) {
       cameFromArticle = false;
       document.getElementById('return-article-banner').classList.add('hidden');
       vocabSearchQuery = '';
@@ -1709,6 +1713,47 @@ ${content}`;
         st.textContent = '❌ ' + err.message;
       }
     };
+
+
+    // ======= 手機側滑返回手勢支援 (History API / popstate) =======
+    function pushNavState(stateName) {
+      if (window.history && window.history.pushState) {
+        window.history.pushState({ hanaspeak: stateName }, '');
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      // 1. 優先關閉浮動便利貼小方格
+      const pop = document.getElementById('word-popup-backdrop');
+      if (pop && !pop.classList.contains('hidden')) {
+        pop.classList.add('hidden');
+        return;
+      }
+      // 2. 關閉其他彈窗
+      for (const mid of ['drill-modal', 'tag-modal', 'new-article-modal', 'settings-modal']) {
+        const el = document.getElementById(mid);
+        if (el && !el.classList.contains('hidden')) {
+          if (mid === 'drill-modal') {
+            window.speechSynthesis.cancel();
+            clearTimeout(loopTimer);
+            if (activeRec) activeRec.stop();
+          }
+          el.classList.add('hidden');
+          return;
+        }
+      }
+      // 3. 若是從文章跳轉到單字頁，左滑直接跳回文章頁
+      if (activeTab === 'vocab' && cameFromArticle) {
+        returnToArticle(true);
+        return;
+      }
+      // 4. 若在文章閱讀模式，左滑退回文章書櫃列表
+      const readerPanel = document.getElementById('article-reader-panel');
+      if (activeTab === 'article' && readerPanel && !readerPanel.classList.contains('hidden')) {
+        renderArticleList();
+        return;
+      }
+    });
 
     // ======= 遊戲點擊效果音 (Web Audio API，免外部音檔) =======
     let sfxEnabled = JSON.parse(localStorage.getItem('hanaspeak_sfx') ?? 'true');
