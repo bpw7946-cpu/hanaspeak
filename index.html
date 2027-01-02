@@ -346,10 +346,10 @@
         <div class="mb-3">
           <label class="block text-xs font-medium text-purple-800 mb-1">難度等級</label>
           <select id="ai-level-select" class="w-full px-3.5 py-2.5 rounded-2xl border border-purple-200 text-sm bg-white">
-            <option value="N5 / 基礎">基礎（旅遊日常）</option>
-            <option value="N4 / 初級">初級（常用會話）</option>
-            <option value="N3 / 中級" selected>中級（自然口語）</option>
-            <option value="N2-N1 / 進階">進階（道地表達）</option>
+            <option value="N5 / A1 / 基礎">基礎（N5 / A1 / 旅遊日常）</option>
+            <option value="N4 / A2 / 初級">初級（N4 / A2 / 常用會話）</option>
+            <option value="N3 / B1 / 中級" selected>中級（N3 / B1 / 自然口語）</option>
+            <option value="N2-N1 / B2 / 進階">進階（N2-N1 / B2 / 道地表達）</option>
           </select>
         </div>
 
@@ -577,7 +577,7 @@
       th: {
         name: '泰文', flag: '🇹🇭', speechLang: 'th-TH', fontClass: 'th-font',
         keys: { data: 'lunespeak_th_data', vocab: 'lunespeak_th_vocab', state: 'lunespeak_th_state', articles: 'lunespeak_th_articles' },
-        levels: ['ALL', '基礎', '進階'],
+        levels: ['ALL', 'A1', 'A2', 'B1', 'B2'],
         defaultTags: ['易忘', '聲調注意', '語氣詞']
       }
     };
@@ -698,40 +698,40 @@
         ]}
       ],
       th: [
-        { id: "th_v1", level: "基礎", posType: "verb", word: "กิน", kana: "gin", romaji: "gin", meaning: "吃", pos: "動詞", tone: "mid", forms: [
+        { id: "th_v1", level: "A1", posType: "verb", word: "กิน", kana: "gin", romaji: "gin", meaning: "吃", pos: "動詞", tone: "mid", forms: [
           { label: "吃飽沒", jp: "กินข้าวหรือยัง", kana: "gin khâao rʉ̌ʉ yang", ex: "วันนี้กินข้าวหรือยัง?", exZh: "今天吃飯了嗎？" }
         ]},
-        { id: "th_v2", level: "基礎", posType: "verb", word: "ดื่ม", kana: "dʉ̀ʉm", romaji: "dʉ̀ʉm", meaning: "喝", pos: "動詞", tone: "low", forms: [
+        { id: "th_v2", level: "A1", posType: "verb", word: "ดื่ม", kana: "dʉ̀ʉm", romaji: "dʉ̀ʉm", meaning: "喝", pos: "動詞", tone: "low", forms: [
           { label: "喝水", jp: "ดื่มน้ำ", kana: "dʉ̀ʉm náam", ex: "ดื่มน้ำเยอะๆ นะ", exZh: "要多喝水喔。" }
         ]},
-        { id: "th_v3", level: "基礎", posType: "verb", word: "ไป", kana: "pai", romaji: "pai", meaning: "去", pos: "動詞", tone: "mid", forms: [
+        { id: "th_v3", level: "A1", posType: "verb", word: "ไป", kana: "pai", romaji: "pai", meaning: "去", pos: "動詞", tone: "mid", forms: [
           { label: "一起去吧", jp: "ไปด้วยกันนะ", kana: "pai dûai gan ná", ex: "ไปด้วยกันไหม?", exZh: "要一起去嗎？" }
         ]},
-        { id: "th_v4", level: "基礎", posType: "verb", word: "มา", kana: "maa", romaji: "maa", meaning: "來", pos: "動詞", tone: "mid", forms: [
+        { id: "th_v4", level: "A1", posType: "verb", word: "มา", kana: "maa", romaji: "maa", meaning: "來", pos: "動詞", tone: "mid", forms: [
           { label: "快點來", jp: "มาเร็วสิ", kana: "maa reo sì", ex: "มาที่นี่หน่อยสิ", exZh: "快點過來這邊嘛！" }
         ]},
-        { id: "th_v5", level: "基礎", posType: "verb", word: "ซื้อ", kana: "sʉ́ʉ", romaji: "sʉ́ʉ", meaning: "買", pos: "動詞", tone: "high", forms: [
+        { id: "th_v5", level: "A1", posType: "verb", word: "ซื้อ", kana: "sʉ́ʉ", romaji: "sʉ́ʉ", meaning: "買", pos: "動詞", tone: "high", forms: [
           { label: "想買這個", jp: "อยากซื้ออันนี้", kana: "yàak sʉ́ʉ an-níi", ex: "อยากซื้อของฝาก", exZh: "想買伴手禮。" }
         ]},
-        { id: "th_v6", level: "進階", posType: "verb", word: "รอ", kana: "rɔɔ", romaji: "rɔɔ", meaning: "等待", pos: "動詞", tone: "mid", forms: [
+        { id: "th_v6", level: "B1", posType: "verb", word: "รอ", kana: "rɔɔ", romaji: "rɔɔ", meaning: "等待", pos: "動詞", tone: "mid", forms: [
           { label: "等一下", jp: "รอแป๊บหนึ่งนะ", kana: "rɔɔ pɛ́ɛp nʉ̀ng ná", ex: "รอตรงนี้นะ", exZh: "在這裡等我喔。" }
         ]},
-        { id: "th_a1", level: "基礎", posType: "adj", word: "อร่อย", kana: "arɔ̀i", romaji: "arɔ̀i", meaning: "好吃", pos: "形容詞", tone: "low", forms: [
+        { id: "th_a1", level: "A1", posType: "adj", word: "อร่อย", kana: "arɔ̀i", romaji: "arɔ̀i", meaning: "好吃", pos: "形容詞", tone: "low", forms: [
           { label: "超好吃", jp: "อร่อยมากเลย", kana: "arɔ̀i mâak loei", ex: "ร้านนี้อร่อยมากเลย", exZh: "這間店超級好吃！" }
         ]},
-        { id: "th_a2", level: "基礎", posType: "adj", word: "น่ารัก", kana: "nâa-rák", romaji: "nâa-rák", meaning: "可愛", pos: "形容詞", tone: "falling", forms: [
+        { id: "th_a2", level: "A2", posType: "adj", word: "น่ารัก", kana: "nâa-rák", romaji: "nâa-rák", meaning: "可愛", pos: "形容詞", tone: "falling", forms: [
           { label: "好可愛", jp: "น่ารักมาก", kana: "nâa-rák mâak", ex: "น้องน่ารักมากเลย", exZh: "超級可愛！" }
         ]},
-        { id: "th_n1", level: "基礎", posType: "noun", word: "อากาศ", kana: "aa-gàat", romaji: "aa-gàat", meaning: "天氣", pos: "名詞", tone: "low", forms: [
+        { id: "th_n1", level: "A1", posType: "noun", word: "อากาศ", kana: "aa-gàat", romaji: "aa-gàat", meaning: "天氣", pos: "名詞", tone: "low", forms: [
           { label: "天氣很好", jp: "อากาศดี", kana: "aa-gàat dii", ex: "วันนี้อากาศดีมากนะ", exZh: "今天天氣真好啊！" }
         ]},
-        { id: "th_p1", level: "基礎", posType: "particle", word: "นะ", kana: "ná", romaji: "ná", meaning: "柔和語助詞（喔／吧）", pos: "語氣詞", tone: "high", forms: [
+        { id: "th_p1", level: "A2", posType: "particle", word: "นะ", kana: "ná", romaji: "ná", meaning: "柔和語助詞（喔／吧）", pos: "語氣詞", tone: "high", forms: [
           { label: "溫柔提醒", jp: "พักผ่อนนะ", kana: "phák-phɔ̀n ná", ex: "ดูแลตัวเองดีๆ นะ", exZh: "要好好照顧自己喔。" }
         ]},
-        { id: "th_p2", level: "進階", posType: "particle", word: "สิ", kana: "sì", romaji: "sì", meaning: "催促／鼓勵（嘛／吧）", pos: "語氣詞", tone: "low", forms: [
+        { id: "th_p2", level: "B1", posType: "particle", word: "สิ", kana: "sì", romaji: "sì", meaning: "催促／鼓勵（嘛／吧）", pos: "語氣詞", tone: "low", forms: [
           { label: "快試試", jp: "ลองดูสิ", kana: "lɔɔng duu sì", ex: "มาเร็วสิ", exZh: "快點來吧！" }
         ]},
-        { id: "th_p3", level: "進階", posType: "particle", word: "เลย", kana: "loei", romaji: "loei", meaning: "非常／直接／超～", pos: "語氣詞", tone: "mid", forms: [
+        { id: "th_p3", level: "B1", posType: "particle", word: "เลย", kana: "loei", romaji: "loei", meaning: "非常／直接／超～", pos: "語氣詞", tone: "mid", forms: [
           { label: "超強調", jp: "ดีมากเลย", kana: "dii mâak loei", ex: "สวยมากเลยค่ะ", exZh: "真的超級漂亮！" }
         ]}
       ]
@@ -975,6 +975,13 @@
         categories = JSON.parse(localStorage.getItem(k.data) || 'null') || JSON.parse(JSON.stringify(DEFAULT_SENTENCES_BY_LANG[lang]));
         if (!categories.find(c => c.id === 'saved_quiz')) categories.unshift({ id: 'saved_quiz', name: '測驗收錄', icon: '📌', items: [] });
         vocabList = JSON.parse(localStorage.getItem(k.vocab) || 'null') || JSON.parse(JSON.stringify(DEFAULT_VOCAB_BY_LANG[lang]));
+        // 將舊版泰文「基礎／進階」標籤自動升級為 CEFR A1／B1
+        if (lang === 'th') {
+          vocabList.forEach(v => {
+            if (v.level === '基礎') v.level = 'A1';
+            if (v.level === '進階') v.level = 'B1';
+          });
+        }
         articles = JSON.parse(localStorage.getItem(k.articles) || 'null') || JSON.parse(JSON.stringify(DEFAULT_ARTICLES_BY_LANG[lang]));
         const rawState = JSON.parse(localStorage.getItem(k.state) || 'null') || {};
         state = {
@@ -1234,7 +1241,7 @@
           <div class="flex items-start justify-between gap-2 mb-3">
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-900 text-white">${v.level || '基礎'}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-900 text-white">${v.level || 'A1'}</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${posColors[pt] || 'bg-purple-100 text-purple-800'}">${v.pos || ''}</span>
                 ${toneBadge}
                 <h3 class="text-xl font-bold text-violet-950 ${fontCls}">${v.word}</h3>
@@ -1301,8 +1308,25 @@
       document.getElementById('cards-container').innerHTML = (cat && cat.items.length) ? cat.items.map(buildCardHTML).join('') : `<div class="lune-card rounded-3xl p-8 text-center text-sm text-purple-500">這個分類目前還沒有句子喔！</div>`;
     }
 
+    // 相容舊版 HanaSpeak 的扁平 tokens 格式
     function normalizeArticleSegments(art) {
       if (art.segments && art.segments.length) return art.segments;
+      if (art.tokens && art.tokens.length) {
+        const segs = [];
+        let curTokens = [];
+        let curText = '';
+        for (const tk of art.tokens) {
+          curTokens.push(tk);
+          curText += tk.t;
+          if (/[。！？!?\n]/.test(tk.t)) {
+            segs.push({ text: curText.trim(), zh: '', tokens: curTokens });
+            curTokens = [];
+            curText = '';
+          }
+        }
+        if (curTokens.length) segs.push({ text: curText.trim(), zh: '', tokens: curTokens });
+        return segs;
+      }
       return (art.raw || '').split(/(?<=[。！？!?\n])/).map(s => s.trim()).filter(Boolean).map(t => ({ text: t, zh: '', tokens: [] }));
     }
 
