@@ -1,0 +1,796 @@
+[
+  {
+    "id": "ja_n5_01",
+    "level": "N5",
+    "posType": "verb",
+    "word": "食べる",
+    "kana": "たべる",
+    "romaji": "taberu",
+    "meaning": "吃",
+    "pos": "一段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "食べます",
+        "kana": "たべます",
+        "ex": "朝ごはんを食べます。",
+        "exZh": "我吃早餐。"
+      },
+      {
+        "label": "て形",
+        "jp": "食べて",
+        "kana": "たべて",
+        "ex": "これを食べてみてください。",
+        "exZh": "請吃吃看這個。"
+      },
+      {
+        "label": "た形",
+        "jp": "食べた",
+        "kana": "たべた",
+        "ex": "さっきラーメンを食べた。",
+        "exZh": "剛才吃了拉麵。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_02",
+    "level": "N5",
+    "posType": "verb",
+    "word": "飲む",
+    "kana": "のむ",
+    "romaji": "nomu",
+    "meaning": "喝",
+    "pos": "五段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "飲みます",
+        "kana": "のみます",
+        "ex": "毎朝コーヒーを飲みます。",
+        "exZh": "每天早上喝咖啡。"
+      },
+      {
+        "label": "て形",
+        "jp": "飲んで",
+        "kana": "のんで",
+        "ex": "水を飲んでください。",
+        "exZh": "請喝水。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_03",
+    "level": "N5",
+    "posType": "verb",
+    "word": "行く",
+    "kana": "いく",
+    "romaji": "iku",
+    "meaning": "去",
+    "pos": "五段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "行きます",
+        "kana": "いきます",
+        "ex": "明日、大阪に行きます。",
+        "exZh": "明天要去大阪。"
+      },
+      {
+        "label": "て形",
+        "jp": "行って",
+        "kana": "いって",
+        "ex": "コンビニに行ってきます。",
+        "exZh": "我去一下便利商店。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_04",
+    "level": "N5",
+    "posType": "verb",
+    "word": "来る",
+    "kana": "くる",
+    "romaji": "kuru",
+    "meaning": "來",
+    "pos": "不規則動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "来ます",
+        "kana": "きます",
+        "ex": "友達が日本から来ます。",
+        "exZh": "朋友要從日本來。"
+      },
+      {
+        "label": "て形",
+        "jp": "来て",
+        "kana": "きて",
+        "ex": "こっちに来て！",
+        "exZh": "過來這邊！"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_05",
+    "level": "N5",
+    "posType": "verb",
+    "word": "買う",
+    "kana": "かう",
+    "romaji": "kau",
+    "meaning": "買",
+    "pos": "五段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "買います",
+        "kana": "かいます",
+        "ex": "グッズを買います。",
+        "exZh": "我要買周邊商品。"
+      },
+      {
+        "label": "て形",
+        "jp": "買って",
+        "kana": "かって",
+        "ex": "お土産を買って帰ります。",
+        "exZh": "買伴手禮回家。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_06",
+    "level": "N5",
+    "posType": "verb",
+    "word": "見る",
+    "kana": "みる",
+    "romaji": "miru",
+    "meaning": "看",
+    "pos": "一段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "見ます",
+        "kana": "みます",
+        "ex": "毎日動画を見ます。",
+        "exZh": "每天看影片。"
+      },
+      {
+        "label": "て形",
+        "jp": "見て",
+        "kana": "みて",
+        "ex": "これを見てください。",
+        "exZh": "請看這個。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_07",
+    "level": "N5",
+    "posType": "verb",
+    "word": "聞く",
+    "kana": "きく",
+    "romaji": "kiku",
+    "meaning": "聽／問",
+    "pos": "五段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "聞きます",
+        "kana": "ききます",
+        "ex": "ラジオを聞きます。",
+        "exZh": "我聽廣播。"
+      },
+      {
+        "label": "て形",
+        "jp": "聞いて",
+        "kana": "きいて",
+        "ex": "先生に聞いてみます。",
+        "exZh": "我問問看老師。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_08",
+    "level": "N5",
+    "posType": "verb",
+    "word": "話す",
+    "kana": "はなす",
+    "romaji": "hanasu",
+    "meaning": "說／講話",
+    "pos": "五段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "話します",
+        "kana": "はなします",
+        "ex": "日本語で話します。",
+        "exZh": "用日文講話。"
+      },
+      {
+        "label": "て形",
+        "jp": "話して",
+        "kana": "はなして",
+        "ex": "もっとゆっくり話してください。",
+        "exZh": "請再說慢一點。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_09",
+    "level": "N5",
+    "posType": "verb",
+    "word": "書く",
+    "kana": "かく",
+    "romaji": "kaku",
+    "meaning": "寫",
+    "pos": "五段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "書きます",
+        "kana": "かきます",
+        "ex": "日記を書きます。",
+        "exZh": "寫日記。"
+      },
+      {
+        "label": "て形",
+        "jp": "書いて",
+        "kana": "かいて",
+        "ex": "ここに名前を書いてください。",
+        "exZh": "請在這裡寫上名字。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_10",
+    "level": "N5",
+    "posType": "verb",
+    "word": "読む",
+    "kana": "よむ",
+    "romaji": "yomu",
+    "meaning": "讀／閱讀",
+    "pos": "五段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "読みます",
+        "kana": "よみます",
+        "ex": "本を読みます。",
+        "exZh": "我看書。"
+      },
+      {
+        "label": "て形",
+        "jp": "読んで",
+        "kana": "よんで",
+        "ex": "この記事を読んでみて。",
+        "exZh": "讀讀看這篇文章。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_11",
+    "level": "N5",
+    "posType": "adj",
+    "word": "高い",
+    "kana": "たかい",
+    "romaji": "takai",
+    "meaning": "高／貴",
+    "pos": "い形容詞",
+    "forms": [
+      {
+        "label": "否定",
+        "jp": "高くない",
+        "kana": "たかくない",
+        "ex": "思ったより高くない。",
+        "exZh": "比想像中不貴。"
+      },
+      {
+        "label": "過去",
+        "jp": "高かった",
+        "kana": "たかかった",
+        "ex": "チケットが高かった。",
+        "exZh": "票好貴。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_12",
+    "level": "N5",
+    "posType": "adj",
+    "word": "安い",
+    "kana": "やすい",
+    "romaji": "yasui",
+    "meaning": "便宜",
+    "pos": "い形容詞",
+    "forms": [
+      {
+        "label": "否定",
+        "jp": "安くない",
+        "kana": "やすくない",
+        "ex": "ここは安くないですね。",
+        "exZh": "這裡不便宜呢。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_13",
+    "level": "N5",
+    "posType": "adj",
+    "word": "新しい",
+    "kana": "あたらしい",
+    "romaji": "atarashii",
+    "meaning": "新的",
+    "pos": "い形容詞",
+    "forms": [
+      {
+        "label": "肯定",
+        "jp": "新しいです",
+        "kana": "あたらしいです",
+        "ex": "新しいスマホを買いました。",
+        "exZh": "買了新手機。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_14",
+    "level": "N5",
+    "posType": "adj",
+    "word": "静か",
+    "kana": "しずか",
+    "romaji": "shizuka",
+    "meaning": "安靜",
+    "pos": "な形容詞",
+    "forms": [
+      {
+        "label": "修飾",
+        "jp": "静かな場所",
+        "kana": "しずかなばしょ",
+        "ex": "静かなカフェが好きです。",
+        "exZh": "我喜歡安靜的咖啡廳。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n5_15",
+    "level": "N5",
+    "posType": "noun",
+    "word": "天気",
+    "kana": "てんき",
+    "romaji": "tenki",
+    "meaning": "天氣",
+    "pos": "名詞",
+    "forms": [
+      {
+        "label": "例句",
+        "jp": "いい天気",
+        "kana": "いいてんき",
+        "ex": "今日はいい天気ですね。",
+        "exZh": "今天天氣真好呢。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n4_01",
+    "level": "N4",
+    "posType": "verb",
+    "word": "調べる",
+    "kana": "しらべる",
+    "romaji": "shiraberu",
+    "meaning": "查詢／調查",
+    "pos": "一段動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "調べます",
+        "kana": "しらべます",
+        "ex": "意味を調べます。",
+        "exZh": "查意思。"
+      },
+      {
+        "label": "て形",
+        "jp": "調べて",
+        "kana": "しらべて",
+        "ex": "ネットで調べてみます。",
+        "exZh": "上網查查看。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n4_02",
+    "level": "N4",
+    "posType": "verb",
+    "word": "準備する",
+    "kana": "じゅんびする",
+    "romaji": "junbi suru",
+    "meaning": "準備",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "準備します",
+        "kana": "じゅんびします",
+        "ex": "旅行の準備をします。",
+        "exZh": "準備旅行。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n4_03",
+    "level": "N4",
+    "posType": "verb",
+    "word": "決める",
+    "kana": "きめる",
+    "romaji": "kimeru",
+    "meaning": "決定",
+    "pos": "一段動詞",
+    "forms": [
+      {
+        "label": "た形",
+        "jp": "決めた",
+        "kana": "きめた",
+        "ex": "これにするって決めた。",
+        "exZh": "決定選這個了。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n4_04",
+    "level": "N4",
+    "posType": "verb",
+    "word": "運ぶ",
+    "kana": "はこぶ",
+    "romaji": "hakobu",
+    "meaning": "搬運",
+    "pos": "五段動詞",
+    "forms": [
+      {
+        "label": "て形",
+        "jp": "運んで",
+        "kana": "はこんで",
+        "ex": "荷物を運んでくれますか。",
+        "exZh": "可以幫我搬行李嗎？"
+      }
+    ]
+  },
+  {
+    "id": "ja_n4_05",
+    "level": "N4",
+    "posType": "verb",
+    "word": "予約する",
+    "kana": "よやくする",
+    "romaji": "yoyaku suru",
+    "meaning": "預約",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "た形",
+        "jp": "予約した",
+        "kana": "よやくした",
+        "ex": "ホテルを予約しました。",
+        "exZh": "我預約好飯店了。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n4_06",
+    "level": "N4",
+    "posType": "adj",
+    "word": "便利",
+    "kana": "べんり",
+    "romaji": "benri",
+    "meaning": "方便",
+    "pos": "な形容詞",
+    "forms": [
+      {
+        "label": "修飾",
+        "jp": "便利なアプリ",
+        "kana": "べんりなあぷり",
+        "ex": "とても便利なアプリです。",
+        "exZh": "是非常方便的 APP。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n4_07",
+    "level": "N4",
+    "posType": "adj",
+    "word": "必要",
+    "kana": "ひつよう",
+    "romaji": "hitsuyou",
+    "meaning": "必要／需要",
+    "pos": "な形容詞",
+    "forms": [
+      {
+        "label": "肯定",
+        "jp": "必要です",
+        "kana": "ひつようです",
+        "ex": "パスポートが必要です。",
+        "exZh": "需要護照。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n4_08",
+    "level": "N4",
+    "posType": "noun",
+    "word": "予定",
+    "kana": "よてい",
+    "romaji": "yotei",
+    "meaning": "計畫／預定",
+    "pos": "名詞",
+    "forms": [
+      {
+        "label": "例句",
+        "jp": "明日の予定",
+        "kana": "あしたのよてい",
+        "ex": "明日の予定はありますか。",
+        "exZh": "明天有什麼計畫嗎？"
+      }
+    ]
+  },
+  {
+    "id": "ja_n3_01",
+    "level": "N3",
+    "posType": "verb",
+    "word": "慣れる",
+    "kana": "なれる",
+    "romaji": "nareru",
+    "meaning": "習慣／適應",
+    "pos": "一段動詞",
+    "forms": [
+      {
+        "label": "て形",
+        "jp": "慣れて",
+        "kana": "なれて",
+        "ex": "少し慣れてきました。",
+        "exZh": "已經稍微習慣了。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n3_02",
+    "level": "N3",
+    "posType": "verb",
+    "word": "確認する",
+    "kana": "かくにんする",
+    "romaji": "kakunin suru",
+    "meaning": "確認",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "確認します",
+        "kana": "かくにんします",
+        "ex": "スケジュールを確認します。",
+        "exZh": "確認行程表。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n3_03",
+    "level": "N3",
+    "posType": "verb",
+    "word": "集中する",
+    "kana": "しゅうちゅうする",
+    "romaji": "shuuchuu suru",
+    "meaning": "集中",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "できない",
+        "jp": "集中できない",
+        "kana": "しゅうちゅうできない",
+        "ex": "うるさくて集中できない。",
+        "exZh": "太吵了沒辦法集中。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n3_04",
+    "level": "N3",
+    "posType": "verb",
+    "word": "応援する",
+    "kana": "おうえんする",
+    "romaji": "ouen suru",
+    "meaning": "應援／支持",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "ている",
+        "jp": "応援している",
+        "kana": "おうえんしている",
+        "ex": "ずっと応援しています！",
+        "exZh": "會一直支持你們的！"
+      }
+    ]
+  },
+  {
+    "id": "ja_n3_05",
+    "level": "N3",
+    "posType": "adj",
+    "word": "印象的",
+    "kana": "いんしょうてき",
+    "romaji": "inshouteki",
+    "meaning": "令人印象深刻的",
+    "pos": "な形容詞",
+    "forms": [
+      {
+        "label": "肯定",
+        "jp": "印象的でした",
+        "kana": "いんしょうてきでした",
+        "ex": "そのステージがとても印象的でした。",
+        "exZh": "那個舞台非常令人印象深刻。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n3_06",
+    "level": "N3",
+    "posType": "noun",
+    "word": "雰囲気",
+    "kana": "ふんいき",
+    "romaji": "fun'iki",
+    "meaning": "氣氛／氛圍",
+    "pos": "名詞",
+    "forms": [
+      {
+        "label": "例句",
+        "jp": "いい雰囲気",
+        "kana": "いいふんいき",
+        "ex": "この店はいい雰囲気ですね。",
+        "exZh": "這間店氣氛真好呢。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n2_01",
+    "level": "N2",
+    "posType": "verb",
+    "word": "改善する",
+    "kana": "かいぜんする",
+    "romaji": "kaizen suru",
+    "meaning": "改善",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "改善します",
+        "kana": "かいぜんします",
+        "ex": "問題を改善する必要があります。",
+        "exZh": "有必要改善問題。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n2_02",
+    "level": "N2",
+    "posType": "verb",
+    "word": "調整する",
+    "kana": "ちょうせいする",
+    "romaji": "chousei suru",
+    "meaning": "調整",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "調整します",
+        "kana": "ちょうせいします",
+        "ex": "時間を調整してもらえますか。",
+        "exZh": "可以幫我調整時間嗎？"
+      }
+    ]
+  },
+  {
+    "id": "ja_n2_03",
+    "level": "N2",
+    "posType": "verb",
+    "word": "活躍する",
+    "kana": "かつやくする",
+    "romaji": "katsuyaku suru",
+    "meaning": "活躍／大顯身手",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "ている",
+        "jp": "活躍している",
+        "kana": "かつやくしている",
+        "ex": "世界中で活躍しています。",
+        "exZh": "正在世界各地活躍著。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n2_04",
+    "level": "N2",
+    "posType": "noun",
+    "word": "傾向",
+    "kana": "けいこう",
+    "romaji": "keikou",
+    "meaning": "傾向／趨勢",
+    "pos": "名詞",
+    "forms": [
+      {
+        "label": "例句",
+        "jp": "増える傾向",
+        "kana": "ふえるけいこう",
+        "ex": "最近は増える傾向にあります。",
+        "exZh": "最近有增加的趨勢。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n1_01",
+    "level": "N1",
+    "posType": "verb",
+    "word": "把握する",
+    "kana": "はあくする",
+    "romaji": "haaku suru",
+    "meaning": "掌握／理解透徹",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "把握します",
+        "kana": "はあくします",
+        "ex": "現状を正確に把握します。",
+        "exZh": "確實掌握現狀。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n1_02",
+    "level": "N1",
+    "posType": "verb",
+    "word": "促進する",
+    "kana": "そくしんする",
+    "romaji": "sokushin suru",
+    "meaning": "促進",
+    "pos": "サ変動詞",
+    "forms": [
+      {
+        "label": "ます形",
+        "jp": "促進します",
+        "kana": "そくしんします",
+        "ex": "交流を促進するイベントです。",
+        "exZh": "這是促進交流的活動。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n1_03",
+    "level": "N1",
+    "posType": "adj",
+    "word": "画期的",
+    "kana": "かっきてき",
+    "romaji": "kakkiteki",
+    "meaning": "劃時代的／突破性的",
+    "pos": "な形容詞",
+    "forms": [
+      {
+        "label": "修飾",
+        "jp": "画期的なアイデア",
+        "kana": "かっきてきなあいであ",
+        "ex": "画期的なアイデアだと思います。",
+        "exZh": "我認為這是個劃時代的想法。"
+      }
+    ]
+  },
+  {
+    "id": "ja_n1_04",
+    "level": "N1",
+    "posType": "noun",
+    "word": "網羅",
+    "kana": "もうら",
+    "romaji": "moura",
+    "meaning": "網羅／全面涵蓋",
+    "pos": "名詞",
+    "forms": [
+      {
+        "label": "する",
+        "jp": "網羅する",
+        "kana": "もうらする",
+        "ex": "重要な単語を網羅しています。",
+        "exZh": "全面涵蓋了重要單字。"
+      }
+    ]
+  }
+]

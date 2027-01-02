@@ -1,0 +1,325 @@
+[
+  {
+    "id": "th_01",
+    "level": "A1",
+    "posType": "verb",
+    "word": "กิน",
+    "kana": "kin (中聲)",
+    "romaji": "kin",
+    "meaning": "吃",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "กินข้าวหรือยัง",
+        "kana": "kin khâo rʉ̌ʉ yang",
+        "ex": "กินข้าวหรือยังครับ",
+        "exZh": "吃飯了嗎？"
+      }
+    ]
+  },
+  {
+    "id": "th_02",
+    "level": "A1",
+    "posType": "verb",
+    "word": "ดื่ม",
+    "kana": "dʉ̀ʉm (低聲)",
+    "romaji": "dʉ̀ʉm",
+    "meaning": "喝",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "ดื่มน้ำ",
+        "kana": "dʉ̀ʉm náam",
+        "ex": "ดื่มน้ำเย็นไหม",
+        "exZh": "要喝冰水嗎？"
+      }
+    ]
+  },
+  {
+    "id": "th_03",
+    "level": "A1",
+    "posType": "verb",
+    "word": "ไป",
+    "kana": "bpai (中聲)",
+    "romaji": "bpai",
+    "meaning": "去",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "ไปไหน",
+        "kana": "bpai nǎi",
+        "ex": "พรุ่งนี้จะไปไหน",
+        "exZh": "明天要去哪裡？"
+      }
+    ]
+  },
+  {
+    "id": "th_04",
+    "level": "A1",
+    "posType": "verb",
+    "word": "มา",
+    "kana": "maa (中聲)",
+    "romaji": "maa",
+    "meaning": "來",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "มาแล้ว",
+        "kana": "maa láew",
+        "ex": "รถไฟมาแล้ว",
+        "exZh": "電車來了。"
+      }
+    ]
+  },
+  {
+    "id": "th_05",
+    "level": "A1",
+    "posType": "verb",
+    "word": "ซื้อ",
+    "kana": "sʉ́ʉ (高聲)",
+    "romaji": "sʉ́ʉ",
+    "meaning": "買",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "ซื้อของ",
+        "kana": "sʉ́ʉ khɔ̌ɔng",
+        "ex": "ไปซื้อของกันเถอะ",
+        "exZh": "我們去買東西吧。"
+      }
+    ]
+  },
+  {
+    "id": "th_06",
+    "level": "A1",
+    "posType": "verb",
+    "word": "ชอบ",
+    "kana": "chɔ̂ɔp (降聲)",
+    "romaji": "chɔ̂ɔp",
+    "meaning": "喜歡",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "ชอบมาก",
+        "kana": "chɔ̂ɔp mâak",
+        "ex": "ฉันชอบเพลงนี้มาก",
+        "exZh": "我超喜歡這首歌。"
+      }
+    ]
+  },
+  {
+    "id": "th_07",
+    "level": "A1",
+    "posType": "adj",
+    "word": "อร่อย",
+    "kana": "à-rɔ̀y (低・低)",
+    "romaji": "à-rɔ̀y",
+    "meaning": "好吃",
+    "pos": "形容詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "อร่อยมาก",
+        "kana": "à-rɔ̀y mâak",
+        "ex": "ร้านนี้อร่อยมากเลย",
+        "exZh": "這間店真的超好吃！"
+      }
+    ]
+  },
+  {
+    "id": "th_08",
+    "level": "A1",
+    "posType": "adj",
+    "word": "แพง",
+    "kana": "phɛɛng (中聲)",
+    "romaji": "phɛɛng",
+    "meaning": "貴",
+    "pos": "形容詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "ไม่แพง",
+        "kana": "mâi phɛɛng",
+        "ex": "ราคานี้ไม่แพงนะ",
+        "exZh": "這個價格不貴呢。"
+      }
+    ]
+  },
+  {
+    "id": "th_09",
+    "level": "A1",
+    "posType": "adj",
+    "word": "สวย",
+    "kana": "sǔay (升聲)",
+    "romaji": "sǔay",
+    "meaning": "漂亮",
+    "pos": "形容詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "สวยมาก",
+        "kana": "sǔay mâak",
+        "ex": "วิวสวยมากเลย",
+        "exZh": "風景非常漂亮。"
+      }
+    ]
+  },
+  {
+    "id": "th_10",
+    "level": "A2",
+    "posType": "verb",
+    "word": "เข้าใจ",
+    "kana": "khâo-jai (降・中)",
+    "romaji": "khâo-jai",
+    "meaning": "了解／懂",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "เข้าใจแล้ว",
+        "kana": "khâo-jai láew",
+        "ex": "โอเค เข้าใจแล้วครับ",
+        "exZh": "OK，我了解了。"
+      }
+    ]
+  },
+  {
+    "id": "th_11",
+    "level": "A2",
+    "posType": "verb",
+    "word": "คิดถึง",
+    "kana": "khít-thʉ̌ng (高・升)",
+    "romaji": "khít-thʉ̌ng",
+    "meaning": "想念",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "คิดถึงมาก",
+        "kana": "khít-thʉ̌ng mâak",
+        "ex": "คิดถึงทุกคนนะ",
+        "exZh": "很想念大家喔。"
+      }
+    ]
+  },
+  {
+    "id": "th_12",
+    "level": "A2",
+    "posType": "particle",
+    "word": "นะ",
+    "kana": "ná (高聲)",
+    "romaji": "ná",
+    "meaning": "語氣詞（柔和、撒嬌、提醒）",
+    "pos": "語助詞",
+    "forms": [
+      {
+        "label": "用法",
+        "jp": "〜นะ",
+        "kana": "〜ná",
+        "ex": "ขอบคุณมากนะ",
+        "exZh": "非常謝謝喔（親切語氣）。"
+      }
+    ]
+  },
+  {
+    "id": "th_13",
+    "level": "A2",
+    "posType": "particle",
+    "word": "สิ",
+    "kana": "sì (低聲)",
+    "romaji": "sì",
+    "meaning": "語氣詞（催促、當然、勸誘）",
+    "pos": "語助詞",
+    "forms": [
+      {
+        "label": "用法",
+        "jp": "〜สิ",
+        "kana": "〜sì",
+        "ex": "ไปสิ รออะไรอยู่",
+        "exZh": "去啊，還在等什麼！"
+      }
+    ]
+  },
+  {
+    "id": "th_14",
+    "level": "A2",
+    "posType": "particle",
+    "word": "เลย",
+    "kana": "lɔɔi (中聲)",
+    "romaji": "lɔɔi",
+    "meaning": "語氣詞（非常、簡直、乾脆）",
+    "pos": "語助詞",
+    "forms": [
+      {
+        "label": "用法",
+        "jp": "〜เลย",
+        "kana": "〜lɔɔi",
+        "ex": "ดีมากเลย",
+        "exZh": "真的超級棒！"
+      }
+    ]
+  },
+  {
+    "id": "th_15",
+    "level": "B1",
+    "posType": "verb",
+    "word": "พยายาม",
+    "kana": "pha-yaa-yaam",
+    "romaji": "pha-yaa-yaam",
+    "meaning": "努力／盡力",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "จะพยายาม",
+        "kana": "jà pha-yaa-yaam",
+        "ex": "ฉันจะพยายามเต็มที่",
+        "exZh": "我會全力以赴。"
+      }
+    ]
+  },
+  {
+    "id": "th_16",
+    "level": "B1",
+    "posType": "verb",
+    "word": "แนะนำ",
+    "kana": "nɛ́-nam (高・中)",
+    "romaji": "nɛ́-nam",
+    "meaning": "推薦／介紹",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "แนะนำหน่อย",
+        "kana": "nɛ́-nam nɔ̀y",
+        "ex": "ช่วยแนะนำเมนูหน่อยครับ",
+        "exZh": "可以推薦一下菜單嗎？"
+      }
+    ]
+  },
+  {
+    "id": "th_17",
+    "level": "B1",
+    "posType": "noun",
+    "word": "ประสบการณ์",
+    "kana": "bprà-sòp-gaan",
+    "romaji": "bprà-sòp-gaan",
+    "meaning": "經驗",
+    "pos": "名詞",
+    "forms": [
+      {
+        "label": "日常例句",
+        "jp": "ประสบการณ์ที่ดี",
+        "kana": "bprà-sòp-gaan thîi dii",
+        "ex": "เป็นประสบการณ์ที่ดีมาก",
+        "exZh": "是很棒的經驗。"
+      }
+    ]
+  }
+]

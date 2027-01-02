@@ -1,0 +1,173 @@
+[
+  {
+    "id": "ko_01",
+    "level": "TOPIK 1",
+    "posType": "verb",
+    "word": "먹다",
+    "kana": "meokda",
+    "romaji": "meokda",
+    "meaning": "吃",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "해요體",
+        "jp": "먹어요",
+        "kana": "meogeoyo (連音)",
+        "ex": "맛있게 먹어요.",
+        "exZh": "請好好享用。"
+      }
+    ]
+  },
+  {
+    "id": "ko_02",
+    "level": "TOPIK 1",
+    "posType": "verb",
+    "word": "마시다",
+    "kana": "masida",
+    "romaji": "masida",
+    "meaning": "喝",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "해요體",
+        "jp": "마셔요",
+        "kana": "masyeoyo",
+        "ex": "커피를 마셔요.",
+        "exZh": "我喝咖啡。"
+      }
+    ]
+  },
+  {
+    "id": "ko_03",
+    "level": "TOPIK 1",
+    "posType": "verb",
+    "word": "가다",
+    "kana": "gada",
+    "romaji": "gada",
+    "meaning": "去",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "해요體",
+        "jp": "가요",
+        "kana": "gayo",
+        "ex": "콘서트에 가요.",
+        "exZh": "我去演唱會。"
+      }
+    ]
+  },
+  {
+    "id": "ko_04",
+    "level": "TOPIK 1",
+    "posType": "verb",
+    "word": "오다",
+    "kana": "oda",
+    "romaji": "oda",
+    "meaning": "來",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "해요體",
+        "jp": "와요",
+        "kana": "wayo",
+        "ex": "버스가 와요.",
+        "exZh": "公車來了。"
+      }
+    ]
+  },
+  {
+    "id": "ko_05",
+    "level": "TOPIK 1",
+    "posType": "verb",
+    "word": "사다",
+    "kana": "sada",
+    "romaji": "sada",
+    "meaning": "買",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "해요體",
+        "jp": "사요",
+        "kana": "sayo",
+        "ex": "앨범을 사요.",
+        "exZh": "我買專輯。"
+      }
+    ]
+  },
+  {
+    "id": "ko_06",
+    "level": "TOPIK 1",
+    "posType": "adj",
+    "word": "좋다",
+    "kana": "jota",
+    "romaji": "jota",
+    "meaning": "好／喜歡",
+    "pos": "形容詞",
+    "forms": [
+      {
+        "label": "해요體",
+        "jp": "좋아요",
+        "kana": "joayo",
+        "ex": "이 노래 정말 좋아요!",
+        "exZh": "這首歌真的很好聽！"
+      }
+    ]
+  },
+  {
+    "id": "ko_07",
+    "level": "TOPIK 2",
+    "posType": "verb",
+    "word": "응원하다",
+    "kana": "eungwonhada",
+    "romaji": "eungwonhada",
+    "meaning": "應援／加油",
+    "pos": "動詞",
+    "forms": [
+      {
+        "label": "해요體",
+        "jp": "응원해요",
+        "kana": "eungwonhaeyo",
+        "ex": "항상 응원해요!",
+        "exZh": "一直為你應援！"
+      }
+    ]
+  },
+  {
+    "id": "ko_08",
+    "level": "TOPIK 2",
+    "posType": "verb",
+    "word": "보고 싶다",
+    "kana": "bogo sipda",
+    "romaji": "bogo sipda",
+    "meaning": "想見／想念",
+    "pos": "動詞片語",
+    "forms": [
+      {
+        "label": "해요體",
+        "jp": "보고 싶어요",
+        "kana": "bogo sipeoyo",
+        "ex": "너무 보고 싶어요.",
+        "exZh": "真的好想你。"
+      }
+    ]
+  },
+  {
+    "id": "ko_09",
+    "level": "TOPIK 2",
+    "posType": "adj",
+    "word": "귀엽다",
+    "kana": "gwiyeopda",
+    "romaji": "gwiyeopda",
+    "meaning": "可愛",
+    "pos": "ㅂ不規則形容詞",
+    "forms": [
+      {
+        "label": "해요體",
+        "jp": "귀여워요",
+        "kana": "gwiyeowoyo",
+        "ex": "진짜 귀여워요!",
+        "exZh": "真的超可愛！"
+      }
+    ]
+  }
+]
