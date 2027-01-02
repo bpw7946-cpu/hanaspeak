@@ -229,20 +229,7 @@
             <span id="reader-tts-status" class="shrink-0 text-[11px] font-medium text-purple-500">準備就緒</span>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button id="btn-tts-play" class="flex-1 py-2 px-3 rounded-2xl bg-gradient-to-r from-violet-700 to-pink-500 text-white text-xs font-bold shadow-sm hover:opacity-95 flex items-center justify-center gap-1">
-              <span>🔊</span><span>朗讀全文</span>
-            </button>
-            <button id="btn-tts-pause" class="hidden flex-1 py-2 px-3 rounded-2xl bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600 flex items-center justify-center gap-1">
-              <span>⏸</span><span>暫停</span>
-            </button>
-            <button id="btn-tts-resume" class="hidden flex-1 py-2 px-3 rounded-2xl bg-teal-600 text-white text-xs font-bold shadow-sm hover:bg-teal-700 flex items-center justify-center gap-1">
-              <span>▶</span><span>繼續</span>
-            </button>
-            <button id="btn-tts-stop" disabled class="py-2 px-4 rounded-2xl bg-rose-500 text-white text-xs font-bold shadow-sm opacity-40 hover:bg-rose-600 transition flex items-center justify-center gap-1">
-              <span>⏹</span><span>停止</span>
-            </button>
-          </div>
+          <p class="text-[11px] text-purple-400">點擊句子前方的 ▶ 播放；播放中再次點擊可暫停／繼續</p>
         </div>
 
         <p class="text-[11px] text-purple-500 px-1 mb-2">💡 點左側 <strong>▶</strong> 從該句開始連念；點文字裡的<strong>單字</strong>開啟置中懸浮字典卡</p>
@@ -1085,6 +1072,11 @@
       if (!art || !art.segments || !art.segments[startIndex]) return;
       try {
         if (!('speechSynthesis' in window)) { showToast('此瀏覽器不支援語音朗讀'); return; }
+        // 點擊目前正在播放的句子：播放中暫停，暫停中繼續。
+        if (ttsQueue.playing && ttsQueue.index === startIndex) {
+          if (ttsQueue.paused) resumeQueueTTS(); else pauseQueueTTS();
+          return;
+        }
         window.speechSynthesis.cancel();
         ttsQueue.playing = true; ttsQueue.paused = false; ttsQueue.segments = art.segments; ttsQueue.index = startIndex;
         updateTTSPlayerUI();
@@ -1124,26 +1116,20 @@
 
     function updateTTSPlayerUI() {
       const st = document.getElementById('reader-tts-status');
-      const bPlay = document.getElementById('btn-tts-play'), bPause = document.getElementById('btn-tts-pause'), bResume = document.getElementById('btn-tts-resume'), bStop = document.getElementById('btn-tts-stop');
       if (st) {
         if (ttsQueue.playing) {
           st.textContent = `${ttsQueue.paused ? '已暫停' : '正在朗讀'} 第 ${ttsQueue.index + 1}/${ttsQueue.segments.length} 句`;
           st.className = 'shrink-0 text-[11px] font-bold text-pink-600';
         } else { st.textContent = '準備就緒'; st.className = 'shrink-0 text-[11px] font-medium text-purple-500'; }
       }
-      if (bPlay && bPause && bResume && bStop) {
-        bPlay.classList.toggle('hidden', ttsQueue.playing);
-        bPause.classList.toggle('hidden', !(ttsQueue.playing && !ttsQueue.paused));
-        bResume.classList.toggle('hidden', !(ttsQueue.playing && ttsQueue.paused));
-        bStop.disabled = !ttsQueue.playing; bStop.classList.toggle('opacity-40', !ttsQueue.playing);
-      }
-      document.querySelectorAll('[data-seg-idx]').forEach(card => card.classList.toggle('segment-active', ttsQueue.playing && ttsQueue.index === Number(card.dataset.segIdx)));
+      document.querySelectorAll('[data-seg-idx]').forEach(card => {
+        const active = ttsQueue.playing && ttsQueue.index === Number(card.dataset.segIdx);
+        card.classList.toggle('segment-active', active);
+        const btn = card.querySelector('button[onclick^="startArticleFrom"]');
+        if (btn) { btn.textContent = active ? (ttsQueue.paused ? '▶' : 'Ⅱ') : '▶'; btn.title = active ? (ttsQueue.paused ? '繼續播放' : '暫停播放') : '從此句開始朗讀'; }
+      });
     }
 
-    document.getElementById('btn-tts-play').onclick = () => startArticleFrom(0);
-    document.getElementById('btn-tts-pause').onclick = pauseQueueTTS;
-    document.getElementById('btn-tts-resume').onclick = resumeQueueTTS;
-    document.getElementById('btn-tts-stop').onclick = () => stopQueueTTS(false);
     document.getElementById('btn-reader-rate').onclick = () => { state.speechRate = state.speechRate === 0.95 ? 0.75 : 0.95; saveAll(); showToast(`語速切換為 ${state.speechRate}x`); };
 
     async function callGeminiJSON(prompt) {
@@ -1714,11 +1700,38 @@
     document.getElementById('btn-qz-next').onclick = loadNextQuiz;
     document.getElementById('btn-qz-check').onclick = () => runQuizAICheck(document.getElementById('qz-user-input').value);
     document.getElementById('btn-qz-ai-new').onclick = async () => {
-      const st = document.getElementById('qz-status'); st.textContent = '✨ 正在請 AI 出新題...';
+      const st = document.getElementById('qz-status');
+      const mode = activeQuizMode;
+      const langName = LANG_CONFIG[activeLang].name;
+      const modeNames = { sentence: '句子盲測', vocab: '單字測驗', conj: '變化測驗', particle: '助詞／語氣詞測驗', mixed: '綜合隨機測驗' };
+      st.textContent = `✨ AI 正在產生「${modeNames[mode]}」新題...`;
       try {
-        const p = await callGeminiJSON(`請隨機出一句實用的${LANG_CONFIG[activeLang].name}情境句，回傳 JSON：{"catName":"情境","zh":"中文句子","hint":"提示","variants":[{"type":"禮貌","jp":"原文","kana":"讀音"},{"type":"口語","jp":"原文","kana":"讀音"}]}`);
-        currentQuizData = { kind: 'sentence', badge: `✨ AI 題 · ${p.catName || ''}`, item: p }; renderQuiz();
-      } catch (e) { st.textContent = '❌ ' + e.message; }
+        let p;
+        // 綜合模式先隨機決定題型，避免每次都落在句子題。
+        const kind = mode === 'mixed'
+          ? ['sentence', 'vocab', 'conj', 'particle'][Math.floor(Math.random() * 4)]
+          : mode;
+        if (kind === 'sentence') {
+          p = await callGeminiJSON(`你是${langName}教師。請全新創作一題「句子盲測」，不得重複常見固定題或只改一兩個字。主題從日常生活、追星、旅行、購物、交通、朋友聊天、工作等情境隨機挑選。請用繁體中文題目，並提供自然且正確的${langName}答案。只回傳 JSON：{"catName":"具體情境分類","zh":"中文提示句","hint":"簡短提示","variants":[{"type":"自然禮貌說法","jp":"${langName}原文","kana":"讀音"}]}`);
+          if (!p.zh || !Array.isArray(p.variants) || !p.variants.length) throw new Error('AI 回傳的句子題格式不完整');
+          currentQuizData = { kind: 'sentence', badge: `✨ AI 題 · ${p.catName || '句子盲測'}`, item: p };
+        } else if (kind === 'vocab') {
+          p = await callGeminiJSON(`你是${langName}教師。請隨機挑選一個實用且不要太初階的${langName}單字，產生全新單字測驗。不可使用餐廳點餐作為預設主題，主題從生活、追星、旅行、購物、情緒、社交、工作等隨機選。只回傳 JSON：{"word":"${langName}單字","meaning":"繁體中文意思","pos":"詞性","posType":"verb/noun/adj/particle","kana":"讀音","level":"程度"}`);
+          if (!p.word || !p.meaning) throw new Error('AI 回傳的單字題格式不完整');
+          currentQuizData = { kind: 'vocab', badge: `✨ AI 單字 · ${p.pos || '單字'}`, vocab: p };
+        } else if (kind === 'conj') {
+          p = await callGeminiJSON(`你是${langName}文法教師。請隨機設計一題${langName}單字變化測驗，涵蓋不同動詞、形容詞或常見句型，不要固定餐廳情境。請提供原形、中文意思、指定變化名稱、正確答案及讀音。只回傳 JSON：{"word":"原形","meaning":"繁體中文意思","kana":"原形讀音","label":"指定變化／用法","jp":"正確變化後的形式","formKana":"答案讀音"}`);
+          if (!p.word || !p.jp || !p.label) throw new Error('AI 回傳的變化題格式不完整');
+          currentQuizData = { kind: 'conj', badge: '✨ AI 變化題', vocab: { word: p.word, meaning: p.meaning || '', kana: p.kana || '' }, form: { label: p.label, jp: p.jp, kana: p.formKana || '' } };
+        } else {
+          p = await callGeminiJSON(`你是${langName}文法教師。請隨機產生一題真正測試${activeLang === 'th' ? '泰語語氣詞或聲調' : '助詞／語氣詞'}的題目。${activeLang === 'ja' ? '範圍包含は、が、を、に、で、へ、と、も、から、まで、より等。' : activeLang === 'ko' ? '範圍包含은/는、이/가、을/를、에、에서、와/과、도、에게等。' : '範圍包含นะ、สิ、ครับ、ค่ะ、ไหม、หรือ、เลย等語氣詞及聲調。'}情境必須多樣，不可一直出餐廳點餐。只回傳 JSON：{"zh":"繁體中文題目","jpMask":"${langName}填空題，空格以（ ）表示","hint":"提示","particle":"正確答案","jp":"完整正確句子","kana":"讀音","toneKey":"","explain":"繁體中文文法解說"}`);
+          if (!p.zh || !p.jpMask || !p.particle || !p.jp) throw new Error('AI 回傳的助詞題格式不完整');
+          currentQuizData = { kind: 'particle', badge: `✨ AI ${activeLang === 'th' ? '語氣／聲調' : '助詞'}題`, particle: p };
+        }
+        renderQuiz();
+      } catch (e) {
+        st.textContent = `❌ ${e.message}`;
+      }
     };
     document.getElementById('btn-qz-reveal').onclick = () => {
       if (!currentQuizData) return;
