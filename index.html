@@ -61,6 +61,7 @@
           <span id="streak-count" class="font-bold text-amber-300">0</span>
           <span class="text-purple-100">天</span>
         </div>
+        <button id="btn-toggle-sfx" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white transition" title="開關點擊音效">🔊</button>
         <button id="btn-open-settings" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white transition" title="設定 API Key 與語速">⚙️</button>
       </div>
     </div>
@@ -69,6 +70,7 @@
     <div class="max-w-2xl mx-auto px-4 pb-2.5 flex gap-1.5 text-xs overflow-x-auto hide-scrollbar">
       <button data-tab="vocab" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-bold bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-sm transition">單字</button>
       <button data-tab="drill" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">句庫</button>
+      <button data-tab="article" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">📖 文章</button>
       <button data-tab="quiz" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">測驗</button>
       <button data-tab="tags" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">🏷️ 標籤</button>
       <button data-tab="ai" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">✨ AI 生成</button>
@@ -80,6 +82,12 @@
 
     <!-- VIEW 1: VOCAB (內建字典：等級分類 + 詞性分類 + 搜尋) -->
     <section id="view-vocab">
+      <div id="return-article-banner" class="hidden mb-3">
+        <button onclick="returnToArticle()" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-violet-900 to-purple-800 text-white text-xs font-bold shadow flex items-center justify-between hover:opacity-95 transition">
+          <span>← 返回剛剛閱讀的文章</span>
+          <span id="return-article-title" class="text-pink-200 truncate max-w-[160px]"></span>
+        </button>
+      </div>
       <div class="lune-card rounded-3xl p-3.5 mb-4 space-y-2.5">
         <div class="flex gap-2">
           <input id="vocab-search-input" type="text" placeholder="搜尋字典（日文、假名、羅馬拼音或中文）..." class="flex-1 px-3.5 py-2 rounded-2xl border border-purple-200 bg-white/90 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
@@ -128,6 +136,38 @@
       </div>
 
       <div id="cards-container" class="space-y-4"></div>
+    </section>
+
+
+    <!-- VIEW 2.5: ARTICLE (沈浸式閱讀 + Language Reactor 浮動字典 + 跳轉單字頁) -->
+    <section id="view-article" class="hidden">
+      <!-- 文章列表模式 -->
+      <div id="article-list-panel">
+        <div class="lune-card rounded-3xl p-4 mb-4 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-violet-950">📖 我的文章書櫃</h2>
+            <p class="text-[11px] text-purple-500">新增後 AI 會自動斷詞，點擊單字就能即時查意思</p>
+          </div>
+          <button id="btn-open-new-article" class="shrink-0 text-xs font-bold px-3.5 py-2 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 text-white shadow-sm hover:opacity-95">＋ 新增文章</button>
+        </div>
+        <div id="articles-list-container" class="space-y-3"></div>
+      </div>
+
+      <!-- 單篇文章閱讀模式 -->
+      <div id="article-reader-panel" class="hidden">
+        <div class="lune-card rounded-3xl p-4 mb-4">
+          <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-purple-100">
+            <button id="btn-back-article-list" class="text-xs font-bold px-3 py-1.5 rounded-full bg-purple-100 text-violet-900 hover:bg-purple-200">← 返回列表</button>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-article-speak-all" class="text-xs font-bold px-3 py-1.5 rounded-full bg-pink-50 text-pink-600 border border-pink-200 hover:bg-pink-100">🔊 朗讀全文</button>
+              <button id="btn-delete-article" class="text-xs px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100" title="刪除此文章">🗑️</button>
+            </div>
+          </div>
+          <h2 id="reader-title" class="text-lg font-bold text-violet-950 mb-1"></h2>
+          <p class="text-[11px] text-purple-500 mb-3">💡 點擊任何日文單字，下方會滑出重點字典卡</p>
+          <div id="reader-tokens" class="text-base leading-[2.2] tracking-wide jp-font flex flex-wrap gap-x-0.5 gap-y-1.5 items-baseline"></div>
+        </div>
+      </div>
     </section>
 
     <!-- VIEW 3: UNIFIED QUIZ (順序：句子盲測、單字測驗、變化測驗、助詞測驗、綜合隨機) -->
@@ -315,6 +355,63 @@
         <input id="input-new-tag" type="text" placeholder="輸入新標籤（如：容易念錯）" class="flex-1 px-3 py-2 rounded-2xl border border-purple-200 text-sm" />
         <button id="btn-add-custom-tag" class="px-4 py-2 rounded-2xl bg-violet-900 text-white text-sm font-bold">新增</button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- New Article Modal -->
+  <div id="new-article-modal" class="fixed inset-0 z-50 hidden bg-violet-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-5 shadow-2xl border border-purple-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base text-violet-950">＋ 新增日文文章</h3>
+        <button id="btn-close-new-article" class="w-8 h-8 rounded-full bg-purple-50 text-purple-700 font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-purple-800 mb-1">文章標題</label>
+          <input id="input-article-title" type="text" placeholder="例如：めでTAKIごはん日記、廣播筆記..." class="w-full px-3.5 py-2 rounded-2xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-purple-800 mb-1">貼上日文內容（建議短篇 1–3 段，斷詞更精準）</label>
+          <textarea id="input-article-content" rows="6" placeholder="今日はとてもいい天気ですね。カフェでコーヒーを飲みながら、日本語を勉強しました。" class="w-full px-3.5 py-2.5 rounded-2xl border border-purple-200 text-sm jp-font focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+        </div>
+        <button id="btn-save-new-article" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-600 text-white font-bold text-sm shadow hover:opacity-95 transition">
+          ✨ AI 自動斷詞並儲存文章
+        </button>
+        <p id="new-article-status" class="text-xs text-center text-purple-600 min-h-[18px]"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mini-Dictionary Bottom Sheet (Language Reactor 風格) -->
+  <div id="word-popup-backdrop" class="fixed inset-0 z-50 hidden bg-violet-950/30 backdrop-blur-[1px] flex items-end justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-purple-200 animate-slide-up">
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="pop-surface" class="text-xl font-bold text-violet-950 jp-font"></span>
+            <span id="pop-reading" class="text-sm text-pink-600 jp-font"></span>
+            <span id="pop-pos" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-violet-800"></span>
+          </div>
+          <p id="pop-base-row" class="text-xs text-purple-500 mt-0.5 hidden">原形：<strong id="pop-base" class="jp-font text-violet-900"></strong> <span id="pop-form-note" class="text-pink-600"></span></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-pop-speak" class="w-9 h-9 rounded-full bg-pink-50 border border-pink-200 text-pink-600 text-sm shadow-sm">🔊</button>
+          <button id="btn-close-word-popup" class="w-8 h-8 rounded-full bg-purple-50 text-purple-700 font-bold">✕</button>
+        </div>
+      </div>
+
+      <p id="pop-meaning" class="text-base font-bold text-violet-900 py-2 border-y border-purple-100 mb-3"></p>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button id="btn-pop-jump-vocab" class="hidden flex-1 py-2.5 rounded-2xl bg-violet-900 text-white text-xs font-bold shadow hover:bg-violet-800 transition">
+          📖 查看完整變形與例句
+        </button>
+        <button id="btn-pop-ai-add-vocab" class="hidden flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 text-white text-xs font-bold shadow hover:opacity-95 transition">
+          ✨ 請 AI 補進字典（產生變形與例句）
+        </button>
+      </div>
+      <p id="pop-status" class="text-xs text-center text-purple-600 mt-2 min-h-[16px]"></p>
     </div>
   </div>
 
@@ -1341,12 +1438,13 @@
           active ? 'font-bold bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-sm' : 'font-medium bg-white/10 text-purple-100 hover:bg-white/20'
         }`;
       });
-      ['vocab', 'drill', 'quiz', 'tags', 'ai'].forEach(v => {
+      ['vocab', 'drill', 'article', 'quiz', 'tags', 'ai'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
       });
       if (tab === 'vocab') renderVocab();
       if (tab === 'drill') { renderCategoryBar(); renderCards(); }
       if (tab === 'quiz' && !currentQuizData) loadNextQuiz();
+      if (tab === 'article') renderArticleList();
       if (tab === 'tags') renderTagsView();
     };
     document.querySelectorAll('.tab-btn').forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
@@ -1394,6 +1492,298 @@
         saveAll(); renderVocab(); document.getElementById('settings-modal').classList.add('hidden');
       }
     };
+
+
+
+    // ======= 📖 文章閱讀器 (Language Reactor 浮動字典 + 跳轉單字頁) =======
+    const ARTICLES_KEY = 'hanaspeak_v7_articles';
+    let articles = JSON.parse(localStorage.getItem(ARTICLES_KEY) || 'null') || [
+      {
+        id: 'art_demo',
+        title: '範例短文：咖啡廳日常（可自行刪除）',
+        raw: '今日はいい天気ですね。カフェでコーヒーを飲みながら、日本語を勉強しました。',
+        createdAt: new Date().toISOString().slice(0, 10),
+        tokens: [
+          { t: '今日', b: '今日', r: 'きょう', p: '名詞', m: '今天' },
+          { t: 'は', b: 'は', r: 'wa', p: '助詞', m: '提示主題' },
+          { t: 'いい', b: 'いい', r: 'いい', p: 'い形容詞', m: '好的' },
+          { t: '天気', b: '天気', r: 'てんき', p: '名詞', m: '天氣' },
+          { t: 'ですね。', b: '', r: '', p: '標點', m: '' },
+          { t: 'カフェ', b: 'カフェ', r: 'かふぇ', p: '名詞', m: '咖啡廳' },
+          { t: 'で', b: 'で', r: 'で', p: '助詞', m: '在（動作場所）' },
+          { t: 'コーヒー', b: 'コーヒー', r: 'こーひー', p: '名詞', m: '咖啡' },
+          { t: 'を', b: 'を', r: 'o', p: '助詞', m: '動作受詞' },
+          { t: '飲み', b: '飲む', r: 'のみ', p: '動詞', m: '喝', note: 'ます形字幹（+ながら＝一邊…一邊…）' },
+          { t: 'ながら', b: 'ながら', r: 'ながら', p: '助詞', m: '一邊…一邊…' },
+          { t: '、', b: '', r: '', p: '標點', m: '' },
+          { t: '日本語', b: '日本語', r: 'にほんご', p: '名詞', m: '日文' },
+          { t: 'を', b: 'を', r: 'o', p: '助詞', m: '動作受詞' },
+          { t: '勉強しました', b: '勉強する', r: 'べんきょうしました', p: '動詞', m: '唸書、學習', note: 'ます形過去式' },
+          { t: '。', b: '', r: '', p: '標點', m: '' }
+        ]
+      }
+    ];
+    let currentArticleId = null;
+    let cameFromArticle = false;
+    let currentPopupToken = null;
+
+    function saveArticles() {
+      localStorage.setItem(ARTICLES_KEY, JSON.stringify(articles));
+    }
+
+    function renderArticleList() {
+      document.getElementById('article-list-panel').classList.remove('hidden');
+      document.getElementById('article-reader-panel').classList.add('hidden');
+      const container = document.getElementById('articles-list-container');
+      if (!articles.length) {
+        container.innerHTML = `<div class="lune-card rounded-3xl p-8 text-center text-sm text-purple-500">書櫃裡還沒有文章。<br/>點右上角 <strong>「＋ 新增文章」</strong> 貼上日文歌詞或日記吧！</div>`;
+        return;
+      }
+      container.innerHTML = articles.map(a => `
+        <article onclick="openArticleReader('${a.id}')" class="lune-card rounded-3xl p-4 cursor-pointer hover:border-pink-300 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-violet-950 text-base">${a.title}</h3>
+              <p class="text-xs text-purple-600 line-clamp-2 mt-1 jp-font">${a.raw}</p>
+            </div>
+            <span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">${a.createdAt || ''}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.openArticleReader = function(id) {
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      currentArticleId = id;
+      cameFromArticle = false;
+      document.getElementById('return-article-banner').classList.add('hidden');
+      document.getElementById('article-list-panel').classList.add('hidden');
+      document.getElementById('article-reader-panel').classList.remove('hidden');
+      document.getElementById('reader-title').textContent = art.title;
+
+      const tokensEl = document.getElementById('reader-tokens');
+      tokensEl.innerHTML = (art.tokens || []).map((tk, idx) => {
+        if (tk.p === '標點' || !tk.m) {
+          return `<span class="text-violet-950">${tk.t}</span>`;
+        }
+        return `<span onclick="openWordPopup(${idx})" class="px-1 py-0.5 rounded-lg hover:bg-pink-100 hover:text-pink-700 active:bg-purple-200 cursor-pointer transition border-b border-dashed border-purple-300/80">${tk.t}</span>`;
+      }).join('');
+    };
+
+    window.openWordPopup = function(idx) {
+      const art = articles.find(a => a.id === currentArticleId);
+      if (!art || !art.tokens[idx]) return;
+      const tk = art.tokens[idx];
+      currentPopupToken = tk;
+
+      document.getElementById('pop-surface').textContent = tk.t;
+      document.getElementById('pop-reading').textContent = tk.r || '';
+      document.getElementById('pop-pos').textContent = tk.p || '';
+      document.getElementById('pop-meaning').textContent = tk.m || '';
+      document.getElementById('pop-status').textContent = '';
+
+      const baseRow = document.getElementById('pop-base-row');
+      if (tk.b && (tk.b !== tk.t || tk.note)) {
+        document.getElementById('pop-base').textContent = tk.b;
+        document.getElementById('pop-form-note').textContent = tk.note ? `（${tk.note}）` : '';
+        baseRow.classList.remove('hidden');
+      } else {
+        baseRow.classList.add('hidden');
+      }
+
+      const lookupWord = (tk.b || tk.t).trim();
+      const matchedVocab = vocabList.find(v => v.word === lookupWord || v.word === tk.t || v.kana === tk.r);
+      const jumpBtn = document.getElementById('btn-pop-jump-vocab');
+      const addBtn = document.getElementById('btn-pop-ai-add-vocab');
+
+      if (matchedVocab) {
+        jumpBtn.classList.remove('hidden');
+        addBtn.classList.add('hidden');
+        jumpBtn.onclick = () => {
+          document.getElementById('word-popup-backdrop').classList.add('hidden');
+          cameFromArticle = true;
+          document.getElementById('return-article-title').textContent = art.title;
+          document.getElementById('return-article-banner').classList.remove('hidden');
+          activeVocabLevel = 'ALL';
+          activeVocabPos = 'ALL';
+          vocabSearchQuery = matchedVocab.word;
+          document.getElementById('vocab-search-input').value = matchedVocab.word;
+          switchTab('vocab');
+        };
+      } else {
+        jumpBtn.classList.add('hidden');
+        addBtn.classList.remove('hidden');
+        addBtn.onclick = async () => {
+          const st = document.getElementById('pop-status');
+          st.textContent = `🤖 正在請 AI 把「${lookupWord}」補進字典...`;
+          try {
+            const prompt = `你是日文老師。請針對日文單字「${lookupWord}」（在文章中意思為：${tk.m}）產生完整學習卡片。每個變化都必須附上一句範例例句 (ex 與 exZh)。嚴格只回傳 JSON：
+{"level":"N4","posType":"verb 或 noun 或 adj 或 particle","word":"原形","kana":"純平假名","romaji":"羅馬拼音","meaning":"中文意思","pos":"詞性名稱","forms":[{"label":"變化名稱","jp":"變化後","kana":"假名","ex":"包含此變化的日文例句","exZh":"例句中文翻譯"}]}`;
+            const parsed = await callGeminiJSON(prompt);
+            parsed.id = 'v_' + Date.now();
+            vocabList.unshift(parsed);
+            saveAll();
+            st.textContent = `🎉 已將「${parsed.word}」加入字典！`;
+            jumpBtn.classList.remove('hidden');
+            addBtn.classList.add('hidden');
+            jumpBtn.onclick = () => {
+              document.getElementById('word-popup-backdrop').classList.add('hidden');
+              cameFromArticle = true;
+              document.getElementById('return-article-title').textContent = art.title;
+              document.getElementById('return-article-banner').classList.remove('hidden');
+              activeVocabLevel = 'ALL';
+              activeVocabPos = 'ALL';
+              vocabSearchQuery = parsed.word;
+              document.getElementById('vocab-search-input').value = parsed.word;
+              switchTab('vocab');
+            };
+          } catch (err) {
+            st.textContent = '❌ ' + err.message;
+          }
+        };
+      }
+
+      document.getElementById('word-popup-backdrop').classList.remove('hidden');
+    };
+
+    window.returnToArticle = function() {
+      cameFromArticle = false;
+      document.getElementById('return-article-banner').classList.add('hidden');
+      vocabSearchQuery = '';
+      document.getElementById('vocab-search-input').value = '';
+      switchTab('article');
+      if (currentArticleId) openArticleReader(currentArticleId);
+    };
+
+    document.getElementById('btn-close-word-popup').onclick = () => document.getElementById('word-popup-backdrop').classList.add('hidden');
+    document.getElementById('word-popup-backdrop').onclick = (e) => {
+      if (e.target.id === 'word-popup-backdrop') document.getElementById('word-popup-backdrop').classList.add('hidden');
+    };
+    document.getElementById('btn-pop-speak').onclick = () => currentPopupToken && speakJP(currentPopupToken.b || currentPopupToken.t);
+
+    document.getElementById('btn-back-article-list').onclick = renderArticleList;
+    document.getElementById('btn-article-speak-all').onclick = () => {
+      const art = articles.find(a => a.id === currentArticleId);
+      if (art) speakJP(art.raw);
+    };
+    document.getElementById('btn-delete-article').onclick = () => {
+      if (!currentArticleId || !confirm('確定要刪除這篇文章嗎？')) return;
+      articles = articles.filter(a => a.id !== currentArticleId);
+      saveArticles();
+      renderArticleList();
+    };
+
+    document.getElementById('btn-open-new-article').onclick = () => {
+      document.getElementById('new-article-status').textContent = '';
+      document.getElementById('new-article-modal').classList.remove('hidden');
+    };
+    document.getElementById('btn-close-new-article').onclick = () => document.getElementById('new-article-modal').classList.add('hidden');
+
+    document.getElementById('btn-save-new-article').onclick = async () => {
+      const title = document.getElementById('input-article-title').value.trim() || '未命名文章';
+      const content = document.getElementById('input-article-content').value.trim();
+      const st = document.getElementById('new-article-status');
+      if (!content) { st.textContent = '請先貼上日文文章內容'; return; }
+      st.textContent = '✨ AI 正在為文章斷詞與標註讀音...（約 2–5 秒）';
+      try {
+        const prompt = `請把以下日文文章依序斷詞成單字陣列，不要遺漏任何字或標點。嚴格只回傳 JSON 陣列（不要加外層物件）：
+[{"t":"原文片段","b":"單字原形(標點留空)","r":"平假名讀音(標點留空)","p":"詞性(如 名詞/動詞/い形容詞/な形容詞/助詞/副詞/標點)","m":"簡短繁體中文意思(標點留空)","note":"若為變化形請簡短標註，否則留空"}]
+文章內容：
+${content}`;
+        const tokens = await callGeminiJSON(prompt);
+        const newArt = {
+          id: 'art_' + Date.now(),
+          title,
+          raw: content,
+          createdAt: new Date().toISOString().slice(0, 10),
+          tokens: Array.isArray(tokens) ? tokens : (tokens.tokens || [])
+        };
+        articles.unshift(newArt);
+        saveArticles();
+        document.getElementById('input-article-title').value = '';
+        document.getElementById('input-article-content').value = '';
+        document.getElementById('new-article-modal').classList.add('hidden');
+        openArticleReader(newArt.id);
+      } catch (err) {
+        st.textContent = '❌ ' + err.message;
+      }
+    };
+
+    // ======= 遊戲點擊效果音 (Web Audio API，免外部音檔) =======
+    let sfxEnabled = JSON.parse(localStorage.getItem('hanaspeak_sfx') ?? 'true');
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, endFreq, duration, type = 'sine', vol = 0.08, delay = 0) {
+      if (!sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      const t = ctx.currentTime + delay;
+      osc.frequency.setValueAtTime(freq, t);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t + duration);
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + duration);
+    }
+
+    function sfxClick() {
+      playTone(680, 920, 0.06, 'sine', 0.07);
+    }
+
+    function sfxSuccess() {
+      playTone(587.33, 587.33, 0.1, 'triangle', 0.08, 0);
+      playTone(880, 880, 0.18, 'triangle', 0.08, 0.08);
+    }
+
+    function sfxSparkle() {
+      playTone(659.25, 659.25, 0.08, 'sine', 0.06, 0);
+      playTone(880, 880, 0.08, 'sine', 0.06, 0.06);
+      playTone(1174.66, 1174.66, 0.16, 'sine', 0.07, 0.12);
+    }
+
+    function updateSfxBtnUI() {
+      const btn = document.getElementById('btn-toggle-sfx');
+      if (btn) btn.textContent = sfxEnabled ? '🔊' : '🔇';
+    }
+
+    const sfxBtn = document.getElementById('btn-toggle-sfx');
+    if (sfxBtn) {
+      updateSfxBtnUI();
+      sfxBtn.onclick = () => {
+        sfxEnabled = !sfxEnabled;
+        localStorage.setItem('hanaspeak_sfx', JSON.stringify(sfxEnabled));
+        updateSfxBtnUI();
+        if (sfxEnabled) sfxSparkle();
+      };
+    }
+
+    // 全域按鈕點擊自動觸發可愛遊戲音效
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button');
+      if (!target || target.id === 'btn-toggle-sfx') return;
+      if (target.id === 'btn-modal-manual' || target.id === 'btn-qz-save-to-drill') {
+        sfxSuccess();
+      } else if (target.id === 'btn-qz-ai-new' || target.id === 'btn-ai-random-word' || target.id === 'btn-ai-spec-word' || target.id === 'btn-ai-generate' || target.id === 'btn-ai-random-topic' || target.id === 'btn-qz-check') {
+        sfxSparkle();
+      } else {
+        sfxClick();
+      }
+    }, true);
 
     // Init
     updateStatsUI();
