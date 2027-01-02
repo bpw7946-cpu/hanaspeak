@@ -1252,8 +1252,11 @@
               <p class="text-xs text-purple-900 mt-1"><strong>${v.meaning}</strong></p>
               ${renderTagBadges(v.id)}
             </div>
-            <button onclick="openTagModal('${v.id}', '${v.word.replace(/'/g,"\\'")}')" class="text-xs px-2.5 py-1 rounded-full bg-purple-100 hover:bg-pink-100 text-violet-800 font-bold">🏷️+</button>
-          </div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+  <button onclick="openTagModal('${v.id}', '${v.word.replace(/'/g,"\\'")}')" class="text-xs px-2.5 py-1 rounded-full bg-purple-100 hover:bg-pink-100 text-violet-800 font-bold">🏷️+</button>
+  ${pt === 'verb' ? `<button onclick="expandFullForms('${v.id}')" class="text-[10px] px-2.5 py-1 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 text-white font-bold shadow-sm hover:opacity-95 whitespace-nowrap">✨ 展開完整變化</button>` : ''}
+</div>
+
           <div class="space-y-2">${formsHTML}</div>
         </article>`;
     }
@@ -1702,14 +1705,45 @@
     window.selectAiMode = function(mode) { document.querySelectorAll('.ai-mode-btn').forEach(b => b.className = `ai-mode-btn py-2 rounded-xl transition ${b.dataset.aimode === mode ? 'font-bold bg-white text-violet-900 shadow-sm' : 'font-medium text-purple-700'}`); ['random', 'word', 'topic'].forEach(m => document.getElementById(`ai-panel-${m}`).classList.toggle('hidden', m !== mode)); };
     document.querySelectorAll('.ai-mode-btn').forEach(b => b.onclick = () => selectAiMode(b.dataset.aimode));
 
+        function getFullFormsRule(lang) {
+      if (lang === 'ja') {
+        return '如果這個字是「動詞」，forms 陣列請務必完整列出所有 14 種核心活用變化：ます形、て形、た形、ない形、なかった形、可能形、意向形、仮定形(ば)、命令形、禁止形、受身形(被動)、使役形、使役受身形、たい形，每個變化都要附 1 句自然例句與中文翻譯；如果是名詞或形容詞，列出常用變化或搭配即可。';
+      }
+      if (lang === 'ko') {
+        return '如果這個字是「動詞」，forms 陣列請列出所有常用語尾變化：해요體(禮貌)、합쇼體(正式敬語)、반말(半語)、過去式、未來式/推測、現在進行、否定(안)、不能(못)、想做(-고 싶다)、可以做(-을 수 있다)、請做(-으세요)、連結(-고/-어서)，每個都要附 1 句自然例句與中文翻譯；如果是名詞或形容詞，列出常用變化或搭配即可。';
+      }
+      return '泰文動詞沒有詞尾變化。如果這個字是「動詞」，forms 陣列請改列出所有高頻句型搭配公式：กำลัง(正在)、จะ(將要)、แล้ว(已經)、ไม่(否定)、ไม่ได้(不能)、อยาก(想)、ได้(可以)、ถูก(被動)、ให้(讓/使役)、หรือยัง(了嗎)、ไหม(嗎)，每個都要附 1 句自然例句與中文翻譯；如果是名詞或形容詞，列出常用搭配即可。';
+    }
+
     async function generateVocabWord(target) {
       const st = document.getElementById('ai-status');
-      st.textContent = '✨ AI 正在產生單字卡...';
+      st.textContent = '✨ AI 正在產生完整單字卡...';
       try {
-        const p = await callGeminiJSON(`你是${LANG_CONFIG[activeLang].name}老師。請產生 1 個${target ? '指定單字「'+target+'」' : '常用實用單字'}的學習卡，嚴格回傳 JSON：{"level":"${LANG_CONFIG[activeLang].levels[1]}","posType":"verb/noun/adj/particle","word":"原形","kana":"讀音","romaji":"拼音","meaning":"中文","pos":"詞性","forms":[{"label":"變化/用法","jp":"文字","kana":"讀音","ex":"例句","exZh":"中文翻譯"}]}`);
-        p.id = 'v_' + Date.now(); vocabList.unshift(p); saveAll(); st.textContent = `🎉 已加入「${p.word}」！`; switchTab('vocab');
+        const rule = getFullFormsRule(activeLang);
+        const p = await callGeminiJSON(`你是${LANG_CONFIG[activeLang].name}老師。請產生 1 個${target ? '指定單字「'+target+'」' : '常用實用單字'}的學習卡。${rule}\n嚴格只回傳 JSON：{"level":"${LANG_CONFIG[activeLang].levels[1]}","posType":"verb/noun/adj/particle","word":"原形","kana":"讀音","romaji":"拼音","meaning":"中文","pos":"詞性","forms":[{"label":"變化/用法","jp":"文字","kana":"讀音","ex":"例句","exZh":"中文翻譯"}]}`);
+        p.id = 'v_' + Date.now(); vocabList.unshift(p); saveAll(); st.textContent = `🎉 已加入「${p.word}」（共 ${(p.forms || []).length} 種變化/用法）！`; switchTab('vocab');
       } catch (e) { st.textContent = '❌ ' + e.message; }
     }
+
+    window.expandFullForms = async function(vocabId) {
+      const v = vocabList.find(x => x.id === vocabId);
+      if (!v) return;
+      showToast(`✨ 正在為「${v.word}」展開完整變化表...`);
+      try {
+        const rule = getFullFormsRule(activeLang);
+        const p = await callGeminiJSON(`你是${LANG_CONFIG[activeLang].name}老師。請針對單字「${v.word}」（意思：${v.meaning}）產生完整變化與例句。${rule}\n嚴格只回傳 JSON 陣列（只回傳 forms 陣列本身）：[{"label":"變化/用法名稱","jp":"變化後文字","kana":"讀音或拼音","ex":"例句","exZh":"中文翻譯"}]`);
+        const forms = Array.isArray(p) ? p : (p.forms || []);
+        if (forms.length) {
+          v.forms = forms;
+          saveAll();
+          renderVocab();
+          showToast(`🎉 已為「${v.word}」補齊 ${forms.length} 種變化／用法！`);
+        }
+      } catch (e) {
+        showToast('❌ 展開失敗：' + e.message);
+      }
+    };
+
     document.getElementById('btn-ai-random-word').onclick = () => generateVocabWord(null);
     document.getElementById('btn-ai-spec-word').onclick = () => generateVocabWord(document.getElementById('ai-word-input').value.trim());
 
