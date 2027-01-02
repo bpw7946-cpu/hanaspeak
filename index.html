@@ -129,7 +129,7 @@
       <button data-tab="article" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">📖 文章</button>
       <button data-tab="quiz" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">測驗</button>
       <button data-tab="tags" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">🏷️ 標籤</button>
-      <button data-tab="ai" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">✨ AI 生成</button>
+      <button data-tab="ai" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">✨ AI 生成器</button>
     </div>
   </header>
 
@@ -167,6 +167,9 @@
 
     <!-- VIEW 2: DRILL (Sentence Library) -->
     <section id="view-drill" class="hidden">
+      <div class="flex justify-end mb-2">
+        <button onclick="switchTab('ai'); selectAiMode('topic');" class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 text-white shadow-sm hover:opacity-95">⚡ AI 大量生成句庫</button>
+      </div>
       <div id="category-bar" class="flex gap-2 overflow-x-auto hide-scrollbar pb-3 mb-2"></div>
 
       <div class="lune-card flex flex-wrap items-center justify-between gap-2 mb-4 p-2.5 rounded-2xl text-xs">
@@ -335,22 +338,12 @@
     <!-- VIEW 6: AI GENERATOR -->
     <section id="view-ai" class="hidden">
       <div class="lune-card rounded-3xl p-5">
-        <h2 class="text-base font-bold text-violet-950 mb-3">✨ AI 練習生成器 <span id="ai-lang-badge" class="text-xs font-normal text-pink-600 ml-1"></span></h2>
+        <h2 class="text-base font-bold text-violet-950 mb-3">✨ AI 生成器 <span id="ai-lang-badge" class="text-xs font-normal text-pink-600 ml-1"></span></h2>
 
         <div class="grid grid-cols-3 gap-1.5 bg-purple-100/80 p-1 rounded-2xl mb-4 text-xs">
-          <button data-aimode="random" class="ai-mode-btn py-2 rounded-xl font-bold bg-white text-violet-900 shadow-sm">🎲 隨機/批次</button>
+          <button data-aimode="random" class="ai-mode-btn py-2 rounded-xl font-bold bg-white text-violet-900 shadow-sm">🎲 隨機/批次單字</button>
           <button data-aimode="word" class="ai-mode-btn py-2 rounded-xl font-medium text-purple-700">📖 指定單字</button>
-          <button data-aimode="topic" class="ai-mode-btn py-2 rounded-xl font-medium text-purple-700">💬 情境句庫</button>
-        </div>
-
-        <div class="mb-3">
-          <label class="block text-xs font-medium text-purple-800 mb-1">難度等級</label>
-          <select id="ai-level-select" class="w-full px-3.5 py-2.5 rounded-2xl border border-purple-200 text-sm bg-white">
-            <option value="N5 / A1 / 基礎">基礎（N5 / A1 / 旅遊日常）</option>
-            <option value="N4 / A2 / 初級">初級（N4 / A2 / 常用會話）</option>
-            <option value="N3 / B1 / 中級" selected>中級（N3 / B1 / 自然口語）</option>
-            <option value="N2-N1 / B2 / 進階">進階（N2-N1 / B2 / 道地表達）</option>
-          </select>
+          <button data-aimode="topic" class="ai-mode-btn py-2 rounded-xl font-medium text-purple-700">💬 批次句庫</button>
         </div>
 
         <div id="ai-panel-random" class="space-y-3">
@@ -382,18 +375,21 @@
         </div>
 
         <div id="ai-panel-topic" class="hidden space-y-3">
+          <p class="text-xs text-purple-600">可填寫想強化的主題（例如：追星、旅遊、咖啡廳），留空則由 AI 隨機挑選實用情境批次生成。</p>
           <div>
-            <label class="block text-xs font-medium text-purple-800 mb-1">想練習的情境主題</label>
-            <input id="ai-topic-input" type="text" placeholder="例如：買週邊排隊、問路、退稅..." class="w-full px-3.5 py-2.5 rounded-2xl border border-purple-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            <input id="ai-topic-input" type="text" placeholder="情境主題（選填，留空則隨機）" class="w-full px-3.5 py-2.5 rounded-2xl border border-purple-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button id="btn-ai-generate" class="py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:opacity-95 text-white font-bold text-sm shadow transition">
-              💬 生成指定情境句庫
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-ai-sent-batch" class="py-2.5 rounded-2xl bg-gradient-to-r from-violet-700 to-indigo-600 hover:opacity-95 text-white font-bold text-xs shadow transition">
+              ⚡ 一次生成 10 句
             </button>
-            <button id="btn-ai-random-topic" class="py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:opacity-95 text-white font-bold text-sm shadow transition">
-              🎲 隨機生成情境句庫
+            <button id="btn-ai-sent-loop" class="py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold text-xs shadow transition">
+              🔁 連續自動跑句庫
             </button>
           </div>
+          <button id="btn-ai-sent-stop" class="hidden w-full py-2 rounded-2xl bg-rose-500 text-white font-bold text-xs shadow transition">
+            ⏹ 停止自動生成句庫
+          </button>
         </div>
 
         <p id="ai-status" class="text-xs text-center text-purple-600 min-h-[20px] mt-3"></p>
@@ -482,9 +478,9 @@
     </div>
   </div>
 
-  <!-- Floating Mini-Dictionary Centered Popup (Fixed for Mobile!) -->
-  <div id="word-popup-backdrop" class="fixed inset-0 z-50 hidden bg-violet-950/40 backdrop-blur-[2px] flex items-center justify-center p-5">
-    <div class="bg-white/95 w-full max-w-xs rounded-3xl p-5 shadow-2xl border-2 border-purple-200/90 ring-4 ring-pink-200/30">
+  <!-- Floating Mini-Dictionary Centered Popup (Inline Examples & AI!) -->
+  <div id="word-popup-backdrop" class="fixed inset-0 z-50 hidden bg-violet-950/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white/95 w-full max-w-sm rounded-3xl p-5 shadow-2xl border-2 border-purple-200/90 ring-4 ring-pink-200/30 max-h-[82vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2 mb-2">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -504,15 +500,17 @@
 
       <div class="flex flex-col gap-2">
         <button id="btn-pop-jump-vocab" class="hidden w-full py-2.5 rounded-2xl bg-violet-900 text-white text-xs font-bold shadow hover:bg-violet-800 transition">
-          📖 查看完整變形與例句
+          📖 在此展開完整變形與例句
         </button>
         <button id="btn-pop-ai-add-vocab" class="hidden w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 text-white text-xs font-bold shadow hover:opacity-95 transition">
           ✨ 請 AI 補進字典
         </button>
         <button id="btn-pop-ask-ai" class="w-full py-2.5 rounded-2xl bg-purple-100 text-violet-900 border border-purple-200 text-xs font-bold hover:bg-purple-200 transition">
-          ❓ 問 AI 這裡怎麼用
+          ❓ 在此問 AI 這裡怎麼用
         </button>
       </div>
+
+      <div id="pop-inline-content" class="hidden mt-3 pt-3 border-t border-purple-100 text-xs space-y-2 text-violet-950"></div>
       <p id="pop-status" class="text-xs text-center text-purple-600 mt-2 min-h-[16px]"></p>
     </div>
   </div>
@@ -969,13 +967,16 @@
     let currentArticleId = null, cameFromArticle = false, currentPopupToken = null;
     let currentModalTarget = null, currentTagTargetId = null, loopTimer = null;
 
+    function pushAppHistory(tag) {
+      try { window.history.pushState({ luneModal: tag }, '', ''); } catch (e) {}
+    }
+
     function loadLangData(lang) {
       const cfg = LANG_CONFIG[lang], k = cfg.keys;
       try {
         categories = JSON.parse(localStorage.getItem(k.data) || 'null') || JSON.parse(JSON.stringify(DEFAULT_SENTENCES_BY_LANG[lang]));
         if (!categories.find(c => c.id === 'saved_quiz')) categories.unshift({ id: 'saved_quiz', name: '測驗收錄', icon: '📌', items: [] });
         vocabList = JSON.parse(localStorage.getItem(k.vocab) || 'null') || JSON.parse(JSON.stringify(DEFAULT_VOCAB_BY_LANG[lang]));
-        // 將舊版泰文「基礎／進階」標籤自動升級為 CEFR A1／B1
         if (lang === 'th') {
           vocabList.forEach(v => {
             if (v.level === '基礎') v.level = 'A1';
@@ -1308,7 +1309,6 @@
       document.getElementById('cards-container').innerHTML = (cat && cat.items.length) ? cat.items.map(buildCardHTML).join('') : `<div class="lune-card rounded-3xl p-8 text-center text-sm text-purple-500">這個分類目前還沒有句子喔！</div>`;
     }
 
-    // 相容舊版 HanaSpeak 的扁平 tokens 格式
     function normalizeArticleSegments(art) {
       if (art.segments && art.segments.length) return art.segments;
       if (art.tokens && art.tokens.length) {
@@ -1351,6 +1351,7 @@
       document.getElementById('thai-article-toggles').classList.toggle('hidden', activeLang !== 'th');
       stopQueueTTS(false);
       renderArticleSegments();
+      pushAppHistory('article-reader');
     };
 
     function renderArticleSegments() {
@@ -1396,6 +1397,10 @@
       document.getElementById('pop-meaning').textContent = tk.m || '';
       document.getElementById('pop-status').textContent = '';
 
+      const inlineBox = document.getElementById('pop-inline-content');
+      inlineBox.innerHTML = '';
+      inlineBox.classList.add('hidden');
+
       const baseRow = document.getElementById('pop-base-row');
       if (tk.b && (tk.b !== tk.t || tk.note)) {
         document.getElementById('pop-base').textContent = tk.b;
@@ -1407,17 +1412,23 @@
       const matched = vocabList.find(v => v.word === lookupWord || v.word === tk.t || v.kana === tk.r);
       const jumpBtn = document.getElementById('btn-pop-jump-vocab'), addBtn = document.getElementById('btn-pop-ai-add-vocab');
 
+      function renderInlineVocab(vObj) {
+        inlineBox.classList.remove('hidden');
+        const fontCls = LANG_CONFIG[activeLang].fontClass;
+        inlineBox.innerHTML = `<div class="font-bold text-violet-900 mb-1">📖 ${vObj.word}（${vObj.meaning}）變化與例句：</div>` +
+          (vObj.forms || []).map(f => `
+            <div class="p-2.5 rounded-2xl bg-purple-50/90 border border-purple-100">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-violet-800">${f.label}：${f.jp} <span class="text-pink-600 font-normal">(${f.kana || ''})</span></span>
+                <button onclick="speakText('${(f.jp || '').replace(/'/g, "\\'")}')" class="text-xs px-1.5">🔊</button>
+              </div>
+              ${f.ex ? `<div class="mt-1 pt-1 border-t border-purple-200/60 flex justify-between gap-2 items-start"><span class="${fontCls} text-violet-900">▸ ${f.ex}<br/><span class="text-purple-500 text-[11px]">${f.exZh || ''}</span></span><button onclick="speakText('${(f.ex || '').replace(/'/g, "\\'")}')" class="shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-white border border-pink-200 text-pink-600">聽</button></div>` : ''}
+            </div>`).join('');
+      }
+
       if (matched) {
         jumpBtn.classList.remove('hidden'); addBtn.classList.add('hidden');
-        jumpBtn.onclick = () => {
-          document.getElementById('word-popup-backdrop').classList.add('hidden');
-          cameFromArticle = true;
-          document.getElementById('return-article-title').textContent = art.title;
-          document.getElementById('return-article-banner').classList.remove('hidden');
-          vocabSearchQuery = matched.word;
-          document.getElementById('vocab-search-input').value = matched.word;
-          switchTab('vocab');
-        };
+        jumpBtn.onclick = () => renderInlineVocab(matched);
       } else {
         jumpBtn.classList.add('hidden'); addBtn.classList.remove('hidden');
         addBtn.onclick = async () => {
@@ -1428,11 +1439,25 @@
             parsed.id = 'v_' + Date.now(); vocabList.unshift(parsed); saveAll();
             st.textContent = `🎉 已加入字典！`;
             jumpBtn.classList.remove('hidden'); addBtn.classList.add('hidden');
-            jumpBtn.onclick = () => { document.getElementById('word-popup-backdrop').classList.add('hidden'); cameFromArticle = true; document.getElementById('return-article-title').textContent = art.title; document.getElementById('return-article-banner').classList.remove('hidden'); vocabSearchQuery = parsed.word; document.getElementById('vocab-search-input').value = parsed.word; switchTab('vocab'); };
+            jumpBtn.onclick = () => renderInlineVocab(parsed);
+            renderInlineVocab(parsed);
           } catch (e) { st.textContent = '❌ ' + e.message; }
         };
       }
+
+      document.getElementById('btn-pop-ask-ai').onclick = async () => {
+        inlineBox.classList.remove('hidden');
+        inlineBox.innerHTML = '<p class="text-purple-600">🤖 AI 老師正在解析中...</p>';
+        try {
+          const reply = await callGeminiText(`你是親切的${LANG_CONFIG[activeLang].name}老師。請簡短說明「${tk.t}」（原形：${tk.b || tk.t}）在下面這個句子裡的意思、變化與用法：\n「${art?.raw || tk.t}」\n請用繁體中文條列精簡回答。`);
+          inlineBox.innerHTML = `<div class="p-3 rounded-2xl bg-purple-50 border border-purple-200 whitespace-pre-wrap leading-relaxed">${reply}</div>`;
+        } catch (e) {
+          inlineBox.innerHTML = `<p class="text-rose-600">❌ ${e.message}</p>`;
+        }
+      };
+
       document.getElementById('word-popup-backdrop').classList.remove('hidden');
+      pushAppHistory('popup');
     };
 
     window.returnToArticle = function() {
@@ -1530,6 +1555,7 @@
       document.getElementById('modal-note').textContent = '💡 ' + (note || '反覆跟讀到不用思考就能講出來。');
       document.getElementById('modal-eval-box').classList.add('hidden');
       document.getElementById('drill-modal').classList.remove('hidden');
+      pushAppHistory('drill-modal');
     };
     document.getElementById('btn-close-modal').onclick = () => { stopQueueTTS(true); clearTimeout(loopTimer); if (activeRec) activeRec.stop(); document.getElementById('drill-modal').classList.add('hidden'); };
     document.getElementById('btn-modal-play').onclick = () => currentModalTarget && speakText(currentModalTarget.jp);
@@ -1547,7 +1573,7 @@
       });
     };
 
-    window.openTagModal = function(itemId, title) { currentTagTargetId = itemId; document.getElementById('tag-modal-target-title').textContent = `為「${title}」管理標籤：`; renderTagModalList(); document.getElementById('tag-modal').classList.remove('hidden'); };
+    window.openTagModal = function(itemId, title) { currentTagTargetId = itemId; document.getElementById('tag-modal-target-title').textContent = `為「${title}」管理標籤：`; renderTagModalList(); document.getElementById('tag-modal').classList.remove('hidden'); pushAppHistory('tag-modal'); };
     function renderTagModalList() {
       const assigned = state.itemTags[currentTagTargetId] || [];
       document.getElementById('tag-modal-list').innerHTML = state.tags.map(t => `<button onclick="toggleItemTag('${t.replace(/'/g,"\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${assigned.includes(t) ? 'bg-violet-600 text-white border-violet-600' : 'bg-purple-50 text-purple-800 border-purple-200'}">${assigned.includes(t) ? '✓ ' : '+ '}${t}</button>`).join('');
@@ -1624,11 +1650,16 @@
       if (!saved.items.some(x => x.zh === currentQuizData.item.zh)) { const copy = JSON.parse(JSON.stringify(currentQuizData.item)); copy.id = 'sq_' + Date.now(); saved.items.unshift(copy); saveAll(); }
       showToast('已加入句庫「📌 測驗收錄」！');
     };
-    document.getElementById('btn-qz-mic').onclick = () => toggleSpeechRecognition(document.getElementById('btn-qz-mic'), document.getElementById('qz-status'), t => { document.getElementById('qz-user-input').value = t; recordPractice(); document.getElementById('btn-qz-reveal').click(); });
+    document.getElementById('btn-qz-mic').onclick = () => toggleSpeechRecognition(document.getElementById('btn-qz-mic'), document.getElementById('qz-status'), t => {
+      document.getElementById('qz-user-input').value = t;
+      recordPractice();
+      document.getElementById('btn-qz-reveal').click();
+      if (state.apiKey) runQuizAICheck(t);
+    });
 
     document.getElementById('btn-back-article-list').onclick = renderArticleList;
     document.getElementById('btn-delete-article').onclick = () => { articles = articles.filter(a => a.id !== currentArticleId); saveAll(); renderArticleList(); showToast('已刪除文章'); };
-    document.getElementById('btn-open-new-article').onclick = () => document.getElementById('new-article-modal').classList.remove('hidden');
+    document.getElementById('btn-open-new-article').onclick = () => { document.getElementById('new-article-modal').classList.remove('hidden'); pushAppHistory('new-article'); };
     document.getElementById('btn-close-new-article').onclick = () => document.getElementById('new-article-modal').classList.add('hidden');
     document.getElementById('btn-save-new-article').onclick = async () => {
       const title = document.getElementById('input-article-title').value.trim() || '未命名文章';
@@ -1650,7 +1681,8 @@
 
     document.getElementById('btn-close-word-popup').onclick = () => document.getElementById('word-popup-backdrop').classList.add('hidden');
     document.getElementById('word-popup-backdrop').onclick = (e) => { if (e.target.id === 'word-popup-backdrop') document.getElementById('word-popup-backdrop').classList.add('hidden'); };
-    document.getElementById('btn-pop-speak').onclick = () => currentPopupToken && speakText(currentPopupToken.b || currentPopupToken.t);
+    document.getElementById('btn-pop-speak').onclick = () => currentPopupToken && speakText(currentPopupToken.t);
+
     window.askArticleAI = async function(q) {
       const art = articles.find(a => a.id === currentArticleId); if (!art || !q.trim()) return;
       const log = document.getElementById('art-ai-chat-log');
@@ -1665,35 +1697,23 @@
     };
     document.getElementById('btn-art-ai-send').onclick = () => { const inp = document.getElementById('art-ai-input'); if (inp.value.trim()) { askArticleAI(inp.value.trim()); inp.value = ''; } };
     document.getElementById('btn-art-ai-clear').onclick = () => { document.getElementById('art-ai-chat-log').innerHTML = ''; };
-    document.getElementById('btn-pop-ask-ai').onclick = () => { if (currentPopupToken) { document.getElementById('word-popup-backdrop').classList.add('hidden'); askArticleAI(`請問「${currentPopupToken.t}」在這裡的意思跟用法？`); } };
 
     document.querySelectorAll('.tcat-btn').forEach(btn => btn.onclick = () => { activeTagCat = btn.dataset.tcat; document.querySelectorAll('.tcat-btn').forEach(b => b.className = `tcat-btn flex-1 py-1.5 rounded-xl transition ${b.dataset.tcat === activeTagCat ? 'font-bold bg-white text-violet-900 shadow-sm' : 'font-medium text-purple-700'}`); renderTagsView(); });
     window.selectAiMode = function(mode) { document.querySelectorAll('.ai-mode-btn').forEach(b => b.className = `ai-mode-btn py-2 rounded-xl transition ${b.dataset.aimode === mode ? 'font-bold bg-white text-violet-900 shadow-sm' : 'font-medium text-purple-700'}`); ['random', 'word', 'topic'].forEach(m => document.getElementById(`ai-panel-${m}`).classList.toggle('hidden', m !== mode)); };
     document.querySelectorAll('.ai-mode-btn').forEach(b => b.onclick = () => selectAiMode(b.dataset.aimode));
 
     async function generateVocabWord(target) {
-      const st = document.getElementById('ai-status'), lvl = document.getElementById('ai-level-select').value;
+      const st = document.getElementById('ai-status');
       st.textContent = '✨ AI 正在產生單字卡...';
       try {
-        const p = await callGeminiJSON(`你是${LANG_CONFIG[activeLang].name}老師。請產生 1 個${target ? '指定單字「'+target+'」' : '常用實用單字'}（難度：${lvl}）的學習卡，嚴格回傳 JSON：{"level":"${LANG_CONFIG[activeLang].levels[1]}","posType":"verb/noun/adj/particle","word":"原形","kana":"讀音","romaji":"拼音","meaning":"中文","pos":"詞性","forms":[{"label":"變化/用法","jp":"文字","kana":"讀音","ex":"例句","exZh":"中文翻譯"}]}`);
+        const p = await callGeminiJSON(`你是${LANG_CONFIG[activeLang].name}老師。請產生 1 個${target ? '指定單字「'+target+'」' : '常用實用單字'}的學習卡，嚴格回傳 JSON：{"level":"${LANG_CONFIG[activeLang].levels[1]}","posType":"verb/noun/adj/particle","word":"原形","kana":"讀音","romaji":"拼音","meaning":"中文","pos":"詞性","forms":[{"label":"變化/用法","jp":"文字","kana":"讀音","ex":"例句","exZh":"中文翻譯"}]}`);
         p.id = 'v_' + Date.now(); vocabList.unshift(p); saveAll(); st.textContent = `🎉 已加入「${p.word}」！`; switchTab('vocab');
       } catch (e) { st.textContent = '❌ ' + e.message; }
     }
     document.getElementById('btn-ai-random-word').onclick = () => generateVocabWord(null);
     document.getElementById('btn-ai-spec-word').onclick = () => generateVocabWord(document.getElementById('ai-word-input').value.trim());
 
-    async function generateTopic(topic) {
-      const st = document.getElementById('ai-status'); st.textContent = '✨ AI 正在產生情境句庫...';
-      try {
-        const p = await callGeminiJSON(`你是${LANG_CONFIG[activeLang].name}口說老師。請針對「${topic || '旅遊日常'}」產生 2 個實用句子，每個提供 3 種說法，嚴格回傳 JSON：{"name":"情境名稱","icon":"🌙","items":[{"zh":"中文","hint":"提示","variants":[{"type":"禮貌","jp":"原文","kana":"讀音","romaji":"拼音","note":"說明"},{"type":"自然口語","jp":"原文","kana":"讀音","romaji":"拼音","note":"說明"},{"type":"簡短版","jp":"原文","kana":"讀音","romaji":"拼音","note":"說明"}]}]}`);
-        p.id = 'ai_' + Date.now(); p.items.forEach((it, i) => it.id = `${p.id}_${i}`);
-        categories.splice(1, 0, p); activeCategoryId = p.id; saveAll(); switchTab('drill');
-      } catch (e) { st.textContent = '❌ ' + e.message; }
-    }
-    document.getElementById('btn-ai-generate').onclick = () => generateTopic(document.getElementById('ai-topic-input').value.trim());
-    document.getElementById('btn-ai-random-topic').onclick = () => generateTopic(null);
-
-    document.getElementById('btn-open-settings').onclick = () => { document.getElementById('input-api-key').value = state.apiKey || ''; document.getElementById('settings-modal').classList.remove('hidden'); };
+    document.getElementById('btn-open-settings').onclick = () => { document.getElementById('input-api-key').value = state.apiKey || ''; document.getElementById('settings-modal').classList.remove('hidden'); pushAppHistory('settings'); };
     document.getElementById('btn-close-settings').onclick = () => document.getElementById('settings-modal').classList.add('hidden');
     document.getElementById('btn-save-settings').onclick = () => { state.apiKey = document.getElementById('input-api-key').value.trim(); saveAll(); document.getElementById('settings-modal').classList.add('hidden'); showToast('設定已儲存 ✦'); };
     document.getElementById('btn-reset-progress').onclick = () => { state.progress = {}; saveAll(); renderVocab(); document.getElementById('settings-modal').classList.add('hidden'); showToast('已重置目前語言熟練度'); };
@@ -1741,7 +1761,7 @@
     updateStatsUI();
     switchTab(activeTab);
 
-    // ======= Auto-load External JSON Vocab Packs (JA / KO / TH) =======
+    // Auto-load External JSON Vocab Packs (JA / KO / TH)
     async function loadExternalVocabPacks() {
       const packs = [
         { file: './vocab_ja_jlpt_pack.json', lang: 'ja' },
@@ -1769,16 +1789,14 @@
     }
     loadExternalVocabPacks();
 
-    // ======= Batch 15 & Continuous Auto-Loop Generator =======
+    // Batch 15 Vocab & Continuous Auto-Loop Generator
     let autoBatchRunning = false;
-
     async function batchGenerateVocab(count = 15) {
       const st = document.getElementById('ai-status');
-      const lvl = document.getElementById('ai-level-select').value;
       const existing = vocabList.slice(0, 120).map(v => v.word).join(', ');
       st.textContent = `⚡ 正在生成 ${count} 個不重複的 ${LANG_CONFIG[activeLang].name} 單字...`;
 
-      const prompt = `你是專業的${LANG_CONFIG[activeLang].name}老師。請挑選 ${count} 個實用、核心、且【絕對不要重複】以下已存在清單的單字：[${existing}]。難度：${lvl}。
+      const prompt = `你是專業的${LANG_CONFIG[activeLang].name}老師。請挑選 ${count} 個實用、核心、且【絕對不要重複】以下已存在清單的單字：[${existing}]。
 每個單字必須包含 1～2 個變化或常用搭配例句。嚴格只回傳 JSON 陣列（不要加外層物件）：
 [{"level":"${LANG_CONFIG[activeLang].levels[1]}","posType":"verb 或 noun 或 adj 或 particle","word":"原形","kana":"讀音或拼音","romaji":"羅馬拼音","meaning":"中文意思","pos":"詞性","forms":[{"label":"變化/用法","jp":"文字","kana":"讀音","ex":"例句","exZh":"中文翻譯"}]}]`;
 
@@ -1804,9 +1822,7 @@
       try {
         const added = await batchGenerateVocab(15);
         st.textContent = `🎉 成功批次新增 ${added} 個單字！（目前共 ${vocabList.length} 字）`;
-      } catch (e) {
-        st.textContent = '❌ 批次生成失敗：' + e.message;
-      }
+      } catch (e) { st.textContent = '❌ 批次生成失敗：' + e.message; }
     };
 
     document.getElementById('btn-ai-auto-loop').onclick = async () => {
@@ -1815,12 +1831,9 @@
       const st = document.getElementById('ai-status');
       const stopBtn = document.getElementById('btn-ai-auto-stop');
       const loopBtn = document.getElementById('btn-ai-auto-loop');
-      stopBtn.classList.remove('hidden');
-      loopBtn.disabled = true;
-      loopBtn.classList.add('opacity-50');
+      stopBtn.classList.remove('hidden'); loopBtn.disabled = true; loopBtn.classList.add('opacity-50');
 
-      let totalAdded = 0;
-      let round = 0;
+      let totalAdded = 0, round = 0;
       while (autoBatchRunning) {
         round++;
         st.textContent = `🔁 自動補齊中：第 ${round} 輪（已新增 ${totalAdded} 字，目前總計 ${vocabList.length} 字）...`;
@@ -1835,15 +1848,111 @@
         }
       }
       autoBatchRunning = false;
-      stopBtn.classList.add('hidden');
-      loopBtn.disabled = false;
-      loopBtn.classList.remove('opacity-50');
+      stopBtn.classList.add('hidden'); loopBtn.disabled = false; loopBtn.classList.remove('opacity-50');
     };
 
     document.getElementById('btn-ai-auto-stop').onclick = () => {
       autoBatchRunning = false;
       document.getElementById('ai-status').textContent = '⏹ 已手動停止自動生成，已存下所有單字！';
     };
+
+    // Batch 10 Sentences & Continuous Auto-Loop Generator
+    let autoSentRunning = false;
+    async function batchGenerateSentences(count = 10) {
+      const st = document.getElementById('ai-status');
+      const topic = (document.getElementById('ai-topic-input')?.value || '').trim() || '旅遊、餐廳、購物、追星與日常閒聊';
+      st.textContent = `⚡ 正在批次生成 ${count} 個 ${LANG_CONFIG[activeLang].name} 實用句子...`;
+
+      const prompt = `你是專業的${LANG_CONFIG[activeLang].name}口說老師。請針對「${topic}」挑選 ${count} 個最實用的高頻句子，每句提供 3 種說法（禮貌、自然口語、簡短版）。
+嚴格只回傳 JSON 物件（不要多餘說明）：
+{"name":"${topic === '旅遊、餐廳、購物、追星與日常閒聊' ? 'AI 精選擴充' : topic}","icon":"🌙","items":[{"zh":"中文","hint":"使用時機提示","variants":[{"type":"禮貌","jp":"原文","kana":"讀音或拼音","romaji":"羅馬拼音","note":"說明"},{"type":"自然口語","jp":"原文","kana":"讀音或拼音","romaji":"羅馬拼音","note":"說明"},{"type":"簡短版","jp":"原文","kana":"讀音或拼音","romaji":"羅馬拼音","note":"說明"}]}]}`;
+
+      const parsed = await callGeminiJSON(prompt);
+      const items = Array.isArray(parsed.items) ? parsed.items : [];
+      const catName = parsed.name || 'AI 精選擴充';
+      let cat = categories.find(c => c.name === catName && c.id !== 'saved_quiz');
+      if (!cat) {
+        cat = { id: 'ai_cat_' + Date.now(), name: catName, icon: parsed.icon || '🌙', items: [] };
+        categories.splice(1, 0, cat);
+      }
+      const existZh = new Set(cat.items.map(x => x.zh));
+      let added = 0;
+      items.forEach((it, i) => {
+        if (it && it.zh && !existZh.has(it.zh)) {
+          it.id = `ai_s_${Date.now()}_${i}`;
+          cat.items.unshift(it);
+          existZh.add(it.zh);
+          added++;
+        }
+      });
+      activeCategoryId = cat.id;
+      saveAll();
+      if (activeTab === 'drill') { renderCategoryBar(); renderCards(); }
+      return added;
+    }
+
+    document.getElementById('btn-ai-sent-batch').onclick = async () => {
+      const st = document.getElementById('ai-status');
+      try {
+        const added = await batchGenerateSentences(10);
+        st.textContent = `🎉 成功批次新增 ${added} 句到句庫！`;
+      } catch (e) { st.textContent = '❌ 句庫生成失敗：' + e.message; }
+    };
+
+    document.getElementById('btn-ai-sent-loop').onclick = async () => {
+      if (autoSentRunning) return;
+      autoSentRunning = true;
+      const st = document.getElementById('ai-status');
+      const stopBtn = document.getElementById('btn-ai-sent-stop');
+      const loopBtn = document.getElementById('btn-ai-sent-loop');
+      stopBtn.classList.remove('hidden'); loopBtn.disabled = true; loopBtn.classList.add('opacity-50');
+      let total = 0, round = 0;
+      while (autoSentRunning) {
+        round++;
+        st.textContent = `🔁 句庫自動生成中：第 ${round} 輪（累計新增 ${total} 句）...`;
+        try {
+          const added = await batchGenerateSentences(10);
+          total += added;
+          st.textContent = `✅ 第 ${round} 輪完成，累計新增 ${total} 句！休息 2 秒後繼續...`;
+          await new Promise(r => setTimeout(r, 2000));
+        } catch (e) {
+          st.textContent = `⚠️ 第 ${round} 輪已暫停：${e.message}`;
+          break;
+        }
+      }
+      autoSentRunning = false;
+      stopBtn.classList.add('hidden'); loopBtn.disabled = false; loopBtn.classList.remove('opacity-50');
+    };
+
+    document.getElementById('btn-ai-sent-stop').onclick = () => {
+      autoSentRunning = false;
+      document.getElementById('ai-status').textContent = '⏹ 已手動停止自動生成句庫！';
+    };
+
+    // Google Phone Back-Swipe Gesture Support (History API)
+    window.addEventListener('popstate', () => {
+      const pop = document.getElementById('word-popup-backdrop');
+      if (pop && !pop.classList.contains('hidden')) {
+        pop.classList.add('hidden');
+        return;
+      }
+      for (const id of ['drill-modal', 'tag-modal', 'new-article-modal', 'settings-modal']) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains('hidden')) {
+          el.classList.add('hidden');
+          stopQueueTTS(true);
+          return;
+        }
+      }
+      if (cameFromArticle && activeTab === 'vocab') {
+        returnToArticle();
+        return;
+      }
+      const reader = document.getElementById('article-reader-panel');
+      if (activeTab === 'article' && reader && !reader.classList.contains('hidden')) {
+        renderArticleList();
+      }
+    });
   </script>
 </body>
 </html>
