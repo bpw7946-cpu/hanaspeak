@@ -200,7 +200,7 @@
         <div class="lune-card rounded-3xl p-4 mb-4 flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-violet-950">📖 我的文章書櫃</h2>
-            <p class="text-[11px] text-purple-500">支援分段朗讀、暫停/繼續/停止、點擊查字與 AI 助教</p>
+            <p class="text-[11px] text-purple-500">支援分段朗讀、點擊查字與 AI 助教</p>
           </div>
           <button id="btn-open-new-article" class="shrink-0 text-xs font-bold px-3.5 py-2 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 text-white shadow-sm hover:opacity-95">＋ 新增文章</button>
         </div>
@@ -208,7 +208,7 @@
       </div>
 
       <div id="article-reader-panel" class="hidden">
-        <div class="lune-card rounded-3xl p-4 mb-3 sticky top-[148px] z-20 space-y-2.5">
+        <div class="lune-card rounded-3xl p-4 mb-3 sticky top-[148px] z-20 space-y-2">
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-purple-100">
             <button id="btn-back-article-list" class="text-xs font-bold px-3 py-1.5 rounded-full bg-purple-100 text-violet-900 hover:bg-purple-200">← 返回列表</button>
             <div class="flex items-center gap-1.5">
@@ -228,11 +228,9 @@
             <h2 id="reader-title" class="text-base font-bold text-violet-950 truncate"></h2>
             <span id="reader-tts-status" class="shrink-0 text-[11px] font-medium text-purple-500">準備就緒</span>
           </div>
-
-          <p class="text-[11px] text-purple-400">點擊句子前方的 ▶ 播放；播放中再次點擊可暫停／繼續</p>
         </div>
 
-        <p class="text-[11px] text-purple-500 px-1 mb-2">💡 點左側 <strong>▶</strong> 從該句開始連念；點文字裡的<strong>單字</strong>開啟置中懸浮字典卡</p>
+        <p class="text-[11px] text-purple-500 px-1 mb-2">💡 點左側 <strong>▶</strong> 播放/暫停連念；點文字裡的<strong>單字</strong>開啟置中懸浮字典卡</p>
         <div id="reader-segments" class="space-y-2.5 mb-4"></div>
 
         <!-- Built-in AI Article Tutor -->
@@ -1072,9 +1070,9 @@
       if (!art || !art.segments || !art.segments[startIndex]) return;
       try {
         if (!('speechSynthesis' in window)) { showToast('此瀏覽器不支援語音朗讀'); return; }
-        // 點擊目前正在播放的句子：播放中暫停，暫停中繼續。
         if (ttsQueue.playing && ttsQueue.index === startIndex) {
-          if (ttsQueue.paused) resumeQueueTTS(); else pauseQueueTTS();
+          if (ttsQueue.paused) resumeQueueTTS();
+          else pauseQueueTTS();
           return;
         }
         window.speechSynthesis.cancel();
@@ -1120,13 +1118,21 @@
         if (ttsQueue.playing) {
           st.textContent = `${ttsQueue.paused ? '已暫停' : '正在朗讀'} 第 ${ttsQueue.index + 1}/${ttsQueue.segments.length} 句`;
           st.className = 'shrink-0 text-[11px] font-bold text-pink-600';
-        } else { st.textContent = '準備就緒'; st.className = 'shrink-0 text-[11px] font-medium text-purple-500'; }
+        } else {
+          st.textContent = '準備就緒';
+          st.className = 'shrink-0 text-[11px] font-medium text-purple-500';
+        }
       }
       document.querySelectorAll('[data-seg-idx]').forEach(card => {
-        const active = ttsQueue.playing && ttsQueue.index === Number(card.dataset.segIdx);
-        card.classList.toggle('segment-active', active);
+        const idx = Number(card.dataset.segIdx);
+        const isCurrent = ttsQueue.playing && ttsQueue.index === idx;
+        card.classList.toggle('segment-active', isCurrent);
         const btn = card.querySelector('button[onclick^="startArticleFrom"]');
-        if (btn) { btn.textContent = active ? (ttsQueue.paused ? '▶' : 'Ⅱ') : '▶'; btn.title = active ? (ttsQueue.paused ? '繼續播放' : '暫停播放') : '從此句開始朗讀'; }
+        if (btn) {
+          if (!isCurrent) { btn.textContent = '▶'; btn.title = '從此句開始朗讀'; }
+          else if (ttsQueue.paused) { btn.textContent = '▶'; btn.title = '繼續朗讀'; }
+          else { btn.textContent = '⏸'; btn.title = '暫停朗讀'; }
+        }
       });
     }
 
@@ -1208,7 +1214,6 @@
       return `<div class="flex flex-wrap gap-1 mt-1.5">${tags.map(t => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-violet-800 font-medium">#${t}</span>`).join('')}</div>`;
     }
 
-    // 切換單字卡片的變化與例句展開／摺疊
     window.toggleVocabForms = function(vocabId, count) {
       const box = document.getElementById(`vforms-${vocabId}`);
       const btn = document.getElementById(`vforms-btn-${vocabId}`);
@@ -1377,7 +1382,6 @@
       pushAppHistory('article-reader');
     };
 
-    // 切換該句的繁中翻譯顯示／收合
     window.toggleSegZh = function(sIdx) {
       const p = document.getElementById(`seg-zh-${sIdx}`);
       const btn = document.getElementById(`seg-zh-btn-${sIdx}`);
@@ -1386,7 +1390,6 @@
       btn.textContent = isHidden ? '👁 顯示中文翻譯' : '🙈 隱藏中文翻譯';
     };
 
-    // 若舊文章該句沒有翻譯，現場呼叫 AI 翻譯並存起來
     window.fetchSegZh = async function(sIdx) {
       const art = articles.find(a => a.id === currentArticleId);
       const seg = art?.segments?.[sIdx];
@@ -1699,40 +1702,66 @@
     document.querySelectorAll('.qmode-btn').forEach(btn => btn.onclick = () => { activeQuizMode = btn.dataset.qmode; document.querySelectorAll('.qmode-btn').forEach(b => b.className = `qmode-btn shrink-0 px-3 py-2 rounded-xl transition ${b.dataset.qmode === activeQuizMode ? 'font-bold bg-white text-violet-900 shadow-sm' : 'font-medium text-purple-700'}`); loadNextQuiz(); });
     document.getElementById('btn-qz-next').onclick = loadNextQuiz;
     document.getElementById('btn-qz-check').onclick = () => runQuizAICheck(document.getElementById('qz-user-input').value);
+
+    const recentAiQuizKeys = [];
+    const AI_TOPICS = ['交通搭車', '飯店入住', '問路指路', '超商結帳', '醫院藥局', '朋友聚會', '天氣心情', '工作職場', '興趣追星', '購物殺價'];
+
+    function pushRecentQuizKey(key) {
+      if (!key) return;
+      recentAiQuizKeys.unshift(key);
+      if (recentAiQuizKeys.length > 25) recentAiQuizKeys.pop();
+    }
+
     document.getElementById('btn-qz-ai-new').onclick = async () => {
       const st = document.getElementById('qz-status');
-      const mode = activeQuizMode;
       const langName = LANG_CONFIG[activeLang].name;
-      const modeNames = { sentence: '句子盲測', vocab: '單字測驗', conj: '變化測驗', particle: '助詞／語氣詞測驗', mixed: '綜合隨機測驗' };
-      st.textContent = `✨ AI 正在產生「${modeNames[mode]}」新題...`;
+      const seed = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const topic = AI_TOPICS[Math.floor(Math.random() * AI_TOPICS.length)];
+      const avoidList = recentAiQuizKeys.join('、');
+
+      let kind = activeQuizMode;
+      if (kind === 'mixed') {
+        const pool = ['sentence', 'vocab', 'conj', 'particle'];
+        kind = pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      st.textContent = `✨ 正在請 AI 出新的${langName}題目...`;
       try {
-        let p;
-        // 綜合模式先隨機決定題型，避免每次都落在句子題。
-        const kind = mode === 'mixed'
-          ? ['sentence', 'vocab', 'conj', 'particle'][Math.floor(Math.random() * 4)]
-          : mode;
-        if (kind === 'sentence') {
-          p = await callGeminiJSON(`你是${langName}教師。請全新創作一題「句子盲測」，不得重複常見固定題或只改一兩個字。主題從日常生活、追星、旅行、購物、交通、朋友聊天、工作等情境隨機挑選。請用繁體中文題目，並提供自然且正確的${langName}答案。只回傳 JSON：{"catName":"具體情境分類","zh":"中文提示句","hint":"簡短提示","variants":[{"type":"自然禮貌說法","jp":"${langName}原文","kana":"讀音"}]}`);
-          if (!p.zh || !Array.isArray(p.variants) || !p.variants.length) throw new Error('AI 回傳的句子題格式不完整');
-          currentQuizData = { kind: 'sentence', badge: `✨ AI 題 · ${p.catName || '句子盲測'}`, item: p };
-        } else if (kind === 'vocab') {
-          p = await callGeminiJSON(`你是${langName}教師。請隨機挑選一個實用且不要太初階的${langName}單字，產生全新單字測驗。不可使用餐廳點餐作為預設主題，主題從生活、追星、旅行、購物、情緒、社交、工作等隨機選。只回傳 JSON：{"word":"${langName}單字","meaning":"繁體中文意思","pos":"詞性","posType":"verb/noun/adj/particle","kana":"讀音","level":"程度"}`);
-          if (!p.word || !p.meaning) throw new Error('AI 回傳的單字題格式不完整');
-          currentQuizData = { kind: 'vocab', badge: `✨ AI 單字 · ${p.pos || '單字'}`, vocab: p };
+        if (kind === 'vocab') {
+          const p = await callGeminiJSON(`你是${langName}老師（亂數：${seed}）。請出 1 題「單字測驗」新題，主題偏向「${topic}」，絕對不要重複：${avoidList || '無'}。嚴格回傳 JSON：{"level":"${LANG_CONFIG[activeLang].levels[1]}","pos":"詞性","word":"單字","kana":"讀音","meaning":"中文意思"}`);
+          pushRecentQuizKey(p.word || p.meaning);
+          currentQuizData = { kind: 'vocab', badge: `✨ AI 單字 · ${p.level || topic}`, vocab: p };
         } else if (kind === 'conj') {
-          p = await callGeminiJSON(`你是${langName}文法教師。請隨機設計一題${langName}單字變化測驗，涵蓋不同動詞、形容詞或常見句型，不要固定餐廳情境。請提供原形、中文意思、指定變化名稱、正確答案及讀音。只回傳 JSON：{"word":"原形","meaning":"繁體中文意思","kana":"原形讀音","label":"指定變化／用法","jp":"正確變化後的形式","formKana":"答案讀音"}`);
-          if (!p.word || !p.jp || !p.label) throw new Error('AI 回傳的變化題格式不完整');
-          currentQuizData = { kind: 'conj', badge: '✨ AI 變化題', vocab: { word: p.word, meaning: p.meaning || '', kana: p.kana || '' }, form: { label: p.label, jp: p.jp, kana: p.formKana || '' } };
+          const conjPrompt = activeLang === 'ja'
+            ? '請挑 1 個日文動詞，指定 1 個活用形（如：て形、た形、ない形、可能形、受身形、使役形、使役受身形、意向形、仮定形、たい形）'
+            : activeLang === 'ko'
+              ? '請挑 1 個韓文動詞，指定 1 個語尾變化（如：해요體、過去式、未來式、進行式、否定、想做、可以做）'
+              : '請挑 1 個泰文動詞，指定 1 個高頻搭配（如：กำลัง 正在、จะ 將要、แล้ว 已經、ไม่ 否定、อยาก 想、ถูก 被動）';
+          const p = await callGeminiJSON(`你是${langName}老師（亂數：${seed}）。${conjPrompt}，絕對不要重複：${avoidList || '無'}。嚴格回傳 JSON：{"word":"原形","kana":"讀音","meaning":"中文","label":"變化名稱","jp":"變化後文字","exKana":"變化後讀音"}`);
+          pushRecentQuizKey(`${p.word}_${p.label}`);
+          currentQuizData = {
+            kind: 'conj',
+            badge: `✨ AI 變化 · ${p.label || ''}`,
+            vocab: { word: p.word, kana: p.kana, meaning: p.meaning },
+            form: { label: p.label, jp: p.jp, kana: p.exKana || '' }
+          };
+        } else if (kind === 'particle') {
+          const partRule = activeLang === 'th' ? '泰文語氣詞或聲調（如：นะ、สิ、เลย、หรือยัง、升調/降調）' : `${langName}助詞填空`;
+          const p = await callGeminiJSON(`你是${langName}老師（亂數：${seed}）。請出 1 題「${partRule}」新題，絕對不要重複：${avoidList || '無'}。嚴格回傳 JSON：{"zh":"中文句意","jpMask":"含（ ）的題目","hint":"提示","particle":"正確答案","jp":"完整例句","kana":"讀音","explain":"簡短解析"}`);
+          pushRecentQuizKey(p.particle || p.jp);
+          currentQuizData = { kind: 'particle', badge: `✨ AI ${activeLang === 'th' ? '語氣/聲調' : '助詞'}`, particle: p };
         } else {
-          p = await callGeminiJSON(`你是${langName}文法教師。請隨機產生一題真正測試${activeLang === 'th' ? '泰語語氣詞或聲調' : '助詞／語氣詞'}的題目。${activeLang === 'ja' ? '範圍包含は、が、を、に、で、へ、と、も、から、まで、より等。' : activeLang === 'ko' ? '範圍包含은/는、이/가、을/를、에、에서、와/과、도、에게等。' : '範圍包含นะ、สิ、ครับ、ค่ะ、ไหม、หรือ、เลย等語氣詞及聲調。'}情境必須多樣，不可一直出餐廳點餐。只回傳 JSON：{"zh":"繁體中文題目","jpMask":"${langName}填空題，空格以（ ）表示","hint":"提示","particle":"正確答案","jp":"完整正確句子","kana":"讀音","toneKey":"","explain":"繁體中文文法解說"}`);
-          if (!p.zh || !p.jpMask || !p.particle || !p.jp) throw new Error('AI 回傳的助詞題格式不完整');
-          currentQuizData = { kind: 'particle', badge: `✨ AI ${activeLang === 'th' ? '語氣／聲調' : '助詞'}題`, particle: p };
+          const p = await callGeminiJSON(`你是${langName}老師（亂數：${seed}）。請針對「${topic}」出 1 題全新的實用口說情境句（不要重複餐廳點餐，也不要重複：${avoidList || '無'}）。嚴格回傳 JSON：{"catName":"${topic}","zh":"中文句子","hint":"使用時機","variants":[{"type":"禮貌","jp":"原文","kana":"讀音"},{"type":"自然口語","jp":"原文","kana":"讀音"}]}`);
+          pushRecentQuizKey(p.zh);
+          currentQuizData = { kind: 'sentence', badge: `✨ AI 句子 · ${p.catName || topic}`, item: p };
         }
         renderQuiz();
+        st.textContent = '已產生新題目';
       } catch (e) {
-        st.textContent = `❌ ${e.message}`;
+        st.textContent = '❌ ' + e.message;
       }
     };
+
     document.getElementById('btn-qz-reveal').onclick = () => {
       if (!currentQuizData) return;
       const box = document.getElementById('qz-answer-box');
