@@ -80,7 +80,6 @@
 
     <div class="max-w-2xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between relative z-10">
       <div class="flex items-center gap-2.5">
-        <!-- Cute Wolf-Ear & Crescent Moon SVG Logo -->
         <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center shadow-md border border-amber-200/40 shrink-0">
           <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LUNÉ Wolf Moon Logo">
             <path d="M9 17.5L12 8.5L18.5 14.2" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -149,7 +148,7 @@
       <div class="lune-card rounded-3xl p-3.5 mb-4 space-y-2.5">
         <div class="flex gap-2">
           <input id="vocab-search-input" type="text" placeholder="搜尋字典（原文、讀音、羅馬拼音或中文）..." class="flex-1 px-3.5 py-2 rounded-2xl border border-purple-200 bg-white/90 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
-          <button onclick="switchTab('ai'); selectAiMode('word');" class="shrink-0 text-xs font-bold px-3.5 py-2 rounded-2xl bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow-sm hover:opacity-95">+ AI 擴充</button>
+          <button onclick="switchTab('ai'); selectAiMode('random');" class="shrink-0 text-xs font-bold px-3.5 py-2 rounded-2xl bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow-sm hover:opacity-95">+ AI 擴充</button>
         </div>
         <div id="vocab-level-bar" class="flex gap-1.5 overflow-x-auto hide-scrollbar text-xs items-center"></div>
         <div id="vocab-pos-bar" class="flex gap-1.5 overflow-x-auto hide-scrollbar text-xs items-center">
@@ -176,7 +175,6 @@
           <button id="toggle-zh" class="px-2.5 py-1 rounded-full border border-purple-200 bg-white text-purple-800 font-medium">隱中文</button>
           <button id="toggle-romaji" class="px-2.5 py-1 rounded-full border border-purple-200 bg-white text-purple-800 font-medium">羅馬拼音</button>
         </div>
-        <!-- Thai-specific toggles -->
         <div id="thai-drill-toggles" class="hidden w-full pt-2 mt-1 border-t border-purple-100 flex items-center gap-1.5 flex-wrap">
           <span class="text-[11px] font-bold text-amber-700 mr-0.5">🇹🇭 泰語輔助：</span>
           <button id="toggle-th-spacing" class="px-2.5 py-1 rounded-full border border-teal-400 bg-teal-50 text-teal-800 font-bold">斷詞空格：開</button>
@@ -193,9 +191,8 @@
       <div id="cards-container" class="space-y-4"></div>
     </section>
 
-    <!-- VIEW 3: ARTICLE READER (Queue TTS + Clickable Words + AI Tutor) -->
+    <!-- VIEW 3: ARTICLE READER -->
     <section id="view-article" class="hidden">
-      <!-- Article List Panel -->
       <div id="article-list-panel">
         <div class="lune-card rounded-3xl p-4 mb-4 flex items-center justify-between gap-2">
           <div>
@@ -207,9 +204,7 @@
         <div id="articles-list-container" class="space-y-3"></div>
       </div>
 
-      <!-- Article Reader Panel -->
       <div id="article-reader-panel" class="hidden">
-        <!-- Sticky Queue TTS Control Bar -->
         <div class="lune-card rounded-3xl p-4 mb-3 sticky top-[148px] z-20 space-y-2.5">
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-purple-100">
             <button id="btn-back-article-list" class="text-xs font-bold px-3 py-1.5 rounded-full bg-purple-100 text-violet-900 hover:bg-purple-200">← 返回列表</button>
@@ -247,7 +242,7 @@
           </div>
         </div>
 
-        <p class="text-[11px] text-purple-500 px-1 mb-2">💡 點左側 <strong>▶</strong> 從該句開始連念；點文字裡的<strong>單字</strong>開啟懸浮字典卡</p>
+        <p class="text-[11px] text-purple-500 px-1 mb-2">💡 點左側 <strong>▶</strong> 從該句開始連念；點文字裡的<strong>單字</strong>開啟置中懸浮字典卡</p>
         <div id="reader-segments" class="space-y-2.5 mb-4"></div>
 
         <!-- Built-in AI Article Tutor -->
@@ -343,7 +338,7 @@
         <h2 class="text-base font-bold text-violet-950 mb-3">✨ AI 練習生成器 <span id="ai-lang-badge" class="text-xs font-normal text-pink-600 ml-1"></span></h2>
 
         <div class="grid grid-cols-3 gap-1.5 bg-purple-100/80 p-1 rounded-2xl mb-4 text-xs">
-          <button data-aimode="random" class="ai-mode-btn py-2 rounded-xl font-bold bg-white text-violet-900 shadow-sm">🎲 隨機單字</button>
+          <button data-aimode="random" class="ai-mode-btn py-2 rounded-xl font-bold bg-white text-violet-900 shadow-sm">🎲 隨機/批次</button>
           <button data-aimode="word" class="ai-mode-btn py-2 rounded-xl font-medium text-purple-700">📖 指定單字</button>
           <button data-aimode="topic" class="ai-mode-btn py-2 rounded-xl font-medium text-purple-700">💬 情境句庫</button>
         </div>
@@ -359,9 +354,20 @@
         </div>
 
         <div id="ai-panel-random" class="space-y-3">
-          <p class="text-xs text-purple-600">AI 會自動隨機挑選字典裡還沒有的實用單字，產生<strong>變化／用法與每個例句</strong>，直接加入目前語言的字典。</p>
+          <p class="text-xs text-purple-600">AI 會自動避開字典裡已經有的單字，產生<strong>變化／用法與例句</strong>，直接存進目前語言的字典。</p>
           <button id="btn-ai-random-word" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 hover:opacity-95 text-white font-bold text-sm shadow transition">
-            🎲 AI 隨機生成單字練習
+            🎲 隨機生成 1 個單字
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-ai-batch-15" class="py-2.5 rounded-2xl bg-gradient-to-r from-violet-700 to-indigo-600 hover:opacity-95 text-white font-bold text-xs shadow transition">
+              ⚡ 一次生成 15 字
+            </button>
+            <button id="btn-ai-auto-loop" class="py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 text-white font-bold text-xs shadow transition">
+              🔁 連續自動跑 (可停止)
+            </button>
+          </div>
+          <button id="btn-ai-auto-stop" class="hidden w-full py-2 rounded-2xl bg-rose-500 text-white font-bold text-xs shadow transition">
+            ⏹ 停止自動生成
           </button>
         </div>
 
@@ -476,9 +482,9 @@
     </div>
   </div>
 
-  <!-- Floating Mini-Dictionary Bottom Sheet / Popup -->
-  <div id="word-popup-backdrop" class="fixed inset-0 z-50 hidden bg-violet-950/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-5">
-    <div class="bg-white/95 w-full sm:max-w-xs rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border-2 border-purple-200/90 ring-4 ring-pink-200/30">
+  <!-- Floating Mini-Dictionary Centered Popup (Fixed for Mobile!) -->
+  <div id="word-popup-backdrop" class="fixed inset-0 z-50 hidden bg-violet-950/40 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white/95 w-full max-w-xs rounded-3xl p-5 shadow-2xl border-2 border-purple-200/90 ring-4 ring-pink-200/30">
       <div class="flex items-start justify-between gap-2 mb-2">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -555,9 +561,6 @@
   <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 bg-violet-950/95 text-amber-50 border border-amber-200/30 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 transition-opacity duration-200 max-w-[90%] text-center z-[60]"></div>
 
   <script>
-    // =========================================================================
-    // 1. Language Config & Backwards-Compatible LocalStorage Keys
-    // =========================================================================
     const LANG_CONFIG = {
       ja: {
         name: '日文', flag: '🇯🇵', speechLang: 'ja-JP', fontClass: 'jp-font',
@@ -592,9 +595,6 @@
       return `<svg viewBox="0 0 60 32" class="w-20 h-11"><line x1="6" y1="16" x2="54" y2="16" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 2"/><path d="${m.path}" fill="none" stroke="${m.stroke}" stroke-width="3.2" stroke-linecap="round"/></svg>`;
     }
 
-    // =========================================================================
-    // 2. Expanded Built-in Vocab Lists (JA N5-N3, KO TOPIK, TH Core)
-    // =========================================================================
     const DEFAULT_VOCAB_BY_LANG = {
       ja: [
         { id: "v_taberu", level: "N5", posType: "verb", word: "食べる", kana: "たべる", romaji: "taberu", meaning: "吃", pos: "一段動詞", forms: [
@@ -737,9 +737,6 @@
       ]
     };
 
-    // =========================================================================
-    // 3. Expanded Built-in Sentence Libraries (Drill Tab)
-    // =========================================================================
     const DEFAULT_SENTENCES_BY_LANG = {
       ja: [
         { id: "saved_quiz", name: "測驗收錄", icon: "📌", items: [] },
@@ -941,22 +938,19 @@
 
     const DEFAULT_QUIZZES_BY_LANG = {
       ja: [
-        { zh: "我在咖啡廳看書。", jpMask: "カフェ（　）本を読みます。", hint: "動作發生的場所", particle: "で", jp: "カフェで本を読みます。", kana: "かふぇでほんをよみます。", explain: "動作發生的地點使用助詞「で」。" },
-        { zh: "明天我要去東京。", jpMask: "明日、東京（　）行きます。", hint: "移動的目的地", particle: "に / へ", jp: "明日、東京に行きます。", kana: "あした、とうきょうにいきます。", explain: "「に」強調到達目的地，「へ」強調方向。" }
+        { zh: "我在咖啡廳看書。", jpMask: "カフェ（ ）本を読みます。", hint: "動作發生的場所", particle: "で", jp: "カフェで本を読みます。", kana: "かふぇでほんをよみます。", explain: "動作發生的地點使用助詞「で」。" },
+        { zh: "明天我要去東京。", jpMask: "明日、東京（ ）行きます。", hint: "移動的目的地", particle: "に / へ", jp: "明日、東京に行きます。", kana: "あした、とうきょうにいきます。", explain: "「に」強調到達目的地，「へ」強調方向。" }
       ],
       ko: [
-        { zh: "我在咖啡廳唸書。", jpMask: "카페（　）공부해요.", hint: "動作發生的場所助詞", particle: "에서", jp: "카페에서 공부해요.", kana: "[카페에서 공부해요]", explain: "動作發生的地點使用「에서」。" },
-        { zh: "吃過飯了嗎？", jpMask: "밥（　）먹었어요?", hint: "有收尾音時的受格助詞", particle: "을", jp: "밥을 먹었어요?", kana: "[바블 머거써요]", explain: "ㅂ 收尾音後面接「을」，連音讀作 [바블]。" }
+        { zh: "我在咖啡廳唸書。", jpMask: "카페（ ）공부해요.", hint: "動作發生的場所助詞", particle: "에서", jp: "카페에서 공부해요.", kana: "[카페에서 공부해요]", explain: "動作發生的地點使用「에서」。" },
+        { zh: "吃過飯了嗎？", jpMask: "밥（ ）먹었어요?", hint: "有收尾音時的受格助詞", particle: "을", jp: "밥을 먹었어요?", kana: "[바블 머거써요]", explain: "ㅂ 收尾音後面接「을」，連音讀作 [바블]。" }
       ],
       th: [
         { zh: "「หมา (mǎa，狗)」是哪一個聲調？", jpMask: "เสียงจัตวา", hint: "先降到低谷再拉升", particle: "升調 (Rising)", jp: "หมา", kana: "mǎa", toneKey: "rising", explain: "หมา (mǎa) 是升調，與 ม้า (máa，馬/高調) 不同喔！" },
-        { zh: "催促朋友「快點來吧！」→ มาเร็ว（　）", jpMask: "มาเร็ว（　）", hint: "催促或鼓勵的語氣詞", particle: "สิ", jp: "มาเร็วสิ", kana: "maa reo sì", explain: "「สิ (sì)」帶有催促、鼓勵的語氣。" }
+        { zh: "催促朋友「快點來吧！」→ มาเร็ว（ ）", jpMask: "มาเร็ว（ ）", hint: "催促或鼓勵的語氣詞", particle: "สิ", jp: "มาเร็วสิ", kana: "maa reo sì", explain: "「สิ (sì)」帶有催促、鼓勵的語氣。" }
       ]
     };
 
-    // =========================================================================
-    // 4. App State & Pull-to-Refresh Persistence ('lunespeak_last_lang' / 'lunespeak_last_tab')
-    // =========================================================================
     let activeLang = localStorage.getItem('lunespeak_last_lang') || 'ja';
     if (!LANG_CONFIG[activeLang]) activeLang = 'ja';
     let activeTab = localStorage.getItem('lunespeak_last_tab') || 'vocab';
@@ -1017,38 +1011,7 @@
         localStorage.setItem('lunespeak_last_lang', activeLang);
         localStorage.setItem('lunespeak_last_tab', activeTab);
       } catch (e) {}
-      updateStatsUI();// 自動載入外部 JSON 詞庫並合併（避免重複加入）
-async function loadExternalVocabPacks() {
-  const packs = [
-    { file: './vocab_ja_jlpt_pack.json', target: 'ja' },
-    { file: './vocab_ko_pack.json', target: 'ko' },
-    { file: './vocab_th_pack.json', target: 'th' }
-  ];
-
-  for (const pack of packs) {
-    try {
-      const res = await fetch(pack.file);
-      if (!res.ok) continue;
-      const newItems = await res.json();
-
-      // 以目前單一語言版的 vocabList 為例（若是三語版則分別合併到對應語言的陣列）
-      if (pack.target === 'ja' && typeof vocabList !== 'undefined') {
-        const existingIds = new Set(vocabList.map(v => v.id));
-        const toAdd = newItems.filter(v => !existingIds.has(v.id));
-        if (toAdd.length > 0) {
-          vocabList.push(...toAdd);
-          saveAll();
-          if (typeof renderVocab === 'function') renderVocab();
-        }
-      }
-    } catch (e) {
-      console.log('跳過載入：', pack.file, e);
-    }
-  }
-}
-
-loadExternalVocabPacks();
-
+      updateStatsUI();
     }
 
     function recordPractice() {
@@ -1084,9 +1047,6 @@ loadExternalVocabPacks();
       toastTimer = setTimeout(() => { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
     }
 
-    // =========================================================================
-    // 5. Queue-based Article TTS Player
-    // =========================================================================
     const ttsQueue = { playing: false, paused: false, segments: [], index: -1 };
 
     function speakText(text, onEnd) {
@@ -1178,9 +1138,6 @@ loadExternalVocabPacks();
     document.getElementById('btn-tts-stop').onclick = () => stopQueueTTS(false);
     document.getElementById('btn-reader-rate').onclick = () => { state.speechRate = state.speechRate === 0.95 ? 0.75 : 0.95; saveAll(); showToast(`語速切換為 ${state.speechRate}x`); };
 
-    // =========================================================================
-    // 6. Gemini API & Speech Recognition
-    // =========================================================================
     async function callGeminiJSON(prompt) {
       if (!state.apiKey) { document.getElementById('settings-modal').classList.remove('hidden'); throw new Error('請先填入 Gemini API Key'); }
       const key = state.apiKey.trim();
@@ -1235,9 +1192,6 @@ loadExternalVocabPacks();
       return Math.min(100, Math.round((match / Math.max(s1.length, s2.length)) * 100));
     }
 
-    // =========================================================================
-    // 7. Renderers: Vocab, Drill, Article, Quiz, Tags
-    // =========================================================================
     function renderLevelBar() {
       const levels = LANG_CONFIG[activeLang].levels;
       document.getElementById('vocab-level-bar').innerHTML = `<span class="text-[11px] text-purple-400 shrink-0 mr-0.5 font-medium">等級</span>` +
@@ -1347,7 +1301,6 @@ loadExternalVocabPacks();
       document.getElementById('cards-container').innerHTML = (cat && cat.items.length) ? cat.items.map(buildCardHTML).join('') : `<div class="lune-card rounded-3xl p-8 text-center text-sm text-purple-500">這個分類目前還沒有句子喔！</div>`;
     }
 
-    // --- Article List & Reader ---
     function normalizeArticleSegments(art) {
       if (art.segments && art.segments.length) return art.segments;
       return (art.raw || '').split(/(?<=[。！？!?\n])/).map(s => s.trim()).filter(Boolean).map(t => ({ text: t, zh: '', tokens: [] }));
@@ -1464,7 +1417,6 @@ loadExternalVocabPacks();
       switchTab('article'); if (currentArticleId) openArticleReader(currentArticleId);
     };
 
-    // --- Quiz ---
     function loadNextQuiz() {
       let kind = activeQuizMode;
       if (kind === 'mixed') kind = ['sentence', 'vocab', 'conj', 'particle'][Math.floor(Math.random() * 4)];
@@ -1532,7 +1484,6 @@ loadExternalVocabPacks();
       } catch (e) { fb.innerHTML = `<p class="text-rose-600">❌ ${e.message}</p>`; }
     }
 
-    // --- Tags View ---
     function renderTagsView() {
       const bar = document.getElementById('tags-filter-bar');
       if (!activeTagFilter || !state.tags.includes(activeTagFilter)) activeTagFilter = state.tags[0] || '';
@@ -1545,9 +1496,6 @@ loadExternalVocabPacks();
     }
     window.selectTagFilter = function(t) { activeTagFilter = t; renderTagsView(); };
 
-    // =========================================================================
-    // 8. Event Wiring, AI Generator, SFX & Backup
-    // =========================================================================
     window.openDrillModalCustom = function(progressKey, badge, zh, jp, kana, romaji, note) {
       currentModalTarget = { progressKey, jp };
       document.getElementById('modal-variant-badge').textContent = badge;
@@ -1677,6 +1625,7 @@ loadExternalVocabPacks();
     };
 
     document.getElementById('btn-close-word-popup').onclick = () => document.getElementById('word-popup-backdrop').classList.add('hidden');
+    document.getElementById('word-popup-backdrop').onclick = (e) => { if (e.target.id === 'word-popup-backdrop') document.getElementById('word-popup-backdrop').classList.add('hidden'); };
     document.getElementById('btn-pop-speak').onclick = () => currentPopupToken && speakText(currentPopupToken.b || currentPopupToken.t);
     window.askArticleAI = async function(q) {
       const art = articles.find(a => a.id === currentArticleId); if (!art || !q.trim()) return;
@@ -1762,11 +1711,115 @@ loadExternalVocabPacks();
     sfxBtn.onclick = () => { sfxEnabled = !sfxEnabled; localStorage.setItem('hanaspeak_sfx', JSON.stringify(sfxEnabled)); sfxBtn.textContent = sfxEnabled ? '🔊' : '🔇'; if (sfxEnabled) playTone(680, 920, 0.08); };
     document.addEventListener('click', e => { if (e.target.closest('button') && e.target.id !== 'btn-toggle-sfx') playTone(680, 900, 0.05); }, true);
 
-    // Boot: Restore last visited language & tab (defaults to 'ja' + 'vocab')
+    // Boot
     loadLangData(activeLang);
     document.querySelectorAll('.lang-btn').forEach(b => b.className = `lang-btn py-1.5 rounded-xl transition flex items-center justify-center gap-1 ${b.dataset.lang === activeLang ? 'bg-white text-violet-950 shadow-sm' : 'text-purple-100 hover:bg-white/10'}`);
     updateStatsUI();
     switchTab(activeTab);
+
+    // ======= Auto-load External JSON Vocab Packs (JA / KO / TH) =======
+    async function loadExternalVocabPacks() {
+      const packs = [
+        { file: './vocab_ja_jlpt_pack.json', lang: 'ja' },
+        { file: './vocab_ko_pack.json', lang: 'ko' },
+        { file: './vocab_th_pack.json', lang: 'th' }
+      ];
+      for (const pack of packs) {
+        try {
+          const res = await fetch(pack.file);
+          if (!res.ok) continue;
+          const newItems = await res.json();
+          const k = LANG_CONFIG[pack.lang].keys;
+          let targetList = (pack.lang === activeLang)
+            ? vocabList
+            : (JSON.parse(localStorage.getItem(k.vocab) || 'null') || JSON.parse(JSON.stringify(DEFAULT_VOCAB_BY_LANG[pack.lang])));
+          const existingIds = new Set(targetList.map(v => v.id));
+          const toAdd = newItems.filter(v => !existingIds.has(v.id));
+          if (toAdd.length > 0) {
+            targetList.push(...toAdd);
+            localStorage.setItem(k.vocab, JSON.stringify(targetList));
+            if (pack.lang === activeLang && activeTab === 'vocab') renderVocab();
+          }
+        } catch (e) {}
+      }
+    }
+    loadExternalVocabPacks();
+
+    // ======= Batch 15 & Continuous Auto-Loop Generator =======
+    let autoBatchRunning = false;
+
+    async function batchGenerateVocab(count = 15) {
+      const st = document.getElementById('ai-status');
+      const lvl = document.getElementById('ai-level-select').value;
+      const existing = vocabList.slice(0, 120).map(v => v.word).join(', ');
+      st.textContent = `⚡ 正在生成 ${count} 個不重複的 ${LANG_CONFIG[activeLang].name} 單字...`;
+
+      const prompt = `你是專業的${LANG_CONFIG[activeLang].name}老師。請挑選 ${count} 個實用、核心、且【絕對不要重複】以下已存在清單的單字：[${existing}]。難度：${lvl}。
+每個單字必須包含 1～2 個變化或常用搭配例句。嚴格只回傳 JSON 陣列（不要加外層物件）：
+[{"level":"${LANG_CONFIG[activeLang].levels[1]}","posType":"verb 或 noun 或 adj 或 particle","word":"原形","kana":"讀音或拼音","romaji":"羅馬拼音","meaning":"中文意思","pos":"詞性","forms":[{"label":"變化/用法","jp":"文字","kana":"讀音","ex":"例句","exZh":"中文翻譯"}]}]`;
+
+      const arr = await callGeminiJSON(prompt);
+      const list = Array.isArray(arr) ? arr : (arr.words || arr.items || []);
+      const existSet = new Set(vocabList.map(v => v.word));
+      let added = 0;
+      list.forEach((item, i) => {
+        if (item && item.word && !existSet.has(item.word)) {
+          item.id = `v_ai_${Date.now()}_${i}`;
+          vocabList.unshift(item);
+          existSet.add(item.word);
+          added++;
+        }
+      });
+      saveAll();
+      if (activeTab === 'vocab') renderVocab();
+      return added;
+    }
+
+    document.getElementById('btn-ai-batch-15').onclick = async () => {
+      const st = document.getElementById('ai-status');
+      try {
+        const added = await batchGenerateVocab(15);
+        st.textContent = `🎉 成功批次新增 ${added} 個單字！（目前共 ${vocabList.length} 字）`;
+      } catch (e) {
+        st.textContent = '❌ 批次生成失敗：' + e.message;
+      }
+    };
+
+    document.getElementById('btn-ai-auto-loop').onclick = async () => {
+      if (autoBatchRunning) return;
+      autoBatchRunning = true;
+      const st = document.getElementById('ai-status');
+      const stopBtn = document.getElementById('btn-ai-auto-stop');
+      const loopBtn = document.getElementById('btn-ai-auto-loop');
+      stopBtn.classList.remove('hidden');
+      loopBtn.disabled = true;
+      loopBtn.classList.add('opacity-50');
+
+      let totalAdded = 0;
+      let round = 0;
+      while (autoBatchRunning) {
+        round++;
+        st.textContent = `🔁 自動補齊中：第 ${round} 輪（已新增 ${totalAdded} 字，目前總計 ${vocabList.length} 字）...`;
+        try {
+          const added = await batchGenerateVocab(15);
+          totalAdded += added;
+          st.textContent = `✅ 第 ${round} 輪完成，累計新增 ${totalAdded} 字！休息 2 秒後繼續...`;
+          await new Promise(r => setTimeout(r, 2000));
+        } catch (e) {
+          st.textContent = `⚠️ 第 ${round} 輪遇到錯誤已暫停：${e.message}`;
+          break;
+        }
+      }
+      autoBatchRunning = false;
+      stopBtn.classList.add('hidden');
+      loopBtn.disabled = false;
+      loopBtn.classList.remove('opacity-50');
+    };
+
+    document.getElementById('btn-ai-auto-stop').onclick = () => {
+      autoBatchRunning = false;
+      document.getElementById('ai-status').textContent = '⏹ 已手動停止自動生成，已存下所有單字！';
+    };
   </script>
 </body>
 </html>
