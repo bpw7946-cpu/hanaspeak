@@ -1,642 +1,1073 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#312e81" />
+  <meta name="theme-color" content="#2e1065" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LUNÉ✦Speak" />
   <title>LUNÉ✦Speak — 三語學習中心 (日 / 韓 / 泰)</title>
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Quicksand, Plus Jakarta Sans, Noto Sans TC / JP / KR / Thai -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
-            display: ['Quicksand', '"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
-            ja: ['"Noto Sans JP"', '"Noto Sans TC"', 'sans-serif'],
-            ko: ['"Noto Sans KR"', '"Noto Sans TC"', 'sans-serif'],
-            th: ['"Noto Sans Thai"', '"Noto Sans TC"', 'sans-serif'],
-          },
-          colors: {
-            moon: {
-              gold: '#FDE68A',
-              amber: '#F59E0B',
-              twilight: '#1E293B',
-              slate: '#334155',
-              lavender: '#EDE9FE',
-              ice: '#E0F2FE',
-            },
-          },
-        },
-      },
-    };
-  </script>
   <style>
-    /* 可愛時尚月光漸層背景 */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap');
+
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, sans-serif;
-      background: linear-gradient(160deg, #f5f3ff 0%, #e0f2fe 45%, #fef9c3 100%);
+      font-family: 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, #fdf2f8 0%, #f5f3ff 42%, #eff6ff 78%, #fefce8 100%);
+      color: #1e1b4b;
       -webkit-tap-highlight-color: transparent;
-    }
-    .dark body {
-      background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #172554 100%);
+      min-height: 100vh;
     }
 
-    .app-shell {
-      box-shadow: 0 28px 60px -15px rgba(49, 46, 129, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.75);
-      background: rgba(248, 250, 252, 0.88);
-      backdrop-filter: blur(18px);
-    }
-    .dark .app-shell {
-      box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(148, 163, 184, 0.18);
-      background: rgba(15, 23, 42, 0.9);
+    .font-display { font-family: 'Quicksand', 'Noto Sans TC', sans-serif; }
+    .jp-font { font-family: 'Noto Sans JP', 'Noto Sans TC', sans-serif; }
+    .ko-font { font-family: 'Noto Sans KR', 'Noto Sans TC', sans-serif; }
+    .th-font { font-family: 'Noto Sans Thai', 'Noto Sans TC', sans-serif; line-height: 1.75; }
+
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .lune-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 180, 254, 0.55);
+      box-shadow: 0 8px 26px -8px rgba(109, 40, 217, 0.14);
     }
 
-    .pearl-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-    }
-    .dark .pearl-card {
-      background: rgba(30, 41, 59, 0.82);
-      border: 1px solid rgba(71, 85, 105, 0.45);
+    .segment-active {
+      background: linear-gradient(135deg, rgba(253, 242, 248, 0.98), rgba(237, 233, 254, 0.98)) !important;
+      border-color: #ec4899 !important;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2), 0 8px 20px -6px rgba(139, 92, 246, 0.22) !important;
     }
 
-    .font-ja { font-family: 'Noto Sans JP', 'Noto Sans TC', sans-serif; }
-    .font-ko { font-family: 'Noto Sans KR', 'Noto Sans TC', sans-serif; }
-    .font-th { font-family: 'Noto Sans Thai', 'Noto Sans TC', sans-serif; line-height: 1.75; }
-
-    .fade-in { animation: fadeIn 0.24s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.92); opacity: 0.78; }
+      70% { transform: scale(1.28); opacity: 0; }
+      100% { transform: scale(0.92); opacity: 0; }
+    }
+    .recording-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      animation: pulse-ring 1.3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      z-index: -1;
     }
 
     @keyframes twinkle {
-      0%, 100% { opacity: 0.45; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.1); }
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.12); }
     }
-    .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
-    .twinkle-delay { animation: twinkle 3.8s ease-in-out 1.4s infinite; }
+    .twinkle { animation: twinkle 3s ease-in-out infinite; }
+    .twinkle-2 { animation: twinkle 3.6s ease-in-out 1.2s infinite; }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    ruby rt { font-size: 0.58em; color: #6366f1; font-weight: 600; }
-    .dark ruby rt { color: #fde68a; }
+    /* Thai 5-Tone Color Badges */
+    .tone-mid { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .tone-low { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+    .tone-falling { background: #fff7ed; color: #c2410c; border-color: #fdba74; }
+    .tone-high { background: #f5f3ff; color: #6d28d9; border-color: #c4b5fd; }
+    .tone-rising { background: #fefce8; color: #a16207; border-color: #fde047; }
   </style>
 </head>
-<body class="text-slate-800 dark:text-slate-100 flex justify-center sm:py-5 sm:px-4 min-h-screen transition-colors">
+<body class="flex flex-col pb-20">
 
-  <!-- 手機優先置中 APP 容器 -->
-  <div class="w-full max-w-[500px] min-h-screen sm:min-h-[850px] sm:rounded-[2.25rem] app-shell flex flex-col overflow-hidden relative">
+  <!-- Sticky Moonlight Header (&TEAM LUNÉ cute wolf & moon aesthetic) -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-[#1e1b4b] via-[#4c1d95] to-[#831843] text-white shadow-lg overflow-hidden">
+    <span class="pointer-events-none absolute top-2 right-24 text-amber-200/75 text-xs twinkle">✦</span>
+    <span class="pointer-events-none absolute bottom-2 right-6 text-pink-200/60 text-[10px] twinkle-2">✧</span>
 
-    <!-- 頂部夢幻月光 Header -->
-    <header class="relative bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-800 text-white px-4 pt-4 pb-3.5 rounded-b-[2rem] shadow-lg shrink-0 overflow-hidden">
-      <!-- 可愛極簡星月裝飾 -->
-      <span class="pointer-events-none absolute top-3 right-28 text-amber-200/70 text-xs twinkle">✦</span>
-      <span class="pointer-events-none absolute bottom-14 right-6 text-sky-200/50 text-[10px] twinkle-delay">✧</span>
-      <span class="pointer-events-none absolute top-10 left-4 text-amber-100/40 text-[10px] twinkle-delay">✦</span>
-
-      <div class="relative z-10 flex items-center justify-between gap-2">
-        <!-- 品牌 Logo：小狼耳 + 彎月 + 閃耀 -->
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-white/12 backdrop-blur-md border border-amber-200/35 flex items-center justify-center shadow-inner shrink-0">
-            <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LUNÉ wolf moon logo">
-              <!-- 小狼耳輪廓 -->
-              <path d="M9 17L12 8.5L18.5 14" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M31 17L28 8.5L21.5 14" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- 彎月 -->
-              <path d="M26.5 23.2A8.5 8.5 0 1 1 16.8 14.5a6.8 6.8 0 0 0 9.7 8.7Z" fill="#FDE68A" fill-opacity="0.92"/>
-              <!-- 四角星閃耀 -->
-              <path d="M29 12.5L29.7 14.3L31.5 15L29.7 15.7L29 17.5L28.3 15.7L26.5 15L28.3 14.3L29 12.5Z" fill="#FFFFFF"/>
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <h1 class="font-display text-lg font-bold tracking-tight text-white">LUNÉ<span class="text-amber-300 mx-0.5">✦</span>Speak</h1>
-            </div>
-            <p class="text-[11px] text-indigo-100/85 leading-tight" id="activeBrandSubtitle">Hana · 假名與敬語跟讀</p>
-          </div>
+    <div class="max-w-2xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between relative z-10">
+      <div class="flex items-center gap-2.5">
+        <!-- Cute Wolf-Ear & Crescent Moon SVG Logo -->
+        <div class="w-10 h-10 rounded-2xl bg-white/12 backdrop-blur-md flex items-center justify-center shadow-md border border-amber-200/40 shrink-0">
+          <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="LUNÉ Wolf Moon Logo">
+            <path d="M9 17.5L12 8.5L18.5 14.2" stroke="#FDE68A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M31 17.5L28 8.5L21.5 14.2" stroke="#FDE68A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M26.8 23.4A8.6 8.6 0 1 1 16.9 14.6a6.9 6.9 0 0 0 9.9 8.8Z" fill="#FDE68A"/>
+            <path d="M29.2 12L29.9 13.8L31.7 14.5L29.9 15.2L29.2 17L28.5 15.2L26.7 14.5L28.5 13.8L29.2 12Z" fill="#FBCFE8"/>
+          </svg>
         </div>
-
-        <!-- 右側工具按鈕 -->
-        <div class="flex items-center gap-1.5">
-          <button onclick="toggleTheme()" class="p-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 transition text-sm" title="切換月光深色 / 晨光淺色">
-            <span id="themeIcon">🌙</span>
-          </button>
-          <button onclick="openBackupModal()" class="p-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 transition text-sm" title="進度備份 (JSON 匯出/匯入)">
-            💾
-          </button>
+        <div>
+          <h1 class="font-display font-bold text-base leading-tight tracking-wide">
+            LUNÉ<span class="text-amber-200 mx-0.5">✦</span>Speak
+          </h1>
+          <p id="header-subtitle" class="text-[11px] text-purple-200/90 leading-tight">三語口說反射訓練 · 日文</p>
         </div>
       </div>
 
-      <!-- 可愛月光打卡進度徽章 -->
-      <div class="relative z-10 mt-3 grid grid-cols-4 gap-1.5 bg-white/10 backdrop-blur-md p-2 rounded-2xl border border-amber-200/20 text-center">
-        <div>
-          <div class="text-[10px] text-indigo-100/80">已完成</div>
-          <div class="text-sm font-bold text-white" id="statCompleted">0</div>
+      <div class="flex items-center gap-1.5">
+        <div class="bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full text-xs flex items-center gap-1 border border-white/20" title="連續練習天數">
+          <span>🔥</span>
+          <span id="streak-count" class="font-bold text-amber-300">0</span>
+          <span class="text-purple-100 hidden sm:inline">天</span>
         </div>
-        <div>
-          <div class="text-[10px] text-indigo-100/80">連續打卡</div>
-          <div class="text-sm font-bold text-amber-200"><span id="statStreak">1</span>天</div>
-        </div>
-        <div>
-          <div class="text-[10px] text-indigo-100/80">收藏句數</div>
-          <div class="text-sm font-bold text-sky-200" id="statBookmarks">0</div>
-        </div>
-        <div>
-          <div class="text-[10px] text-indigo-100/80">錯題本</div>
-          <div class="text-sm font-bold text-rose-200" id="statWrongs">0</div>
-        </div>
+        <button id="btn-toggle-sfx" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white transition" title="開關點擊音效">🔊</button>
+        <button id="btn-open-settings" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white transition" title="設定 API Key、語速與備份">⚙️</button>
       </div>
+    </div>
 
-      <!-- 頂部三語切換器 -->
-      <div class="relative z-10 mt-3 bg-black/20 p-1 rounded-2xl grid grid-cols-3 gap-1 text-xs font-semibold">
-        <button data-lang="ja" class="lang-btn py-2 rounded-xl transition flex items-center justify-center gap-1 bg-white text-indigo-950 shadow-sm">
+    <!-- Language Switcher Pills -->
+    <div class="max-w-2xl mx-auto px-4 pb-2 relative z-10">
+      <div class="bg-black/25 p-1 rounded-2xl grid grid-cols-3 gap-1 text-xs font-bold">
+        <button data-lang="ja" class="lang-btn py-1.5 rounded-xl transition flex items-center justify-center gap-1 bg-white text-violet-950 shadow-sm">
           <span>🇯🇵</span><span>日文</span>
         </button>
-        <button data-lang="ko" class="lang-btn py-2 rounded-xl transition flex items-center justify-center gap-1 text-indigo-100/85 hover:bg-white/10">
+        <button data-lang="ko" class="lang-btn py-1.5 rounded-xl transition flex items-center justify-center gap-1 text-purple-100 hover:bg-white/10">
           <span>🇰🇷</span><span>韓文</span>
         </button>
-        <button data-lang="th" class="lang-btn py-2 rounded-xl transition flex items-center justify-center gap-1 text-indigo-100/85 hover:bg-white/10">
+        <button data-lang="th" class="lang-btn py-1.5 rounded-xl transition flex items-center justify-center gap-1 text-purple-100 hover:bg-white/10">
           <span>🇹🇭</span><span>泰文</span>
         </button>
       </div>
-    </header>
-
-    <!-- 共用朗讀語速列 -->
-    <div class="px-4 py-2 bg-white/75 dark:bg-slate-900/60 backdrop-blur-md border-b border-indigo-100/80 dark:border-slate-800 flex items-center justify-between text-xs shrink-0">
-      <div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 font-medium">
-        <span class="text-amber-500">✦</span><span>朗讀語速</span>
-      </div>
-      <div class="flex items-center gap-1 bg-indigo-50/90 dark:bg-slate-800 p-0.5 rounded-full border border-indigo-100 dark:border-slate-700">
-        <button data-speed="0.75" class="speed-btn px-2.5 py-1 rounded-full font-semibold transition text-slate-600 dark:text-slate-300">0.75x</button>
-        <button data-speed="1" class="speed-btn px-2.5 py-1 rounded-full font-semibold transition bg-white dark:bg-indigo-900 text-indigo-900 dark:text-amber-200 shadow-sm">1.0x</button>
-        <button data-speed="1.2" class="speed-btn px-2.5 py-1 rounded-full font-semibold transition text-slate-600 dark:text-slate-300">1.2x</button>
-      </div>
     </div>
 
-    <!-- 主內容捲動區 -->
-    <main class="flex-1 overflow-y-auto px-4 py-4 pb-24 space-y-4" id="mainScroll">
-      <div id="viewContainer" class="space-y-4 fade-in"></div>
-    </main>
+    <!-- Navigation Tabs (original order) -->
+    <div class="max-w-2xl mx-auto px-4 pb-2.5 flex gap-1.5 text-xs overflow-x-auto hide-scrollbar relative z-10">
+      <button data-tab="vocab" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-bold bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-sm transition">單字</button>
+      <button data-tab="drill" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">句庫</button>
+      <button data-tab="article" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">📖 文章</button>
+      <button data-tab="quiz" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">測驗</button>
+      <button data-tab="tags" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">🏷️ 標籤</button>
+      <button data-tab="ai" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">✨ AI 生成</button>
+    </div>
+  </header>
 
-    <!-- 底部單手圓潤導覽列 -->
-    <nav class="fixed sm:absolute bottom-0 left-0 right-0 max-w-[500px] mx-auto bg-white/90 dark:bg-slate-900/92 backdrop-blur-xl border-t border-indigo-100/80 dark:border-slate-800 px-2.5 py-2 grid grid-cols-4 gap-1 z-30">
-      <button data-tab="articles" class="nav-btn py-1.5 px-1 rounded-2xl flex flex-col items-center gap-0.5 text-[11px] font-semibold transition text-slate-500 dark:text-slate-400">
-        <span class="text-base leading-none">📰</span>
-        <span>文章閱讀</span>
-      </button>
-      <button data-tab="vocab" class="nav-btn py-1.5 px-1 rounded-2xl flex flex-col items-center gap-0.5 text-[11px] font-semibold transition text-indigo-900 dark:text-amber-200 bg-indigo-50 dark:bg-indigo-950/70">
-        <span class="text-base leading-none">🃏</span>
-        <span>單字句庫</span>
-      </button>
-      <button data-tab="quiz" class="nav-btn py-1.5 px-1 rounded-2xl flex flex-col items-center gap-0.5 text-[11px] font-semibold transition text-slate-500 dark:text-slate-400">
-        <span class="text-base leading-none">📝</span>
-        <span>互動測驗</span>
-      </button>
-      <button data-tab="review" class="nav-btn py-1.5 px-1 rounded-2xl flex flex-col items-center gap-0.5 text-[11px] font-semibold transition text-slate-500 dark:text-slate-400">
-        <span class="text-base leading-none">⭐</span>
-        <span>收藏錯題</span>
-      </button>
-    </nav>
+  <!-- Main Content -->
+  <main class="max-w-2xl w-full mx-auto px-4 pt-4 flex-1">
 
-    <!-- JSON 備份 Modal -->
-    <div id="backupModal" class="hidden fixed inset-0 bg-indigo-950/55 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div class="pearl-card rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4 fade-in">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="text-amber-400">✦</span>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">進度備份與還原</h3>
+    <!-- VIEW 1: VOCAB -->
+    <section id="view-vocab">
+      <div id="return-article-banner" class="hidden mb-3">
+        <button onclick="returnToArticle()" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-violet-900 to-purple-800 text-white text-xs font-bold shadow flex items-center justify-between hover:opacity-95 transition">
+          <span>← 返回剛剛閱讀的文章</span>
+          <span id="return-article-title" class="text-pink-200 truncate max-w-[160px]"></span>
+        </button>
+      </div>
+
+      <div class="lune-card rounded-3xl p-3.5 mb-4 space-y-2.5">
+        <div class="flex gap-2">
+          <input id="vocab-search-input" type="text" placeholder="搜尋字典（原文、讀音、羅馬拼音或中文）..." class="flex-1 px-3.5 py-2 rounded-2xl border border-purple-200 bg-white/90 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          <button onclick="switchTab('ai'); selectAiMode('word');" class="shrink-0 text-xs font-bold px-3.5 py-2 rounded-2xl bg-gradient-to-r from-violet-500 to-pink-500 text-white shadow-sm hover:opacity-95">+ AI 擴充</button>
+        </div>
+
+        <!-- Level Filter -->
+        <div id="vocab-level-bar" class="flex gap-1.5 overflow-x-auto hide-scrollbar text-xs items-center"></div>
+
+        <!-- POS Filter -->
+        <div id="vocab-pos-bar" class="flex gap-1.5 overflow-x-auto hide-scrollbar text-xs items-center">
+          <span class="text-[11px] text-purple-400 shrink-0 mr-0.5 font-medium">詞性</span>
+          <button data-vpos="ALL" class="vpos-btn shrink-0 px-3 py-1 rounded-full font-bold bg-pink-500 text-white border border-pink-500">全部</button>
+          <button data-vpos="verb" class="vpos-btn shrink-0 px-3 py-1 rounded-full font-medium bg-white text-purple-800 border border-purple-200">動詞</button>
+          <button data-vpos="noun" class="vpos-btn shrink-0 px-3 py-1 rounded-full font-medium bg-white text-purple-800 border border-purple-200">名詞</button>
+          <button data-vpos="adj" class="vpos-btn shrink-0 px-3 py-1 rounded-full font-medium bg-white text-purple-800 border border-purple-200">形容詞</button>
+          <button data-vpos="particle" class="vpos-btn shrink-0 px-3 py-1 rounded-full font-medium bg-white text-purple-800 border border-purple-200">助詞／語氣詞</button>
+        </div>
+      </div>
+
+      <div id="vocab-container" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 2: DRILL (SENTENCES) -->
+    <section id="view-drill" class="hidden">
+      <div id="category-bar" class="flex gap-2 overflow-x-auto hide-scrollbar pb-3 mb-2"></div>
+
+      <div class="lune-card flex flex-wrap items-center justify-between gap-2 mb-4 p-2.5 rounded-2xl text-xs">
+        <div id="drill-toggle-group" class="flex items-center gap-1.5 flex-wrap">
+          <button id="toggle-kana" class="px-2.5 py-1 rounded-full border border-purple-200 bg-white text-purple-800 font-medium">隱讀音</button>
+          <button id="toggle-zh" class="px-2.5 py-1 rounded-full border border-purple-200 bg-white text-purple-800 font-medium">隱中文</button>
+          <button id="toggle-romaji" class="px-2.5 py-1 rounded-full border border-purple-200 bg-white text-purple-800 font-medium">羅馬拼音</button>
+        </div>
+        <!-- Thai-specific toggles (shown only when lang === 'th') -->
+        <div id="thai-drill-toggles" class="hidden w-full pt-2 mt-1 border-t border-purple-100 flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] font-bold text-amber-700 mr-0.5">🇹🇭 泰語輔助：</span>
+          <button id="toggle-th-spacing" class="px-2.5 py-1 rounded-full border border-teal-400 bg-teal-50 text-teal-800 font-bold">斷詞空格：開</button>
+          <button id="toggle-th-pinyin" class="px-2.5 py-1 rounded-full border border-indigo-400 bg-indigo-50 text-indigo-800 font-bold">拼音與聲調：開</button>
+          <button id="toggle-th-tones" class="px-2.5 py-1 rounded-full border border-amber-400 bg-amber-50 text-amber-800 font-bold">聲調色塊：開</button>
+        </div>
+        <div class="flex items-center gap-1 ml-auto">
+          <span class="text-purple-500">語速:</span>
+          <button data-rate="0.75" class="rate-btn px-2.5 py-1 rounded-full border border-purple-200 text-purple-700 bg-white">0.75x</button>
+          <button data-rate="0.95" class="rate-btn px-2.5 py-1 rounded-full border border-pink-400 bg-pink-50 text-pink-600 font-bold">正常</button>
+        </div>
+      </div>
+
+      <div id="cards-container" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 3: ARTICLE (Upgraded Queue-Based TTS Reader!) -->
+    <section id="view-article" class="hidden">
+      <!-- Article List Panel -->
+      <div id="article-list-panel">
+        <div class="lune-card rounded-3xl p-4 mb-4 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-violet-950">📖 我的文章書櫃</h2>
+            <p class="text-[11px] text-purple-500">支援分段朗讀、暫停、繼續、停止與點擊查字</p>
           </div>
-          <button onclick="closeBackupModal()" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-400">✕</button>
+          <button id="btn-open-new-article" class="shrink-0 text-xs font-bold px-3.5 py-2 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 text-white shadow-sm hover:opacity-95">＋ 新增文章</button>
         </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-          所有的打卡紀錄、單字收藏與錯題本都會自動儲存在本機瀏覽器。你也可以匯出 JSON 檔案備份至手機或雲端。
-        </p>
-        <div class="space-y-2.5">
-          <button onclick="exportProgress()" class="w-full py-3 rounded-2xl bg-indigo-900 hover:bg-indigo-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2 shadow-sm">
-            <span>⬇️</span><span>匯出學習進度 (JSON)</span>
+        <div id="articles-list-container" class="space-y-3"></div>
+      </div>
+
+      <!-- Article Reader Panel -->
+      <div id="article-reader-panel" class="hidden">
+        <!-- Sticky Upgraded TTS Player Bar -->
+        <div class="lune-card rounded-3xl p-4 mb-3 sticky top-[148px] z-20 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-purple-100">
+            <button id="btn-back-article-list" class="text-xs font-bold px-3 py-1.5 rounded-full bg-purple-100 text-violet-900 hover:bg-purple-200">← 返回列表</button>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-reader-rate" class="text-[11px] font-bold px-2.5 py-1.5 rounded-full bg-white border border-purple-200 text-violet-800">0.95x</button>
+              <button id="btn-delete-article" class="text-xs px-2.5 py-1.5 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100" title="刪除此文章">🗑️</button>
+            </div>
+          </div>
+
+          <!-- Thai article toggles -->
+          <div id="thai-article-toggles" class="hidden flex items-center gap-1.5 flex-wrap text-[11px]">
+            <span class="font-bold text-amber-700">🇹🇭</span>
+            <button onclick="toggleThaiOpt('spacing')" class="th-opt-btn-spacing px-2 py-0.5 rounded-full border border-teal-400 bg-teal-50 text-teal-800 font-bold">斷詞空格</button>
+            <button onclick="toggleThaiOpt('pinyin')" class="th-opt-btn-pinyin px-2 py-0.5 rounded-full border border-indigo-400 bg-indigo-50 text-indigo-800 font-bold">拼音與聲調</button>
+            <button onclick="toggleThaiOpt('tones')" class="th-opt-btn-tones px-2 py-0.5 rounded-full border border-amber-400 bg-amber-50 text-amber-800 font-bold">聲調色塊</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="reader-title" class="text-base font-bold text-violet-950 truncate"></h2>
+            <span id="reader-tts-status" class="shrink-0 text-[11px] font-medium text-purple-500">準備就緒</span>
+          </div>
+
+          <!-- Queue Player Controls -->
+          <div class="flex items-center gap-2">
+            <button id="btn-tts-play" class="flex-1 py-2 px-3 rounded-2xl bg-gradient-to-r from-violet-700 to-pink-500 text-white text-xs font-bold shadow-sm hover:opacity-95 flex items-center justify-center gap-1">
+              <span>🔊</span><span>朗讀全文</span>
+            </button>
+            <button id="btn-tts-pause" class="hidden flex-1 py-2 px-3 rounded-2xl bg-amber-500 text-white text-xs font-bold shadow-sm hover:bg-amber-600 flex items-center justify-center gap-1">
+              <span>⏸</span><span>暫停</span>
+            </button>
+            <button id="btn-tts-resume" class="hidden flex-1 py-2 px-3 rounded-2xl bg-teal-600 text-white text-xs font-bold shadow-sm hover:bg-teal-700 flex items-center justify-center gap-1">
+              <span>▶</span><span>繼續</span>
+            </button>
+            <button id="btn-tts-stop" disabled class="py-2 px-4 rounded-2xl bg-rose-500 text-white text-xs font-bold shadow-sm opacity-40 hover:bg-rose-600 transition flex items-center justify-center gap-1">
+              <span>⏹</span><span>停止</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Clickable Segments Container -->
+        <p class="text-[11px] text-purple-500 px-1 mb-2">💡 點擊任何句子旁的 <strong>▶</strong> 可從該句開始連念；點擊單字可開啟浮動字典卡</p>
+        <div id="reader-segments" class="space-y-2.5 mb-4"></div>
+
+        <!-- Built-in AI Article Tutor -->
+        <div class="lune-card rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-violet-950 flex items-center gap-1.5">🤖 AI 文章助教 <span class="text-[10px] font-normal text-purple-500">（自動結合這篇文章解答）</span></h3>
+            <button id="btn-art-ai-clear" class="text-[11px] text-purple-400 hover:text-purple-700">清空紀錄</button>
+          </div>
+          <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-2 mb-2 text-[11px]">
+            <button onclick="askArticleAI('請幫我把這篇文章自然地翻譯成繁體中文')" class="shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-violet-800 border border-purple-200 hover:bg-purple-100">📝 全文翻譯</button>
+            <button onclick="askArticleAI('請幫我整理這篇文章最重要的 2～3 個文法或發音重點')" class="shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-violet-800 border border-purple-200 hover:bg-purple-100">💡 文法重點</button>
+            <button onclick="askArticleAI('這篇文章的語氣是偏禮貌、日常口語還是書面語？')" class="shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-violet-800 border border-purple-200 hover:bg-purple-100">🗣️ 語氣分析</button>
+          </div>
+          <div id="art-ai-chat-log" class="space-y-2.5 max-h-72 overflow-y-auto mb-3 pr-1 text-xs"></div>
+          <div class="flex gap-2">
+            <input id="art-ai-input" type="text" placeholder="針對這篇文章發問..." class="flex-1 px-3 py-2 rounded-2xl border border-purple-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            <button id="btn-art-ai-send" class="shrink-0 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-violet-600 to-pink-500 text-white text-xs font-bold shadow-sm hover:opacity-95">送出</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: QUIZ -->
+    <section id="view-quiz" class="hidden">
+      <div class="flex gap-1.5 overflow-x-auto hide-scrollbar bg-purple-100/80 p-1 rounded-2xl mb-4 text-xs border border-purple-200/60">
+        <button data-qmode="sentence" class="qmode-btn shrink-0 px-3 py-2 rounded-xl font-bold bg-white text-violet-900 shadow-sm">💬 句子盲測</button>
+        <button data-qmode="vocab" class="qmode-btn shrink-0 px-3 py-2 rounded-xl font-medium text-purple-700">📖 單字測驗</button>
+        <button data-qmode="conj" class="qmode-btn shrink-0 px-3 py-2 rounded-xl font-medium text-purple-700">🔄 變化測驗</button>
+        <button data-qmode="particle" class="qmode-btn shrink-0 px-3 py-2 rounded-xl font-medium text-purple-700">🧩 助詞／聲調</button>
+        <button data-qmode="mixed" class="qmode-btn shrink-0 px-3 py-2 rounded-xl font-medium text-purple-700">🎲 綜合隨機</button>
+      </div>
+
+      <div class="lune-card rounded-3xl p-5 text-center">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-purple-500 mb-4">
+          <span id="qz-badge" class="px-3 py-1 rounded-full bg-purple-100 font-bold text-violet-800">測驗</span>
+          <div class="flex gap-1.5">
+            <button id="btn-qz-ai-new" class="px-2.5 py-1 rounded-full bg-pink-50 text-pink-600 font-bold border border-pink-200 hover:bg-pink-100">✨ AI 隨機新題</button>
+            <button id="btn-qz-next" class="px-3 py-1 rounded-full bg-violet-900 text-white font-medium hover:bg-violet-800">下一題 →</button>
+          </div>
+        </div>
+
+        <p id="qz-instruction" class="text-xs text-purple-500 mb-2">請直接開口唸出：</p>
+        <h2 id="qz-prompt-main" class="text-xl font-bold text-violet-950 mb-1">題目載入中...</h2>
+        <div id="qz-prompt-sub" class="text-base font-bold text-purple-800 mb-1"></div>
+        <div id="qz-tone-svg" class="hidden flex justify-center my-2"></div>
+        <p id="qz-hint" class="text-xs text-pink-600 font-medium mb-4"></p>
+
+        <div class="flex flex-col items-center gap-2.5 mb-4">
+          <button id="btn-qz-mic" class="relative w-16 h-16 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 text-white flex items-center justify-center text-2xl shadow-lg hover:opacity-95 transition">🎙️</button>
+          <p id="qz-status" class="text-xs text-purple-600 min-h-[18px]">點擊開始說話，講完再點一次停止</p>
+        </div>
+
+        <div class="text-left mb-4 space-y-1.5">
+          <div class="flex gap-2">
+            <input id="qz-user-input" type="text" placeholder="辨識結果會自動填入，也可手動輸入..." class="flex-1 px-3 py-2 rounded-2xl border border-purple-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-400" />
+            <button id="btn-qz-check" class="shrink-0 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:opacity-95 text-white text-xs font-bold shadow-sm">🤖 AI 校正</button>
+          </div>
+        </div>
+
+        <div id="qz-ai-feedback" class="hidden text-left mb-4 p-4 rounded-2xl bg-purple-50/90 border border-purple-200 text-xs space-y-2.5"></div>
+
+        <button id="btn-qz-save-to-drill" class="hidden w-full py-2 mb-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold text-xs hover:bg-emerald-100 transition">
+          ➕ 把這句加入「句庫」隨時複習
+        </button>
+
+        <button id="btn-qz-reveal" class="w-full py-2.5 rounded-2xl bg-white hover:bg-purple-50 border border-purple-200 text-violet-900 font-bold text-sm transition">
+          👀 顯示參考答案與例句
+        </button>
+
+        <div id="qz-answer-box" class="hidden text-left mt-4 pt-4 border-t border-purple-100 space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TAGS -->
+    <section id="view-tags" class="hidden">
+      <div class="lune-card rounded-3xl p-4 mb-4 space-y-3">
+        <div>
+          <p class="text-xs text-purple-500 mb-2">選擇標籤：</p>
+          <div id="tags-filter-bar" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="flex gap-1.5 bg-purple-100/70 p-1 rounded-2xl text-xs">
+          <button data-tcat="vocab" class="tcat-btn flex-1 py-1.5 rounded-xl font-bold bg-white text-violet-900 shadow-sm">📖 單字</button>
+          <button data-tcat="particle" class="tcat-btn flex-1 py-1.5 rounded-xl font-medium text-purple-700">🧩 助詞／語氣</button>
+          <button data-tcat="drill" class="tcat-btn flex-1 py-1.5 rounded-xl font-medium text-purple-700">💬 句庫</button>
+        </div>
+      </div>
+      <div id="tags-content-container" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 6: AI GENERATOR -->
+    <section id="view-ai" class="hidden">
+      <div class="lune-card rounded-3xl p-5">
+        <h2 class="text-base font-bold text-violet-950 mb-3">✨ AI 練習生成器 <span id="ai-lang-badge" class="text-xs font-normal text-pink-600 ml-1"></span></h2>
+
+        <div class="grid grid-cols-3 gap-1.5 bg-purple-100/80 p-1 rounded-2xl mb-4 text-xs">
+          <button data-aimode="random" class="ai-mode-btn py-2 rounded-xl font-bold bg-white text-violet-900 shadow-sm">🎲 隨機單字</button>
+          <button data-aimode="word" class="ai-mode-btn py-2 rounded-xl font-medium text-purple-700">📖 指定單字</button>
+          <button data-aimode="topic" class="ai-mode-btn py-2 rounded-xl font-medium text-purple-700">💬 情境句庫</button>
+        </div>
+
+        <div class="mb-3">
+          <label class="block text-xs font-medium text-purple-800 mb-1">難度等級</label>
+          <select id="ai-level-select" class="w-full px-3.5 py-2.5 rounded-2xl border border-purple-200 text-sm bg-white">
+            <option value="基礎">基礎（旅遊日常）</option>
+            <option value="初級">初級（常用會話）</option>
+            <option value="中級" selected>中級（自然口語）</option>
+            <option value="進階">進階（道地表達）</option>
+          </select>
+        </div>
+
+        <div id="ai-panel-random" class="space-y-3">
+          <p class="text-xs text-purple-600">AI 會自動隨機挑選一個字典裡還沒有的實用單字，產生<strong>變化／用法與每個例句</strong>，直接加入目前語言的字典。</p>
+          <button id="btn-ai-random-word" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 hover:opacity-95 text-white font-bold text-sm shadow transition">
+            🎲 AI 隨機生成單字練習
           </button>
-          <label class="w-full py-3 rounded-2xl border-2 border-dashed border-indigo-200 dark:border-slate-600 hover:border-amber-400 text-slate-700 dark:text-slate-200 text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
-            <span>⬆️</span><span>匯入備份檔</span>
-            <input type="file" accept=".json,application/json" onchange="importProgress(event)" class="hidden" />
-          </label>
         </div>
-        <button onclick="closeBackupModal()" class="w-full py-1.5 text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">關閉視窗</button>
+
+        <div id="ai-panel-word" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-purple-800 mb-1">輸入你想擴充的單字</label>
+            <input id="ai-word-input" type="text" placeholder="例如：飲む / 먹다 / กิน..." class="w-full px-3.5 py-2.5 rounded-2xl border border-purple-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <button id="btn-ai-spec-word" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 hover:opacity-95 text-white font-bold text-sm shadow transition">
+            📖 產生此單字的變化與例句
+          </button>
+        </div>
+
+        <div id="ai-panel-topic" class="hidden space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-purple-800 mb-1">想練習的情境主題（或直接按隨機生成）</label>
+            <input id="ai-topic-input" type="text" placeholder="例如：買週邊排隊、點餐、問路..." class="w-full px-3.5 py-2.5 rounded-2xl border border-purple-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="btn-ai-generate" class="py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:opacity-95 text-white font-bold text-sm shadow transition">
+              💬 生成指定情境句庫
+            </button>
+            <button id="btn-ai-random-topic" class="py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:opacity-95 text-white font-bold text-sm shadow transition">
+              🎲 隨機生成情境句庫
+            </button>
+          </div>
+        </div>
+
+        <p id="ai-status" class="text-xs text-center text-purple-600 min-h-[20px] mt-3"></p>
+
+        <div class="mt-4 p-3 rounded-2xl bg-pink-50 border border-pink-200 text-xs text-pink-900">
+          🌙 使用 AI 生成與批改功能需先點右上角 <strong>⚙️ 設定</strong> 填入你的 <strong>Gemini API Key</strong>（金鑰僅保存在本機）。
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Active Drill / Shadowing Modal -->
+  <div id="drill-modal" class="fixed inset-0 z-50 hidden bg-violet-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[92vh] overflow-y-auto border border-purple-200">
+      <div class="flex items-center justify-between mb-3">
+        <span id="modal-variant-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-pink-100 text-pink-700">丁寧語</span>
+        <button id="btn-close-modal" class="w-8 h-8 rounded-full bg-purple-50 text-purple-700 font-bold hover:bg-purple-100">✕</button>
+      </div>
+
+      <p id="modal-zh" class="text-sm text-purple-600 mb-1"></p>
+      <div id="modal-jp" class="text-2xl font-bold text-violet-950 leading-snug mb-1"></div>
+      <div id="modal-kana" class="text-sm text-pink-600 mb-1"></div>
+      <div id="modal-romaji" class="text-xs text-purple-400 mb-2"></div>
+      <div id="modal-note" class="text-xs bg-purple-50 border border-purple-100 rounded-2xl p-2.5 text-purple-800 mb-4"></div>
+
+      <div class="grid grid-cols-2 gap-2.5 mb-5">
+        <button id="btn-modal-play" class="py-2.5 rounded-2xl bg-violet-900 text-white font-bold text-sm hover:bg-violet-800 flex items-center justify-center gap-1.5">🔊 聽發音</button>
+        <button id="btn-modal-loop" class="py-2.5 rounded-2xl bg-purple-100 text-violet-900 font-bold text-sm hover:bg-purple-200 flex items-center justify-center gap-1.5">🔁 連播 3 次</button>
+      </div>
+
+      <div class="border-t border-purple-100 pt-4 text-center">
+        <button id="btn-modal-mic" class="relative mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-pink-500 to-violet-600 text-white flex items-center justify-center text-3xl shadow-lg hover:opacity-95 transition mb-2">🎙️</button>
+        <p id="modal-mic-status" class="text-xs text-purple-600 mb-3">點擊開始跟讀，講完再點一次停止</p>
+
+        <div id="modal-eval-box" class="hidden bg-purple-50 rounded-2xl p-3 border border-purple-200 mb-3 text-left">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-purple-700">辨識結果</span>
+            <span id="modal-score" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">100%</span>
+          </div>
+          <p id="modal-recognized" class="text-sm text-violet-950 font-medium"></p>
+          <p id="modal-feedback" class="text-xs text-purple-700 mt-1"></p>
+        </div>
+
+        <button id="btn-modal-manual" class="w-full py-2.5 rounded-2xl border-2 border-emerald-500 text-emerald-700 font-bold text-sm hover:bg-emerald-50 transition">
+          ✅ 我已唸順一次（進度 +1）
+        </button>
       </div>
     </div>
-
-    <!-- 底部提示 Toast -->
-    <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 -translate-x-1/2 bg-indigo-950/95 text-amber-50 border border-amber-200/25 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 transition-opacity duration-200 max-w-[88%] text-center z-50"></div>
-
   </div>
+
+  <!-- Tag Editor Modal -->
+  <div id="tag-modal" class="fixed inset-0 z-50 hidden bg-violet-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-purple-200">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base text-violet-950">🏷️ 管理標籤</h3>
+        <button id="btn-close-tag-modal" class="w-8 h-8 rounded-full bg-purple-50 text-purple-700 font-bold">✕</button>
+      </div>
+      <p id="tag-modal-target-title" class="text-xs text-purple-600 mb-3"></p>
+      <div id="tag-modal-list" class="flex flex-wrap gap-2 mb-4"></div>
+      <div class="flex gap-2">
+        <input id="input-new-tag" type="text" placeholder="輸入新標籤（如：容易念錯）" class="flex-1 px-3 py-2 rounded-2xl border border-purple-200 text-sm" />
+        <button id="btn-add-custom-tag" class="px-4 py-2 rounded-2xl bg-violet-900 text-white text-sm font-bold">新增</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Article Modal -->
+  <div id="new-article-modal" class="fixed inset-0 z-50 hidden bg-violet-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-3xl p-5 shadow-2xl border border-purple-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base text-violet-950">＋ 新增文章</h3>
+        <button id="btn-close-new-article" class="w-8 h-8 rounded-full bg-purple-50 text-purple-700 font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-purple-800 mb-1">文章標題</label>
+          <input id="input-article-title" type="text" placeholder="例如：咖啡廳日記、歌詞筆記..." class="w-full px-3.5 py-2 rounded-2xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-purple-800 mb-1">貼上文章內容（有設定 API Key 會自動斷詞；無 Key 也會自動依句子分段！）</label>
+          <textarea id="input-article-content" rows="6" placeholder="貼上你想閱讀與跟讀的文章..." class="w-full px-3.5 py-2.5 rounded-2xl border border-purple-200 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+        </div>
+        <button id="btn-save-new-article" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-600 text-white font-bold text-sm shadow hover:opacity-95 transition">
+          ✨ 儲存並分段文章
+        </button>
+        <p id="new-article-status" class="text-xs text-center text-purple-600 min-h-[18px]"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Mini-Dictionary Popup -->
+  <div id="word-popup-backdrop" class="fixed inset-0 z-50 hidden bg-violet-950/40 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="bg-white/95 w-full max-w-xs rounded-3xl p-5 shadow-2xl border-2 border-purple-200/90 ring-4 ring-pink-200/30">
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="pop-surface" class="text-xl font-bold text-violet-950"></span>
+            <span id="pop-reading" class="text-sm text-pink-600"></span>
+            <span id="pop-pos" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-violet-800"></span>
+          </div>
+          <p id="pop-base-row" class="text-xs text-purple-500 mt-0.5 hidden">原形：<strong id="pop-base" class="text-violet-900"></strong> <span id="pop-form-note" class="text-pink-600"></span></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-pop-speak" class="w-9 h-9 rounded-full bg-pink-50 border border-pink-200 text-pink-600 text-sm shadow-sm">🔊</button>
+          <button id="btn-close-word-popup" class="w-8 h-8 rounded-full bg-purple-50 text-purple-700 font-bold">✕</button>
+        </div>
+      </div>
+
+      <p id="pop-meaning" class="text-base font-bold text-violet-900 py-2 border-y border-purple-100 mb-3"></p>
+
+      <div class="flex flex-col gap-2">
+        <button id="btn-pop-jump-vocab" class="hidden w-full py-2.5 rounded-2xl bg-violet-900 text-white text-xs font-bold shadow hover:bg-violet-800 transition">
+          📖 查看完整變化與例句
+        </button>
+        <button id="btn-pop-ai-add-vocab" class="hidden w-full py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 text-white text-xs font-bold shadow hover:opacity-95 transition">
+          ✨ 請 AI 補進字典
+        </button>
+        <button id="btn-pop-ask-ai" class="w-full py-2.5 rounded-2xl bg-purple-100 text-violet-900 border border-purple-200 text-xs font-bold hover:bg-purple-200 transition">
+          ❓ 問 AI 這裡怎麼用
+        </button>
+      </div>
+      <p id="pop-status" class="text-xs text-center text-purple-600 mt-2 min-h-[16px]"></p>
+    </div>
+  </div>
+
+  <!-- Settings Modal (API Key + Backup Export/Import + Reset) -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-violet-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl border border-purple-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base text-violet-950">⚙️ 設定與備份</h3>
+        <button id="btn-close-settings" class="w-8 h-8 rounded-full bg-purple-50 text-purple-700 font-bold">✕</button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block font-medium text-purple-900 mb-1">Gemini API Key（三語共用，選填）</label>
+          <input id="input-api-key" type="password" placeholder="AQ.Ab... 或 AIza..." class="w-full px-3 py-2 rounded-2xl border border-purple-200 text-sm" />
+          <p class="text-[11px] text-purple-500 mt-1">只在「✨ AI 生成」、「AI 校正」與「AI 文章助教」需要，金鑰僅保存在本機。</p>
+        </div>
+        <button id="btn-save-settings" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-violet-700 to-pink-600 text-white font-bold shadow-sm">儲存設定</button>
+
+        <div class="pt-3 border-t border-purple-100 space-y-2">
+          <p class="text-xs font-bold text-purple-900">💾 學習進度備份 (日 / 韓 / 泰全部匯出)</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-export-json" class="py-2 rounded-2xl bg-purple-50 border border-purple-200 text-violet-900 text-xs font-bold hover:bg-purple-100">⬇️ 匯出 JSON</button>
+            <label class="py-2 rounded-2xl bg-purple-50 border border-dashed border-purple-300 text-violet-900 text-xs font-bold hover:bg-purple-100 text-center cursor-pointer">
+              ⬆️ 匯入 JSON
+              <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-purple-100">
+          <button id="btn-reset-progress" class="w-full py-2 rounded-2xl bg-rose-50 text-rose-600 text-xs font-medium hover:bg-rose-100">重置目前語言的熟練度紀錄</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 bg-violet-950/95 text-amber-50 border border-amber-200/30 text-xs font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 transition-opacity duration-200 max-w-[90%] text-center z-[60]"></div>
 
   <script>
     // =========================================================================
-    // 1. 泰文五聲調曲線視覺化定義 (สามัญ / เอก / โท / ตรี / จัตวา)
+    // 0. Language Config & Backwards-Compatible Storage Keys
     // =========================================================================
-    const TONE_META = {
-      mid:     { label: '中平', thName: 'สามัญ', example: 'มา (maa)', desc: '平穩保持中間音高', cls: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600', stroke: '#64748b', path: 'M8 16 Q30 16 52 16' },
-      low:     { label: '低調', thName: 'เอก', example: 'หม่า (màa)', desc: '低處微降且平緩', cls: 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700', stroke: '#10b981', path: 'M8 18 Q28 24 52 26' },
-      falling: { label: '降調', thName: 'โท', example: 'ม่า (mâa)', desc: '高處滑落下降', cls: 'bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300 border-orange-300 dark:border-orange-700', stroke: '#f97316', path: 'M8 10 Q28 6 52 27' },
-      high:    { label: '高調', thName: 'ตรี', example: 'ม้า (máa)', desc: '中高處微揚', cls: 'bg-violet-50 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 border-violet-300 dark:border-violet-700', stroke: '#8b5cf6', path: 'M8 13 Q30 9 52 5' },
-      rising:  { label: '升調', thName: 'จัตวา', example: 'หมา (mǎa)', desc: '低谷拉升上揚', cls: 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700', stroke: '#d97706', path: 'M8 21 Q24 29 52 6' },
-    };
-
-    function buildToneSvg(key, sizeClass = 'w-14 h-8') {
-      const m = TONE_META[key] || TONE_META.mid;
-      return `<svg viewBox="0 0 60 32" class="${sizeClass} shrink-0">
-        <line x1="6" y1="16" x2="54" y2="16" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 2"/>
-        <path d="${m.path}" fill="none" stroke="${m.stroke}" stroke-width="3.2" stroke-linecap="round"/>
-      </svg>`;
-    }
-
-    // =========================================================================
-    // 2. 三語資料庫 (日 / 韓 / 泰)
-    // =========================================================================
-    const DATA = {
+    const LANG_CONFIG = {
       ja: {
-        name: '日文',
-        subtitle: 'Hana · 假名與敬語跟讀',
-        speechLang: 'ja-JP',
-        categories: ['全部', '日常生活', '追星/綜藝', '旅遊實用'],
-        vocab: [
-          {
-            id: 'ja_v1', cat: '日常生活',
-            text: '今日は月がきれいですね。',
-            ruby: '<ruby>今日<rt>きょう</rt></ruby>は<ruby>月<rt>つき</rt></ruby>がきれいですね。',
-            zh: '今天的月亮真美呢。',
-            note: '經典又浪漫的日常表達，加上「ね」讓語氣溫柔自然。'
-          },
-          {
-            id: 'ja_v2', cat: '追星/綜藝',
-            text: '最高に楽しかった！',
-            ruby: '<ruby>最高<rt>さいこう</rt></ruby>に<ruby>楽<rt>たの</rt></ruby>しかった！',
-            zh: '真的超級開心！',
-            note: '演唱會或見面會結束後最常說的感嘆句。'
-          },
-          {
-            id: 'ja_v3', cat: '追星/綜藝',
-            text: '推しが尊すぎる。',
-            ruby: '<ruby>推<rt>お</rt></ruby>しが<ruby>尊<rt>とうと</rt></ruby>すぎる。',
-            zh: '本命簡直太美好太神聖了。',
-            note: '「推し」指自己支持的偶像；「〜すぎる」表示程度超過。'
-          },
-          {
-            id: 'ja_v4', cat: '旅遊實用',
-            text: 'お会計をお願いします。',
-            ruby: 'お<ruby>会計<rt>かいけい</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。',
-            zh: '麻煩幫我結帳。',
-            note: '咖啡廳或餐廳最萬用有禮貌的結帳說法。'
-          },
-        ],
-        quizzes: [
-          {
-            id: 'ja_q1', type: '助詞填空',
-            prompt: '咖啡店裡想點冰咖啡：アイスコーヒー＿＿お願いします。',
-            options: ['を', 'に', 'で', 'へ'],
-            answer: 'を',
-            explain: '「〜をお願いします」前面接名詞時使用受格助詞「を」。'
-          },
-          {
-            id: 'ja_q2', type: '敬語轉換',
-            prompt: '把半語「明日、行く？」換成禮貌的ます形：',
-            options: ['明日、行きますか？', '明日、行くますか？', '明日、行ってか？', '明日、行かない？'],
-            answer: '明日、行きますか？',
-            explain: '五段動詞「行く」的禮貌形是「行きます」，疑問句加上「か」。'
-          },
-          {
-            id: 'ja_q3', type: '助詞填空',
-            prompt: '我在圖書館看書：図書館＿＿本を読みます。',
-            options: ['で', 'に', 'を', 'から'],
-            answer: 'で',
-            explain: '表示「動作發生的場所」要使用助詞「で」。'
-          },
-        ],
-        articles: [
-          {
-            id: 'ja_a1',
-            title: '月夜の帰り道',
-            zhTitle: '月夜的回家路',
-            paragraphs: [
-              { text: '夜空を見上げると、きれいな三日月が光っていました。', zh: '抬頭仰望夜空，美麗的彎月正在發光。' },
-              { text: '少し涼しい風が吹いて、一日の疲れがすっと消えました。', zh: '微涼的風吹來，一整天的疲憊瞬間消失了。' },
-              { text: 'イヤホンで好きな音楽を聞きながら、ゆっくり駅まで歩きました。', zh: '我戴著耳機聽喜歡的音樂，慢慢走到車站。' },
-              { text: '明日もまた笑顔で頑張ろうと思いました。', zh: '心想著明天也要帶著笑容繼續加油。' },
-            ],
-          },
-          {
-            id: 'ja_a2',
-            title: '週末のカフェ時間',
-            zhTitle: '週末的咖啡廳時光',
-            paragraphs: [
-              { text: '土曜日の朝、私は少し早く起きました。', zh: '星期六早上，我稍微早了一點起床。' },
-              { text: '家の近くにある小さなカフェへ行って、ホットコーヒーとチーズケーキを注文しました。', zh: '我去家附近一間小小的咖啡廳，點了熱咖啡和起司蛋糕。' },
-              { text: '窓の外を見ながら、好きな本を読む時間が一番好きです。', zh: '看著窗外，閱讀喜歡的書是我最喜歡的時光。' },
-            ],
-          },
-        ],
+        name: '日文', flag: '🇯🇵', speechLang: 'ja-JP', fontClass: 'jp-font',
+        keys: { data: 'hanaspeak_v2_data', vocab: 'hanaspeak_v6_vocab', state: 'hanaspeak_v2_state', articles: 'hanaspeak_v7_articles' },
+        levels: ['ALL', 'N5', 'N4', 'N3', 'N2-N1'],
+        defaultTags: ['易忘', '動詞變化', '旅遊必備']
       },
       ko: {
-        name: '韓文',
-        subtitle: 'Sori · 連音提示與敬語/半語',
-        speechLang: 'ko-KR',
-        categories: ['全部', '日常生活', '追星/綜藝', '旅遊實用'],
-        vocab: [
-          {
-            id: 'ko_v1', cat: '日常生活',
-            text: '오늘 달이 정말 예쁘네요.',
-            roman: 'oneul dari jeongmal yeppeuneyo [다리]',
-            zh: '今天的月亮真的好美喔。',
-            note: '連音提示：달이 的收尾音 ㄹ 連到 이 讀作 [다리]。'
-          },
-          {
-            id: 'ko_v2', cat: '追星/綜藝',
-            text: '진짜 대박이다!',
-            roman: 'jinjja daebagida! [대바기다]',
-            zh: '真的超厲害／太扯了！',
-            note: '連音提示：대박이다 讀作 [대바기다]，韓綜出鏡率第一。'
-          },
-          {
-            id: 'ko_v3', cat: '追星/綜藝',
-            text: '오늘도 화이팅하세요!',
-            roman: 'oneuldo hwaitinghaseyo!',
-            zh: '今天也請加油喔！',
-            note: '粉絲應援或偶像直播結尾常用。'
-          },
-          {
-            id: 'ko_v4', cat: '旅遊實用',
-            text: '여기 얼마예요?',
-            roman: 'yeogi eolmayeyo?',
-            zh: '請問這個多少錢？',
-            note: '逛街購物最實用的禮貌問句（해요體）。'
-          },
-        ],
-        quizzes: [
-          {
-            id: 'ko_q1', type: '連音辨識',
-            prompt: '「먹어요（吃）」套用連音規則後，實際聽起來像什麼？',
-            options: ['머거요', '먹어요', '머꺼요', '멍어요'],
-            answer: '머거요',
-            explain: '收尾音 ㄱ 遇到母音 ㅇ 時，會直接連過去發音成 [머거요]。'
-          },
-          {
-            id: 'ko_q2', type: '敬語轉換',
-            prompt: '把半語「고마워（謝謝）」轉換成禮貌的 해요體：',
-            options: ['고마워요', '고마워합니다', '고마워요가', '고맙어요'],
-            answer: '고마워요',
-            explain: '「고마워」加上禮貌語尾「요」就是親切的「고마워요」。'
-          },
-          {
-            id: 'ko_q3', type: '連音辨識',
-            prompt: '「밥을 먹다（吃飯）」的「밥을」實際發音較接近？',
-            options: ['바블', '밤을', '밥를', '바플'],
-            answer: '바블',
-            explain: 'ㅂ 收尾音連到後面的 을，自然連音成 [바블]。'
-          },
-        ],
-        articles: [
-          {
-            id: 'ko_a1',
-            title: '콘서트를 기다리는 밤',
-            zhTitle: '期待演唱會的夜晚',
-            paragraphs: [
-              { text: '드디어 다음 달에 제가 좋아하는 가수의 콘서트가 열립니다.', zh: '下個月終於要舉辦我喜歡的歌手的演唱會了。' },
-              { text: '어제 티켓 예매에 성공해서 밤늦게까지 잠을 못 잤습니다.', zh: '昨天成功搶到門票，興奮到深夜都睡不著覺。' },
-              { text: '이제 응원봉을 준비하고 노래 가사도 다시 외워야 합니다.', zh: '現在我要準備好應援棒，還要再把歌詞複習一遍。' },
-              { text: '빨리 그날이 와서 함께 노래하고 싶습니다.', zh: '希望那天趕快到來，好想一起大聲合唱。' },
-            ],
-          },
-          {
-            id: 'ko_a2',
-            title: '비 오는 날의 서울 카페',
-            zhTitle: '下雨天的首爾咖啡廳',
-            paragraphs: [
-              { text: '오늘 오후에는 갑자기 비가 내리기 시작했습니다.', zh: '今天下午突然開始下雨了。' },
-              { text: '저는 우산을 쓰고 성수동에 있는 작은 카페에 들어갔습니다.', zh: '我撐著傘，走進聖水洞一間小咖啡廳。' },
-              { text: '따뜻한 아메리카노를 마시면서 좋아하는 노래를 들었습니다.', zh: '一邊喝著溫熱的美式咖啡，一邊聽著喜歡的歌。' },
-            ],
-          },
-        ],
+        name: '韓文', flag: '🇰🇷', speechLang: 'ko-KR', fontClass: 'ko-font',
+        keys: { data: 'lunespeak_ko_data', vocab: 'lunespeak_ko_vocab', state: 'lunespeak_ko_state', articles: 'lunespeak_ko_articles' },
+        levels: ['ALL', '基礎', '初級', '中級', '追星/綜藝'],
+        defaultTags: ['易忘', '連音注意', '敬語/半語']
       },
       th: {
-        name: '泰文',
-        subtitle: 'Sawat · 斷詞空格與五聲調曲線',
-        speechLang: 'th-TH',
-        categories: ['全部', '日常生活', '追星/綜藝', '旅遊實用'],
-        vocab: [
-          {
-            id: 'th_v1', cat: '日常生活',
-            text: 'วันนี้อากาศดีมากนะ',
-            words: [
-              { thai: 'วันนี้', pinyin: 'wan-níi', tone: 'high' },
-              { thai: 'อากาศ', pinyin: 'aa-gàat', tone: 'low' },
-              { thai: 'ดี', pinyin: 'dii', tone: 'mid' },
-              { thai: 'มาก', pinyin: 'mâak', tone: 'falling' },
-              { thai: 'นะ', pinyin: 'ná', tone: 'high' },
-            ],
-            zh: '今天天氣真好啊！',
-            note: '句尾加「นะ」語氣柔和親切。'
-          },
-          {
-            id: 'th_v2', cat: '追星/綜藝',
-            text: 'อร่อยมากเลย',
-            words: [
-              { thai: 'อร่อย', pinyin: 'arɔ̀i', tone: 'low' },
-              { thai: 'มาก', pinyin: 'mâak', tone: 'falling' },
-              { thai: 'เลย', pinyin: 'loei', tone: 'mid' },
-            ],
-            zh: '超級好吃的！',
-            note: '「เลย」放在句尾用來加強「非常／超」的語氣。'
-          },
-          {
-            id: 'th_v3', cat: '旅遊實用',
-            text: 'ราคาเท่าไหร่ครับ',
-            words: [
-              { thai: 'ราคา', pinyin: 'raa-khaa', tone: 'mid' },
-              { thai: 'เท่าไหร่', pinyin: 'thâo-rài', tone: 'falling' },
-              { thai: 'ครับ', pinyin: 'khráp', tone: 'high' },
-            ],
-            zh: '請問這個多少錢？',
-            note: '女生可以把句尾的「ครับ」換成「ค่ะ (khâ)」。'
-          },
-          {
-            id: 'th_v4', cat: '日常生活',
-            text: 'คืนนี้พระจันทร์สวยนะ',
-            words: [
-              { thai: 'คืนนี้', pinyin: 'khʉʉn-níi', tone: 'high' },
-              { thai: 'พระจันทร์', pinyin: 'phrá-jan', tone: 'mid' },
-              { thai: 'สวย', pinyin: 'sǔai', tone: 'rising' },
-              { thai: 'นะ', pinyin: 'ná', tone: 'high' },
-            ],
-            zh: '今晚的月亮真美呢。',
-            note: '「สวย (sǔai)」是美麗的意思，屬於升調。'
-          },
-        ],
-        quizzes: [
-          {
-            id: 'th_q1', type: '五聲調聽辨',
-            toneKey: 'rising',
-            audioText: 'หมา',
-            prompt: '聽音或看音高曲線：「หมา (mǎa，狗)」是哪一個聲調？',
-            options: ['升調 (Rising)', '降調 (Falling)', '中平調 (Mid)', '低調 (Low)'],
-            answer: '升調 (Rising)',
-            explain: '「หมา (mǎa)」先降到低谷再往上拉升，是典型的升調。'
-          },
-          {
-            id: 'th_q2', type: '語氣詞配對',
-            audioText: 'มาเร็วสิ',
-            prompt: '想表達催促與鼓勵：「快點來吧！」→ มาเร็ว ___',
-            options: ['สิ', 'ล่ะ', 'ครับ', 'ไหม'],
-            answer: 'สิ',
-            explain: '「สิ (sì)」用來催促、鼓勵對方，帶有「快來嘛」的語氣。'
-          },
-          {
-            id: 'th_q3', type: '五聲調聽辨',
-            toneKey: 'high',
-            audioText: 'ม้า',
-            prompt: '看曲線判斷：「ม้า (máa，馬)」屬於哪一個聲調？',
-            options: ['高調 (High)', '低調 (Low)', '降調 (Falling)', '升調 (Rising)'],
-            answer: '高調 (High)',
-            explain: '「ม้า (máa)」音高維持在高處並微揚，是高調。'
-          },
-          {
-            id: 'th_q4', type: '語氣詞配對',
-            audioText: 'พักผ่อนบ้างนะ',
-            prompt: '溫柔提醒朋友：「要多休息喔～」→ พักผ่อนบ้าง ___',
-            options: ['นะ', 'สิ', 'ล่ะ', 'เลย'],
-            answer: 'นะ',
-            explain: '「นะ (ná)」是萬用的柔和語助詞，讓提醒聽起來更溫暖。'
-          },
-        ],
-        articles: [
-          {
-            id: 'th_a1',
-            title: 'วันหยุดที่กรุงเทพฯ',
-            zhTitle: '曼谷的假日',
-            paragraphs: [
-              { text: 'วันเสาร์นี้อากาศดีมาก ผมไปเดินเล่นที่สวนสาธารณะใกล้บ้าน', zh: '這個星期六天氣非常好，我去家附近的公園散步。' },
-              { text: 'ตอนบ่ายผมแวะซื้อชาไทยเย็นหนึ่งแก้วที่ร้านประจำ', zh: '下午我順路去常去的店買了一杯泰式冰奶茶。' },
-              { text: 'รสชาติหวานมันและอร่อยมากเลยครับ', zh: '味道香甜濃郁，超級好喝！' },
-              { text: 'ช่วงเย็นผมวางแผนจะไปกินข้าวที่ตลาดกลางคืนกับเพื่อน', zh: '傍晚我計畫和朋友一起去夜市吃晚餐。' },
-            ],
-          },
-          {
-            id: 'th_a2',
-            title: 'การเรียนภาษาไทย',
-            zhTitle: '學習泰文的小心得',
-            paragraphs: [
-              { text: 'หลายคนบอกว่าภาษาไทยยากเพราะมีเสียงวรรณยุกต์ห้าเสียง', zh: '很多人說泰文很難，因為它有五個聲調。' },
-              { text: 'แต่ถ้าเราฟังบ่อยๆ และฝึกพูดตามทุกวันก็จะเข้าใจง่ายขึ้น', zh: '但是只要我們常聽，並且每天跟著開口練習，就會變得更容易理解。' },
-              { text: 'มาพยายามเรียนไปด้วยกันนะ สู้ๆ', zh: '我們一起加油學習吧，加油！' },
-            ],
-          },
-        ],
-      },
-    };
-
-    // =========================================================================
-    // 3. 狀態管理與 localStorage
-    // =========================================================================
-    const STORAGE_KEY = 'lunespeak_trilingual_state_v1';
-    let state = {
-      lang: 'ja',
-      tab: 'vocab',
-      speed: 1.0,
-      darkMode: false,
-      streak: 1,
-      lastVisit: '',
-      // 語言專屬顯示開關
-      jaFurigana: true,
-      jaZh: true,
-      koRoman: true,
-      koZh: true,
-      thSpacing: true,
-      thPinyin: true,
-      thToneColors: true,
-      thZh: true,
-      // 分類與索引
-      vocabCat: '全部',
-      quizIndex: { ja: 0, ko: 0, th: 0 },
-      articleIndex: { ja: 0, ko: 0, th: 0 },
-      articleShowZh: true,
-      // 進度資料
-      completed: [],
-      bookmarks: [],
-      wrongs: { ja: [], ko: [], th: [] },
-    };
-
-    let quizAnswered = false;
-
-    // 佇列式朗讀播放器狀態
-    const ttsState = {
-      isPlaying: false,
-      isPaused: false,
-      paragraphs: [],
-      currentIndex: -1,
-      langCode: 'ja-JP',
-    };
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            quizIndex: { ...state.quizIndex, ...(parsed.quizIndex || {}) },
-            articleIndex: { ...state.articleIndex, ...(parsed.articleIndex || {}) },
-            wrongs: { ja: [], ko: [], th: [], ...(parsed.wrongs || {}) },
-          };
-        }
-      } catch (e) {}
-
-      const today = new Date().toISOString().slice(0, 10);
-      if (state.lastVisit !== today) {
-        if (state.lastVisit) {
-          const diff = Math.round((new Date(today) - new Date(state.lastVisit)) / (1000 * 60 * 60 * 24));
-          state.streak = diff === 1 ? state.streak + 1 : 1;
-        }
-        state.lastVisit = today;
-        saveState();
+        name: '泰文', flag: '🇹🇭', speechLang: 'th-TH', fontClass: 'th-font',
+        keys: { data: 'lunespeak_th_data', vocab: 'lunespeak_th_vocab', state: 'lunespeak_th_state', articles: 'lunespeak_th_articles' },
+        levels: ['ALL', '基礎', '初級', '中級', '泰劇日常'],
+        defaultTags: ['易忘', '聲調注意', '語氣詞']
       }
-      applyTheme();
+    };
+
+    const TONE_META = {
+      mid: { label: '中平', cls: 'tone-mid', stroke: '#64748b', path: 'M8 16 Q30 16 52 16' },
+      low: { label: '低調', cls: 'tone-low', stroke: '#059669', path: 'M8 18 Q28 24 52 26' },
+      falling: { label: '降調', cls: 'tone-falling', stroke: '#ea580c', path: 'M8 10 Q28 6 52 27' },
+      high: { label: '高調', cls: 'tone-high', stroke: '#7c3aed', path: 'M8 13 Q30 9 52 5' },
+      rising: { label: '升調', cls: 'tone-rising', stroke: '#ca8a04', path: 'M8 21 Q24 29 52 6' }
+    };
+
+    function buildToneSvg(key) {
+      const m = TONE_META[key] || TONE_META.mid;
+      return `<svg viewBox="0 0 60 32" class="w-20 h-11"><line x1="6" y1="16" x2="54" y2="16" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2 2"/><path d="${m.path}" fill="none" stroke="${m.stroke}" stroke-width="3.2" stroke-linecap="round"/></svg>`;
     }
 
-    function saveState() {
+    // =========================================================================
+    // 1. Rich Default Content for ALL 3 Languages (JA, KO, TH)
+    // =========================================================================
+    const DEFAULT_SENTENCES_BY_LANG = {
+      ja: [
+        { id: "saved_quiz", name: "測驗收錄", icon: "📌", items: [] },
+        {
+          id: "izakaya", name: "居酒屋點餐", icon: "🍺",
+          items: [
+            { id: "iz1", zh: "不好意思，我要點餐！", hint: "叫店員過來最常用的開口句",
+              variants: [
+                { type: "丁寧語", jp: "すみません、注文をお願いします。", kana: "すみません、ちゅうもんをおねがいします。", romaji: "Sumimasen, chūmon o onegai shimasu.", note: "最萬用、禮貌，任何餐廳都適用。" },
+                { type: "自然口語", jp: "すみません、注文いいですか？", kana: "すみません、ちゅうもんいいですか？", romaji: "Sumimasen, chūmon ii desu ka?", note: "日本人點餐超常這樣講，語氣輕鬆。" },
+                { type: "簡短版", jp: "すみません！", kana: "すみません！", romaji: "Sumimasen!", note: "直接舉手喊一聲。" }
+              ]
+            },
+            { id: "iz2", zh: "請給我一杯生啤酒。", hint: "第一杯點酒反射句",
+              variants: [
+                { type: "丁寧語", jp: "生ビールを一つお願いします。", kana: "なまびーるをひとつおねがいします。", romaji: "Nama bīru o hitotsu onegai shimasu.", note: "把生ビール換成任何品項都能用。" },
+                { type: "自然口語", jp: "とりあえず、生ひとつで。", kana: "とりあえず、なまひとつで。", romaji: "Toriaezu, nama hitotsu de.", note: "居酒屋經典！意思是「先來杯生啤」。" },
+                { type: "簡短版", jp: "生ひとつ！", kana: "なまひとつ！", romaji: "Nama hitotsu!", note: "點單節奏快時直接講這個。" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "konbini", name: "便利商店", icon: "🏪",
+          items: [
+            { id: "kb1", zh: "不用袋子，謝謝。", hint: "店員問 袋いりますか？ 時的秒回",
+              variants: [
+                { type: "丁寧語", jp: "袋は大丈夫です。", kana: "ふくろはだいじょうぶです。", romaji: "Fukuro wa daijōbu desu.", note: "委婉表達「不用」。" },
+                { type: "自然口語", jp: "あ、大丈夫です。", kana: "あ、だいじょうぶです。", romaji: "A, daijōbu desu.", note: "最常聽到的自然講法。" },
+                { type: "簡短版", jp: "いらないです。", kana: "いらないです。", romaji: "Iranai desu.", note: "直接說不用。" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "shopping", name: "購物退稅", icon: "🛍️",
+          items: [
+            { id: "sh1", zh: "請問可以退稅嗎？", hint: "結帳前確認免稅",
+              variants: [
+                { type: "丁寧語", jp: "免税の手続きはできますか？", kana: "めんぜいのてつづきはできますか？", romaji: "Menzei no tetsuzuki wa dekimasu ka?", note: "免税最關鍵。" },
+                { type: "自然口語", jp: "これ、免税になりますか？", kana: "これ、めんぜいになりますか？", romaji: "Kore, menzei ni narimasu ka?", note: "詢問能不能免稅。" },
+                { type: "簡短版", jp: "免税お願いします。", kana: "めんぜいおねがいします。", romaji: "Menzei onegai shimasu.", note: "拿出護照說這句。" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "daily", name: "日常閒聊", icon: "☕",
+          items: [
+            { id: "dl1", zh: "这真的很好吃！", hint: "稱讚食物",
+              variants: [
+                { type: "丁寧語", jp: "とても美味しいですね。", kana: "とてもおいしいですね。", romaji: "Totemo oishii desu ne.", note: "禮貌稱讚。" },
+                { type: "自然口語", jp: "これ、めっちゃ美味しい！", kana: "これ、めっちゃおいしい！", romaji: "Kore, meccha oishii!", note: "超常用口語。" },
+                { type: "簡短版", jp: "うまっ！", kana: "うまっ！", romaji: "Uma!", note: "反射驚呼。" }
+              ]
+            }
+          ]
+        }
+      ],
+      ko: [
+        { id: "saved_quiz", name: "測驗收錄", icon: "📌", items: [] },
+        {
+          id: "ko_kpop", name: "追星／綜藝", icon: "🎤",
+          items: [
+            { id: "ko1", zh: "今天也請加油喔！", hint: "偶像直播與應援常用",
+              variants: [
+                { type: "해요體 (禮貌)", jp: "오늘도 화이팅하세요!", kana: "오늘도 화이팅하세요!", romaji: "oneuldo hwaitinghaseyo!", note: "對粉絲或前輩禮貌加油。" },
+                { type: "半語 (親近)", jp: "오늘도 화이팅!", kana: "오늘도 화이팅!", romaji: "oneuldo hwaiting!", note: "對同齡朋友或彈幕應援。" }
+              ]
+            },
+            { id: "ko2", zh: "真的超級厲害／太扯了！", hint: "韓綜最常見驚嘆詞",
+              variants: [
+                { type: "自然口語", jp: "진짜 대박이에요!", kana: "[대바기에요]", romaji: "jinjja daebagieyo!", note: "連音提示：대박이에요 讀作 [대바기에요]。" },
+                { type: "半語", jp: "진짜 대박이다!", kana: "[대바기다]", romaji: "jinjja daebagida!", note: "連音提示：대박이다 讀作 [대바기다]。" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "ko_cafe", name: "咖啡廳／餐廳", icon: "☕",
+          items: [
+            { id: "ko3", zh: "請給我一杯冰美式咖啡。", hint: "首爾咖啡廳必備反射句",
+              variants: [
+                { type: "해요體", jp: "아이스 아메리카노 한 잔 주세요.", kana: "아이스 아메리카노 한 잔 주세요.", romaji: "aiseu amerikano han jan juseyo.", note: "「한 잔」是一杯的意思。" },
+                { type: "簡短版", jp: "아아 한 잔 주세요!", kana: "아아 한 잔 주세요!", romaji: "a-a han jan juseyo!", note: "韓國人常把冰美式簡稱「아아」。" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "ko_travel", name: "旅遊／日常", icon: "🧳",
+          items: [
+            { id: "ko4", zh: "請問這個多少錢？", hint: "購物詢價必用",
+              variants: [
+                { type: "해요體", jp: "여기 얼마예요?", kana: "여기 얼마예요?", romaji: "yeogi eolmayeyo?", note: "最常用的詢價句。" },
+                { type: "正式敬語", jp: "이거 얼마입니까?", kana: "[얼마임니까]", romaji: "igeo eolmaimnikka?", note: "鼻音化：입니까 讀作 [임니까]。" }
+              ]
+            }
+          ]
+        }
+      ],
+      th: [
+        { id: "saved_quiz", name: "測驗收錄", icon: "📌", items: [] },
+        {
+          id: "th_drama", name: "泰劇／日常", icon: "🎬",
+          items: [
+            { id: "th1", zh: "今天天氣真好啊！", hint: "句尾加 นะ 讓語氣柔和",
+              variants: [
+                { type: "自然口語", jp: "วันนี้อากาศดีมากนะ", kana: "wan-níi aa-gàat dii mâak ná", romaji: "wan-níi aa-gàat dii mâak ná", note: "「นะ (ná)」像中文的「喔／啊」。",
+                  tokens: [
+                    { t: "วันนี้", p: "wan-níi", tone: "high" },
+                    { t: "อากาศ", p: "aa-gàat", tone: "low" },
+                    { t: "ดี", p: "dii", tone: "mid" },
+                    { t: "มาก", p: "mâak", tone: "falling" },
+                    { t: "นะ", p: "ná", tone: "high" }
+                  ]
+                }
+              ]
+            },
+            { id: "th2", zh: "等我一下下喔～", hint: "朋友聊天高頻句",
+              variants: [
+                { type: "日常撒嬌", jp: "รอแป๊บหนึ่งหน่อยนะ", kana: "rɔɔ pɛ́ɛp nʉ̀ng nɔ̀i ná", romaji: "rɔɔ pɛ́ɛp nʉ̀ng nɔ̀i ná", note: "「หน่อย」有稍微、一下下的柔和感。",
+                  tokens: [
+                    { t: "รอ", p: "rɔɔ", tone: "mid" },
+                    { t: "แป๊บ", p: "pɛ́ɛp", tone: "high" },
+                    { t: "หนึ่ง", p: "nʉ̀ng", tone: "low" },
+                    { t: "หน่อย", p: "nɔ̀i", tone: "low" },
+                    { t: "นะ", p: "ná", tone: "high" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "th_particles", name: "語氣詞 นะ/สิ/เลย", icon: "✨",
+          items: [
+            { id: "th3", zh: "快點來吧！（催促鼓勵）", hint: "句尾語氣詞 สิ",
+              variants: [
+                { type: "催促語氣", jp: "มาเร็วสิ", kana: "maa reo sì", romaji: "maa reo sì", note: "「สิ (sì)」表示催促、鼓勵。",
+                  tokens: [
+                    { t: "มา", p: "maa", tone: "mid" },
+                    { t: "เร็ว", p: "reo", tone: "mid" },
+                    { t: "สิ", p: "sì", tone: "low" }
+                  ]
+                }
+              ]
+            },
+            { id: "th4", zh: "超級好吃的！", hint: "句尾語氣詞 เลย",
+              variants: [
+                { type: "強調語氣", jp: "อร่อยมากเลย", kana: "arɔ̀i mâak loei", romaji: "arɔ̀i mâak loei", note: "「เลย (loei)」加強「非常／超」的語氣。",
+                  tokens: [
+                    { t: "อร่อย", p: "arɔ̀i", tone: "low" },
+                    { t: "มาก", p: "mâak", tone: "falling" },
+                    { t: "เลย", p: "loei", tone: "mid" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "th_travel", name: "旅遊／美食", icon: "🧋",
+          items: [
+            { id: "th5", zh: "請問這個多少錢？", hint: "夜市購物必備",
+              variants: [
+                { type: "禮貌 (男)", jp: "ราคาเท่าไหร่ครับ", kana: "raa-khaa thâo-rài khráp", romaji: "raa-khaa thâo-rài khráp", note: "女生把 ครับ 換成 ค่ะ (khâ)。",
+                  tokens: [
+                    { t: "ราคา", p: "raa-khaa", tone: "mid" },
+                    { t: "เท่าไหร่", p: "thâo-rài", tone: "falling" },
+                    { t: "ครับ", p: "khráp", tone: "high" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    const DEFAULT_VOCAB_BY_LANG = {
+      ja: [
+        { id: "v_taberu", level: "N5", posType: "verb", word: "食べる", kana: "たべる", romaji: "taberu", meaning: "吃", pos: "一段動詞",
+          forms: [
+            { label: "ます形", jp: "食べます", kana: "たべます", ex: "朝ごはんを食べます。", exZh: "我吃早餐。" },
+            { label: "て形", jp: "食べて", kana: "たべて", ex: "これ、食べてみてください。", exZh: "請吃吃看這個。" },
+            { label: "た形", jp: "食べた", kana: "たべた", ex: "さっきラーメンを食べた。", exZh: "剛才吃了拉麵。" },
+            { label: "ない形", jp: "食べない", kana: "たべない", ex: "今日は何も食べない。", exZh: "今天什麼都不吃。" }
+          ]
+        },
+        { id: "v_iku", level: "N5", posType: "verb", word: "行く", kana: "いく", romaji: "iku", meaning: "去", pos: "五段動詞",
+          forms: [
+            { label: "ます形", jp: "行きます", kana: "いきます", ex: "明日、大阪に行きます。", exZh: "明天要去大阪。" },
+            { label: "て形 (特殊)", jp: "行って", kana: "いって", ex: "コンビニに行ってきます。", exZh: "我去一下便利商店。" },
+            { label: "た形", jp: "行った", kana: "いった", ex: "先週、ライブに行った！", exZh: "上週去看了演唱會！" }
+          ]
+        },
+        { id: "a_takai", level: "N5", posType: "adj", word: "高い", kana: "たかい", romaji: "takai", meaning: "高／貴", pos: "い形容詞",
+          forms: [
+            { label: "肯定", jp: "高いです", kana: "たかいです", ex: "ここはちょっと高いです。", exZh: "這裡有點貴。" },
+            { label: "否定", jp: "高くない", kana: "たかくない", ex: "思ったより高くないよ。", exZh: "沒有想像中貴喔。" }
+          ]
+        },
+        { id: "p_de", level: "N5", posType: "particle", word: "で", kana: "で", romaji: "de", meaning: "動作場所／交通工具・方法", pos: "助詞",
+          forms: [
+            { label: "動作場所", jp: "場所＋で", kana: "ばしょ＋で", ex: "カフェで勉強します。", exZh: "我在咖啡廳唸書。" },
+            { label: "手段方法", jp: "手段＋で", kana: "しゅだん＋で", ex: "カードで払えますか？", exZh: "可以刷卡嗎？" }
+          ]
+        }
+      ],
+      ko: [
+        { id: "ko_v1", level: "基礎", posType: "verb", word: "먹다", kana: "[먹따]", romaji: "meokda", meaning: "吃", pos: "動詞",
+          forms: [
+            { label: "해요體 (禮貌)", jp: "먹어요", kana: "[머거요]", ex: "아침을 먹어요.", exZh: "我吃早餐。" },
+            { label: "過去式", jp: "먹었어요", kana: "[머거써요]", ex: "방금 라면을 먹었어요.", exZh: "剛才吃了拉麵。" },
+            { label: "半語", jp: "먹어", kana: "[머거]", ex: "맛있게 먹어!", exZh: "要吃得開心喔！" }
+          ]
+        },
+        { id: "ko_v2", level: "初級", posType: "verb", word: "가다", kana: "가다", romaji: "gada", meaning: "去", pos: "動詞",
+          forms: [
+            { label: "해요體", jp: "가요", kana: "가요", ex: "내일 서울에 가요.", exZh: "明天要去首爾。" },
+            { label: "過去式", jp: "갔어요", kana: "[가써요]", ex: "지난주에 콘서트에 갔어요.", exZh: "上週去了演唱會。" }
+          ]
+        },
+        { id: "ko_p1", level: "基礎", posType: "particle", word: "은 / 는", kana: "은 / 는", romaji: "eun / neun", meaning: "主題助詞（相當於日文 は）", pos: "助詞",
+          forms: [
+            { label: "有收尾音 + 은", jp: "밥은", kana: "[바븐]", ex: "밥은 먹었어요?", exZh: "吃過飯了嗎？" },
+            { label: "無收尾音 + 는", jp: "저는", kana: "저는", ex: "저는 루네예요.", exZh: "我是 LUNÉ。" }
+          ]
+        }
+      ],
+      th: [
+        { id: "th_v1", level: "基礎", posType: "verb", word: "กิน", kana: "gin (中平)", romaji: "gin", meaning: "吃", pos: "動詞", tone: "mid",
+          forms: [
+            { label: "問吃飽沒", jp: "กินข้าวหรือยัง", kana: "gin khâao rʉ̌ʉ yang", ex: "วันนี้กินข้าวหรือยัง?", exZh: "今天吃飯了嗎？" },
+            { label: "我想吃…", jp: "อยากกิน", kana: "yàak gin", ex: "อยากกินชาไทยมากเลย", exZh: "超級想喝泰奶。" }
+          ]
+        },
+        { id: "th_v2", level: "泰劇日常", posType: "adj", word: "อร่อย", kana: "arɔ̀i (低調)", romaji: "arɔ̀i", meaning: "好吃", pos: "形容詞", tone: "low",
+          forms: [
+            { label: "超好吃", jp: "อร่อยมากเลย", kana: "arɔ̀i mâak loei", ex: "ร้านนี้อร่อยมากเลยนะ", exZh: "這間店真的超好吃喔！" }
+          ]
+        },
+        { id: "th_p1", level: "基礎", posType: "particle", word: "นะ", kana: "ná (高調)", romaji: "ná", meaning: "柔和語助詞（喔／吧／啊）", pos: "語氣詞", tone: "high",
+          forms: [
+            { label: "溫柔提醒", jp: "พักผ่อนนะ", kana: "phák-phɔ̀n ná", ex: "ดูแลตัวเองดีๆ นะ", exZh: "要好好照顧自己喔。" }
+          ]
+        },
+        { id: "th_p2", level: "泰劇日常", posType: "particle", word: "สิ", kana: "sì (低調)", romaji: "sì", meaning: "催促、鼓勵（吧／嘛）", pos: "語氣詞", tone: "low",
+          forms: [
+            { label: "快點來", jp: "มาเร็วสิ", kana: "maa reo sì", ex: "ลองชิมดูสิ", exZh: "試吃看看嘛！" }
+          ]
+        }
+      ]
+    };
+
+    const DEFAULT_ARTICLES_BY_LANG = {
+      ja: [
+        {
+          id: "ja_art1",
+          title: "月夜のカフェ時間",
+          raw: "今日はとてもいい天気ですね。カフェでコーヒーを飲みながら、日本語を勉強しました。夜空にはきれいな三日月が光っていました。",
+          createdAt: "2027-01-01",
+          segments: [
+            { text: "今日はとてもいい天気ですね。", zh: "今天天氣非常好呢。", tokens: [
+              { t: "今日", b: "今日", r: "きょう", p: "名詞", m: "今天" },
+              { t: "は", b: "は", r: "wa", p: "助詞", m: "提示主題" },
+              { t: "とてもいい", b: "いい", r: "いい", p: "い形容詞", m: "非常好" },
+              { t: "天気", b: "天気", r: "てんき", p: "名詞", m: "天氣" },
+              { t: "ですね。", b: "", r: "", p: "標點", m: "" }
+            ]},
+            { text: "カフェでコーヒーを飲みながら、日本語を勉強しました。", zh: "我在咖啡廳一邊喝咖啡，一邊學日文。", tokens: [
+              { t: "カフェ", b: "カフェ", r: "かふぇ", p: "名詞", m: "咖啡廳" },
+              { t: "で", b: "で", r: "で", p: "助詞", m: "在（動作場所）" },
+              { t: "コーヒー", b: "コーヒー", r: "こーひー", p: "名詞", m: "咖啡" },
+              { t: "を", b: "を", r: "o", p: "助詞", m: "受詞標記" },
+              { t: "飲み", b: "飲む", r: "のみ", p: "動詞", m: "喝", note: "ます形字幹 + ながら" },
+              { t: "ながら、", b: "ながら", r: "ながら", p: "助詞", m: "一邊…一邊…" },
+              { t: "日本語", b: "日本語", r: "にほんご", p: "名詞", m: "日文" },
+              { t: "を", b: "を", r: "o", p: "助詞", m: "受詞標記" },
+              { t: "勉強しました。", b: "勉強する", r: "べんきょうしました", p: "動詞", m: "學習（過去禮貌形）" }
+            ]},
+            { text: "夜空にはきれいな三日月が光っていました。", zh: "夜空中有美麗的彎月正在發光。", tokens: [
+              { t: "夜空", b: "夜空", r: "よぞら", p: "名詞", m: "夜空" },
+              { t: "には", b: "に", r: "に", p: "助詞", m: "在…之中" },
+              { t: "きれいな", b: "きれい", r: "きれい", p: "な形容詞", m: "美麗的" },
+              { t: "三日月", b: "三日月", r: "みかづき", p: "名詞", m: "彎月／弦月" },
+              { t: "が", b: "が", r: "が", p: "助詞", m: "主詞標記" },
+              { t: "光っていました。", b: "光る", r: "ひかっていました", p: "動詞", m: "正在發光" }
+            ]}
+          ]
+        }
+      ],
+      ko: [
+        {
+          id: "ko_art1",
+          title: "콘서트를 기다리는 밤（期待演唱會的夜晚）",
+          raw: "드디어 다음 달에 제가 좋아하는 가수의 콘서트가 열립니다. 어제 티켓 예매에 성공해서 밤늦게까지 잠을 못 잤습니다. 빨리 그날이 와서 함께 노래하고 싶습니다.",
+          createdAt: "2027-01-01",
+          segments: [
+            { text: "드디어 다음 달에 제가 좋아하는 가수의 콘서트가 열립니다.", zh: "下個月終於要舉辦我喜歡的歌手的演唱會了。", tokens: [
+              { t: "드디어", b: "드디어", r: "deudieo", p: "副詞", m: "終於" },
+              { t: "다음 달에", b: "다음 달", r: "daeum dare", p: "名詞", m: "下個月" },
+              { t: "제가 좋아하는", b: "좋아하다", r: "joahaneun", p: "動詞", m: "我喜歡的" },
+              { t: "가수의 콘서트가", b: "콘서트", r: "konseoteuga", p: "名詞", m: "歌手的演唱會" },
+              { t: "열립니다.", b: "열리다", r: "yeollimnida", p: "動詞", m: "舉辦（連音：[열림니다]）" }
+            ]},
+            { text: "어제 티켓 예매에 성공해서 밤늦게까지 잠을 못 잤습니다.", zh: "昨天成功搶到門票，興奮到深夜都睡不著。", tokens: [
+              { t: "어제", b: "어제", r: "eoje", p: "名詞", m: "昨天" },
+              { t: "티켓 예매에", b: "예매", r: "tiket yemae-e", p: "名詞", m: "購票／搶票" },
+              { t: "성공해서", b: "성공하다", r: "seonggonghaeseo", p: "動詞", m: "因為成功了" },
+              { t: "밤늦게까지", b: "밤늦다", r: "bamneutgekkaji", p: "片語", m: "直到深夜" },
+              { t: "잠을 못 잤습니다.", b: "자다", r: "jameul mot jasseumnida", p: "片語", m: "睡不著覺" }
+            ]},
+            { text: "빨리 그날이 와서 함께 노래하고 싶습니다.", zh: "希望那天趕快到來，好想一起唱歌。", tokens: [
+              { t: "빨리", b: "빨리", r: "ppalli", p: "副詞", m: "快點" },
+              { t: "그날이 와서", b: "오다", r: "geunari waseo", p: "動詞", m: "那天到來" },
+              { t: "함께 노래하고 싶습니다.", b: "노래하다", r: "hamkke noraehago sipseumnida", p: "動詞", m: "想一起唱歌" }
+            ]}
+          ]
+        }
+      ],
+      th: [
+        {
+          id: "th_art1",
+          title: "วันหยุดที่กรุงเทพฯ（曼谷的假日）",
+          raw: "วันเสาร์นี้อากาศดีมาก ผมไปเดินเล่นที่สวนสาธารณะใกล้บ้าน ตอนบ่ายผมแวะซื้อชาไทยเย็นหนึ่งแก้วที่ร้านประจำ รสชาติอร่อยมากเลยครับ",
+          createdAt: "2027-01-01",
+          segments: [
+            { text: "วันเสาร์นี้อากาศดีมาก", zh: "這個星期六天氣非常好。", tokens: [
+              { t: "วันเสาร์นี้", b: "วันเสาร์", r: "wan-sǎo níi", p: "名詞", m: "這個星期六", tone: "rising" },
+              { t: "อากาศ", b: "อากาศ", r: "aa-gàat", p: "名詞", m: "天氣", tone: "low" },
+              { t: "ดี", b: "ดี", r: "dii", p: "形容詞", m: "好", tone: "mid" },
+              { t: "มาก", b: "มาก", r: "mâak", p: "副詞", m: "非常", tone: "falling" }
+            ]},
+            { text: "ตอนบ่ายผมแวะซื้อชาไทยเย็นหนึ่งแก้วที่ร้านประจำ", zh: "下午我順路去常去的店買了一杯泰式冰奶茶。", tokens: [
+              { t: "ตอนบ่าย", b: "ตอนบ่าย", r: "tɔɔn-bàai", p: "名詞", m: "下午", tone: "low" },
+              { t: "ผม", b: "ผม", r: "phǒm", p: "代名詞", m: "我（男）", tone: "rising" },
+              { t: "แวะซื้อ", b: "ซื้อ", r: "wɛ́ sʉ́ʉ", p: "動詞", m: "順路買", tone: "high" },
+              { t: "ชาไทยเย็น", b: "ชาไทย", r: "chaa-thai yen", p: "名詞", m: "泰式冰奶茶", tone: "mid" },
+              { t: "หนึ่งแก้ว", b: "แก้ว", r: "nʉ̀ng gɛ̂ɛo", p: "量詞", m: "一杯", tone: "falling" }
+            ]},
+            { text: "รสชาติอร่อยมากเลยครับ", zh: "味道超級好喝！", tokens: [
+              { t: "รสชาติ", b: "รสชาติ", r: "rót-châat", p: "名詞", m: "味道", tone: "falling" },
+              { t: "อร่อย", b: "อร่อย", r: "arɔ̀i", p: "形容詞", m: "好吃／好喝", tone: "low" },
+              { t: "มาก", b: "มาก", r: "mâak", p: "副詞", m: "非常", tone: "falling" },
+              { t: "เลย", b: "เลย", r: "loei", p: "語氣詞", m: "超～／非常", tone: "mid" },
+              { t: "ครับ", b: "ครับ", r: "khráp", p: "語氣詞", m: "禮貌句尾（男）", tone: "high" }
+            ]}
+          ]
+        }
+      ]
+    };
+
+    const DEFAULT_QUIZZES_BY_LANG = {
+      ja: [
+        { zh: "我在咖啡廳看書。", jpMask: "カフェ（　）本を読みます。", hint: "動作發生的「場所」", particle: "で", jp: "カフェで本を読みます。", kana: "かふぇでほんをよみます。", explain: "動作發生的地點使用助詞「で」。" },
+        { zh: "明天我要去東京。", jpMask: "明日、東京（　）行きます。", hint: "移動的「目的地」", particle: "に / へ", jp: "明日、東京に行きます。", kana: "あした、とうきょうにいきます。", explain: "「に」強調到達目的地，「へ」強調方向。" }
+      ],
+      ko: [
+        { zh: "我在咖啡廳唸書。", jpMask: "카페（　）공부해요.", hint: "動作發生的場所助詞", particle: "에서", jp: "카페에서 공부해요.", kana: "[카페에서 공부해요]", explain: "動作發生的地點使用「에서」。" },
+        { zh: "吃過飯了嗎？", jpMask: "밥（　）먹었어요?", hint: "有收尾音時的受格助詞", particle: "을", jp: "밥을 먹었어요?", kana: "[바블 머거써요]", explain: "ㅂ 收尾音後面接「을」，連音讀作 [바블]。" }
+      ],
+      th: [
+        { zh: "「หมา (mǎa，狗)」是哪一個聲調？", jpMask: "เสียงจัตวา（升調）", hint: "先降到低谷再拉升", particle: "升調 (Rising)", jp: "หมา", kana: "mǎa", toneKey: "rising", explain: "หมา (mǎa) 是升調，與 ม้า (máa，馬/高調) 不同喔！" },
+        { zh: "催促朋友「快點來吧！」→ มาเร็ว（　）", jpMask: "มาเร็ว（　）", hint: "表示催促或鼓勵的語氣詞", particle: "สิ", jp: "มาเร็วสิ", kana: "maa reo sì", explain: "「สิ (sì)」放在句尾帶有催促、鼓勵的語氣。" }
+      ]
+    };
+
+    // =========================================================================
+    // 2. App State & Per-Language Storage Load/Save
+    // =========================================================================
+    let activeLang = localStorage.getItem('lunespeak_active_lang') || 'ja';
+    let categories = [];
+    let vocabList = [];
+    let articles = [];
+    let state = { progress: {}, streak: 0, lastDate: null, apiKey: '', speechRate: 0.95, tags: [], itemTags: {} };
+
+    // Shared settings across all languages
+    const SHARED_KEY = 'lunespeak_shared_prefs';
+    let sharedPrefs = JSON.parse(localStorage.getItem(SHARED_KEY) || 'null') || { apiKey: '', streak: 0, lastDate: null, speechRate: 0.95 };
+
+    // View states
+    let activeTab = 'vocab';
+    let activeCategoryId = '';
+    let activeTagFilter = '';
+    let activeTagCat = 'vocab';
+    let activeVocabLevel = 'ALL';
+    let activeVocabPos = 'ALL';
+    let vocabSearchQuery = '';
+    let activeQuizMode = 'sentence';
+    let currentQuizData = null;
+    let hideKana = false, hideZh = false, showRomaji = false;
+    let thaiOpts = { spacing: true, pinyin: true, tones: true };
+    let currentArticleId = null;
+    let cameFromArticle = false;
+    let currentPopupToken = null;
+    let currentModalTarget = null;
+    let currentTagTargetId = null;
+    let loopTimer = null;
+
+    function loadLangData(lang) {
+      const cfg = LANG_CONFIG[lang];
+      const k = cfg.keys;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        categories = JSON.parse(localStorage.getItem(k.data) || 'null') || JSON.parse(JSON.stringify(DEFAULT_SENTENCES_BY_LANG[lang]));
+        if (!categories.find(c => c.id === 'saved_quiz')) categories.unshift({ id: 'saved_quiz', name: '測驗收錄', icon: '📌', items: [] });
+        vocabList = JSON.parse(localStorage.getItem(k.vocab) || 'null') || JSON.parse(JSON.stringify(DEFAULT_VOCAB_BY_LANG[lang]));
+        articles = JSON.parse(localStorage.getItem(k.articles) || 'null') || JSON.parse(JSON.stringify(DEFAULT_ARTICLES_BY_LANG[lang]));
+        const rawState = JSON.parse(localStorage.getItem(k.state) || 'null') || {};
+        state = {
+          progress: rawState.progress || {},
+          streak: rawState.streak ?? sharedPrefs.streak ?? 0,
+          lastDate: rawState.lastDate || sharedPrefs.lastDate || null,
+          apiKey: rawState.apiKey || sharedPrefs.apiKey || '',
+          speechRate: rawState.speechRate || sharedPrefs.speechRate || 0.95,
+          tags: rawState.tags || [...cfg.defaultTags],
+          itemTags: rawState.itemTags || {}
+        };
+        // Sync shared apiKey if present
+        if (state.apiKey && !sharedPrefs.apiKey) sharedPrefs.apiKey = state.apiKey;
+        if (!state.apiKey && sharedPrefs.apiKey) state.apiKey = sharedPrefs.apiKey;
+      } catch (e) {
+        categories = JSON.parse(JSON.stringify(DEFAULT_SENTENCES_BY_LANG[lang]));
+        vocabList = JSON.parse(JSON.stringify(DEFAULT_VOCAB_BY_LANG[lang]));
+        articles = JSON.parse(JSON.stringify(DEFAULT_ARTICLES_BY_LANG[lang]));
+      }
+      activeCategoryId = (categories.find(c => c.id !== 'saved_quiz') || categories[0]).id;
+      activeTagFilter = state.tags[0] || '';
+      activeVocabLevel = 'ALL';
+      activeVocabPos = 'ALL';
+      vocabSearchQuery = '';
+      currentQuizData = null;
+      currentArticleId = null;
+    }
+
+    function saveAll() {
+      const k = LANG_CONFIG[activeLang].keys;
+      try {
+        localStorage.setItem(k.data, JSON.stringify(categories));
+        localStorage.setItem(k.vocab, JSON.stringify(vocabList));
+        localStorage.setItem(k.articles, JSON.stringify(articles));
+        localStorage.setItem(k.state, JSON.stringify(state));
+        sharedPrefs.apiKey = state.apiKey;
+        sharedPrefs.streak = state.streak;
+        sharedPrefs.lastDate = state.lastDate;
+        sharedPrefs.speechRate = state.speechRate;
+        localStorage.setItem(SHARED_KEY, JSON.stringify(sharedPrefs));
+        localStorage.setItem('lunespeak_active_lang', activeLang);
       } catch (e) {}
-      updateStatsHeader();
+      updateStatsUI();
     }
 
-    function applyTheme() {
-      document.documentElement.classList.toggle('dark', !!state.darkMode);
-      const icon = document.getElementById('themeIcon');
-      if (icon) icon.textContent = state.darkMode ? '☀️' : '🌙';
+    function recordPractice() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = (state.lastDate === yesterday) ? state.streak + 1 : 1;
+        state.lastDate = today;
+      }
+      saveAll();
     }
 
-    function toggleTheme() {
-      state.darkMode = !state.darkMode;
-      applyTheme();
-      saveState();
+    function updateStatsUI() {
+      document.getElementById('streak-count').textContent = state.streak;
+      document.getElementById('header-subtitle').textContent = `三語口說反射訓練 · ${LANG_CONFIG[activeLang].flag} ${LANG_CONFIG[activeLang].name}`;
+      document.getElementById('ai-lang-badge').textContent = `(${LANG_CONFIG[activeLang].flag} ${LANG_CONFIG[activeLang].name})`;
+      const rBtn = document.getElementById('btn-reader-rate');
+      if (rBtn) rBtn.textContent = `${state.speechRate}x`;
     }
 
-    // =========================================================================
-    // 4. Toast 與頂部統計更新
-    // =========================================================================
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -644,604 +1075,938 @@
       el.classList.remove('opacity-0');
       el.classList.add('opacity-100');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100');
-        el.classList.add('opacity-0');
-      }, 2200);
-    }
-
-    function updateStatsHeader() {
-      document.getElementById('statCompleted').textContent = state.completed.length;
-      document.getElementById('statStreak').textContent = state.streak;
-      document.getElementById('statBookmarks').textContent = state.bookmarks.length;
-      const totalWrongs = (state.wrongs.ja?.length || 0) + (state.wrongs.ko?.length || 0) + (state.wrongs.th?.length || 0);
-      document.getElementById('statWrongs').textContent = totalWrongs;
-      document.getElementById('activeBrandSubtitle').textContent = DATA[state.lang].subtitle;
+      toastTimer = setTimeout(() => { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
     }
 
     // =========================================================================
-    // 5. 安全 Web Speech API 單句播放 & 佇列式文章朗讀
+    // 3. Queue-Based Article TTS Player (Play Full / Pause / Resume / Stop / Start From Segment)
     // =========================================================================
-    function speakSingle(text, langCode) {
+    const ttsQueue = {
+      playing: false,
+      paused: false,
+      segments: [],
+      index: -1
+    };
+
+    function speakText(text, onEnd) {
       try {
         if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-          showToast('此瀏覽器不支援內建語音朗讀');
+          showToast('此瀏覽器不支援語音朗讀');
           return;
         }
-        stopArticleTTS(true);
+        stopQueueTTS(true);
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = langCode || DATA[state.lang].speechLang;
-        utter.rate = state.speed;
-        utter.onerror = () => {};
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        showToast('語音播放暫時無法使用');
-      }
+        clearTimeout(loopTimer);
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = LANG_CONFIG[activeLang].speechLang;
+        u.rate = state.speechRate || 0.95;
+        const voice = window.speechSynthesis.getVoices().find(v => v.lang.startsWith(activeLang));
+        if (voice) u.voice = voice;
+        if (onEnd) u.onend = onEnd;
+        u.onerror = () => {};
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
     }
 
-    function startArticleFrom(startIndex) {
+    function loopSpeak(text, times = 3) {
+      let count = 0;
+      function next() {
+        if (count >= times) return;
+        count++;
+        speakText(text, () => { if (count < times) loopTimer = setTimeout(next, 600); });
+      }
+      next();
+    }
+
+    window.startArticleFrom = function(startIndex) {
+      const art = articles.find(a => a.id === currentArticleId);
+      if (!art || !art.segments || !art.segments[startIndex]) return;
       try {
-        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-          showToast('此瀏覽器不支援內建語音朗讀');
-          return;
-        }
-        const langData = DATA[state.lang];
-        const art = langData.articles[state.articleIndex[state.lang]];
-        if (!art || !art.paragraphs[startIndex]) return;
-
+        if (!('speechSynthesis' in window)) { showToast('此瀏覽器不支援語音朗讀'); return; }
         window.speechSynthesis.cancel();
-        ttsState.isPlaying = true;
-        ttsState.isPaused = false;
-        ttsState.paragraphs = art.paragraphs;
-        ttsState.currentIndex = startIndex;
-        ttsState.langCode = langData.speechLang;
+        ttsQueue.playing = true;
+        ttsQueue.paused = false;
+        ttsQueue.segments = art.segments;
+        ttsQueue.index = startIndex;
+        updateTTSPlayerUI();
+        playQueuedSegment();
+      } catch (e) {}
+    };
 
-        updateArticlePlayerUI();
-        playCurrentQueuedParagraph();
-      } catch (e) {
-        showToast('語音播放啟動失敗');
-      }
-    }
-
-    function playCurrentQueuedParagraph() {
-      if (!ttsState.isPlaying || ttsState.currentIndex < 0 || ttsState.currentIndex >= ttsState.paragraphs.length) {
-        stopArticleTTS(false);
+    function playQueuedSegment() {
+      if (!ttsQueue.playing || ttsQueue.index < 0 || ttsQueue.index >= ttsQueue.segments.length) {
+        stopQueueTTS(false);
         return;
       }
+      const idx = ttsQueue.index;
+      const seg = ttsQueue.segments[idx];
+      updateTTSPlayerUI();
 
-      const idx = ttsState.currentIndex;
-      const p = ttsState.paragraphs[idx];
-      updateArticlePlayerUI();
+      const el = document.getElementById(`seg-card-${idx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-      const pEl = document.getElementById(`article-p-${idx}`);
-      if (pEl) {
-        pEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      const u = new SpeechSynthesisUtterance(seg.text);
+      u.lang = LANG_CONFIG[activeLang].speechLang;
+      u.rate = state.speechRate || 0.95;
+      const voice = window.speechSynthesis.getVoices().find(v => v.lang.startsWith(activeLang));
+      if (voice) u.voice = voice;
 
-      try {
-        const utter = new SpeechSynthesisUtterance(p.text);
-        utter.lang = ttsState.langCode;
-        utter.rate = state.speed;
-
-        utter.onend = () => {
-          if (ttsState.isPlaying && !ttsState.isPaused && ttsState.currentIndex === idx) {
-            if (idx + 1 < ttsState.paragraphs.length) {
-              ttsState.currentIndex = idx + 1;
-              playCurrentQueuedParagraph();
-            } else {
-              stopArticleTTS(false);
-              showToast('全文朗讀完畢 ✦');
-            }
+      u.onend = () => {
+        if (ttsQueue.playing && !ttsQueue.paused && ttsQueue.index === idx) {
+          if (idx + 1 < ttsQueue.segments.length) {
+            ttsQueue.index = idx + 1;
+            playQueuedSegment();
+          } else {
+            stopQueueTTS(false);
+            showToast('全文朗讀完畢 ✦');
           }
-        };
-
-        utter.onerror = () => {};
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        stopArticleTTS(false);
-      }
+        }
+      };
+      u.onerror = () => {};
+      window.speechSynthesis.speak(u);
     }
 
-    function pauseArticleTTS() {
-      try {
-        if (!('speechSynthesis' in window) || !ttsState.isPlaying || ttsState.isPaused) return;
-        window.speechSynthesis.pause();
-        ttsState.isPaused = true;
-        updateArticlePlayerUI();
-      } catch (e) {}
+    function pauseQueueTTS() {
+      if (!ttsQueue.playing || ttsQueue.paused) return;
+      window.speechSynthesis.pause();
+      ttsQueue.paused = true;
+      updateTTSPlayerUI();
     }
 
-    function resumeArticleTTS() {
-      try {
-        if (!('speechSynthesis' in window) || !ttsState.isPlaying || !ttsState.isPaused) return;
-        window.speechSynthesis.resume();
-        ttsState.isPaused = false;
-        updateArticlePlayerUI();
-      } catch (e) {}
+    function resumeQueueTTS() {
+      if (!ttsQueue.playing || !ttsQueue.paused) return;
+      window.speechSynthesis.resume();
+      ttsQueue.paused = false;
+      updateTTSPlayerUI();
     }
 
-    function stopArticleTTS(silent = false) {
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (e) {}
-      ttsState.isPlaying = false;
-      ttsState.isPaused = false;
-      ttsState.currentIndex = -1;
-      if (!silent) updateArticlePlayerUI();
+    function stopQueueTTS(silent = false) {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      ttsQueue.playing = false;
+      ttsQueue.paused = false;
+      ttsQueue.index = -1;
+      if (!silent) updateTTSPlayerUI();
     }
 
-    function updateArticlePlayerUI() {
-      const statusEl = document.getElementById('ttsStatusText');
-      const btnPlay = document.getElementById('btnTtsPlay');
-      const btnPause = document.getElementById('btnTtsPause');
-      const btnResume = document.getElementById('btnTtsResume');
-      const btnStop = document.getElementById('btnTtsStop');
+    function updateTTSPlayerUI() {
+      const st = document.getElementById('reader-tts-status');
+      const bPlay = document.getElementById('btn-tts-play');
+      const bPause = document.getElementById('btn-tts-pause');
+      const bResume = document.getElementById('btn-tts-resume');
+      const bStop = document.getElementById('btn-tts-stop');
 
-      if (statusEl) {
-        if (ttsState.isPlaying) {
-          const label = ttsState.isPaused ? '已暫停' : '正在朗讀';
-          statusEl.textContent = `✦ ${label}第 ${ttsState.currentIndex + 1} / ${ttsState.paragraphs.length} 段`;
-          statusEl.className = 'text-xs font-semibold text-indigo-700 dark:text-amber-300';
+      if (st) {
+        if (ttsQueue.playing) {
+          st.textContent = `${ttsQueue.paused ? '已暫停' : '正在朗讀'} 第 ${ttsQueue.index + 1}/${ttsQueue.segments.length} 句`;
+          st.className = 'shrink-0 text-[11px] font-bold text-pink-600';
         } else {
-          statusEl.textContent = '準備就緒 · 點擊任意段落即可從該段開始朗讀';
-          statusEl.className = 'text-xs font-medium text-slate-500 dark:text-slate-400';
+          st.textContent = '準備就緒';
+          st.className = 'shrink-0 text-[11px] font-medium text-purple-500';
         }
       }
-
-      if (btnPlay && btnPause && btnResume && btnStop) {
-        btnPlay.classList.toggle('hidden', ttsState.isPlaying);
-        btnPause.classList.toggle('hidden', !(ttsState.isPlaying && !ttsState.isPaused));
-        btnResume.classList.toggle('hidden', !(ttsState.isPlaying && ttsState.isPaused));
-        btnStop.disabled = !ttsState.isPlaying;
-        btnStop.classList.toggle('opacity-40', !ttsState.isPlaying);
+      if (bPlay && bPause && bResume && bStop) {
+        bPlay.classList.toggle('hidden', ttsQueue.playing);
+        bPause.classList.toggle('hidden', !(ttsQueue.playing && !ttsQueue.paused));
+        bResume.classList.toggle('hidden', !(ttsQueue.playing && ttsQueue.paused));
+        bStop.disabled = !ttsQueue.playing;
+        bStop.classList.toggle('opacity-40', !ttsQueue.playing);
       }
 
-      document.querySelectorAll('[data-paragraph-card]').forEach((card) => {
-        const idx = Number(card.getAttribute('data-paragraph-card'));
-        const isActive = ttsState.isPlaying && ttsState.currentIndex === idx;
-        if (isActive) {
-          card.classList.add('ring-2', 'ring-amber-300', 'border-amber-400', 'bg-amber-50/70', 'dark:bg-indigo-900/60', 'shadow-md');
-          card.classList.remove('pearl-card');
-        } else {
-          card.classList.remove('ring-2', 'ring-amber-300', 'border-amber-400', 'bg-amber-50/70', 'dark:bg-indigo-900/60', 'shadow-md');
-          card.classList.add('pearl-card');
-        }
+      document.querySelectorAll('[data-seg-idx]').forEach(card => {
+        const i = Number(card.dataset.segIdx);
+        card.classList.toggle('segment-active', ttsQueue.playing && ttsQueue.index === i);
       });
     }
 
+    document.getElementById('btn-tts-play').onclick = () => startArticleFrom(0);
+    document.getElementById('btn-tts-pause').onclick = pauseQueueTTS;
+    document.getElementById('btn-tts-resume').onclick = resumeQueueTTS;
+    document.getElementById('btn-tts-stop').onclick = () => stopQueueTTS(false);
+    document.getElementById('btn-reader-rate').onclick = () => {
+      state.speechRate = state.speechRate === 0.95 ? 0.75 : 0.95;
+      saveAll();
+      showToast(`語速切換為 ${state.speechRate}x`);
+    };
+
     // =========================================================================
-    // 6. 渲染各分頁
+    // 4. Speech Recognition (STT)
     // =========================================================================
-    function renderCurrentView() {
-      const container = document.getElementById('viewContainer');
-      updateStatsHeader();
-      if (state.tab === 'articles') renderArticlesTab(container);
-      else if (state.tab === 'vocab') renderVocabTab(container);
-      else if (state.tab === 'quiz') renderQuizTab(container);
-      else if (state.tab === 'review') renderReviewTab(container);
-    }
+    let activeRec = null, silenceTimer = null, collectedTranscript = '';
+    function toggleSpeechRecognition(btnEl, statusEl, onFinal) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast('您的瀏覽器不支援語音辨識（建議使用 Chrome）'); return; }
+      if (activeRec) { clearTimeout(silenceTimer); activeRec.stop(); return; }
 
-    // --- TAB 1: 文章閱讀 ---
-    function renderArticlesTab(container) {
-      const langData = DATA[state.lang];
-      const artIdx = state.articleIndex[state.lang];
-      const art = langData.articles[artIdx];
-      const fontCls = state.lang === 'ja' ? 'font-ja' : state.lang === 'ko' ? 'font-ko' : 'font-th';
+      collectedTranscript = '';
+      const rec = new SR();
+      rec.lang = LANG_CONFIG[activeLang].speechLang;
+      rec.continuous = true;
+      rec.interimResults = true;
+      activeRec = rec;
 
-      const selectorHtml = langData.articles.map((a, i) => `
-        <button onclick="stopArticleTTS(true);state.articleIndex['${state.lang}']=${i};renderCurrentView()" class="px-3 py-1.5 rounded-full text-xs font-semibold transition border ${i === artIdx ? 'bg-indigo-900 text-amber-100 border-indigo-900 shadow-sm' : 'pearl-card text-slate-600 dark:text-slate-300'}">
-          ${i + 1}. ${a.zhTitle}
-        </button>
-      `).join('');
-
-      const paragraphsHtml = art.paragraphs.map((p, idx) => `
-        <div id="article-p-${idx}" data-paragraph-card="${idx}" onclick="startArticleFrom(${idx})" class="pearl-card cursor-pointer rounded-3xl p-4 shadow-sm transition space-y-2 hover:border-amber-300">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-indigo-400 dark:text-amber-300/80">第 ${idx + 1} 段</span>
-            <button type="button" onclick="event.stopPropagation();startArticleFrom(${idx})" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-amber-200 hover:bg-indigo-100 border border-indigo-200/80 dark:border-indigo-700 transition">
-              ▶ 從此段開始朗讀
-            </button>
-          </div>
-          <p class="${fontCls} text-[17px] leading-relaxed text-slate-900 dark:text-slate-100 font-medium">${p.text}</p>
-          ${state.articleShowZh ? `<p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed pt-1.5 border-t border-slate-200/60 dark:border-slate-700/60">${p.zh}</p>` : ''}
-        </div>
-      `).join('');
-
-      container.innerHTML = `
-        <div class="flex flex-wrap gap-1.5">${selectorHtml}</div>
-
-        <div class="pearl-card rounded-3xl p-4 shadow-sm space-y-3 sticky top-0 z-20">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h2 class="${fontCls} text-lg font-bold text-slate-900 dark:text-white leading-tight">${art.title}</h2>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${art.zhTitle}</div>
-            </div>
-            <button onclick="state.articleShowZh=!state.articleShowZh;renderCurrentView()" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full border ${state.articleShowZh ? 'bg-indigo-50 dark:bg-indigo-950/70 border-indigo-200 text-indigo-800 dark:text-amber-200' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">
-              ${state.articleShowZh ? '隱藏譯文' : '顯示譯文'}
-            </button>
-          </div>
-
-          <div id="ttsStatusText" class="text-xs font-medium text-slate-500 dark:text-slate-400">準備就緒 · 點擊任意段落即可從該段開始朗讀</div>
-
-          <div class="flex items-center gap-2">
-            <button id="btnTtsPlay" onclick="startArticleFrom(0)" class="flex-1 bg-indigo-900 hover:bg-indigo-800 text-amber-100 text-xs font-bold py-2.5 px-3 rounded-full transition flex items-center justify-center gap-1.5 shadow-sm">
-              <span>▶</span><span>朗讀全文</span>
-            </button>
-            <button id="btnTtsPause" onclick="pauseArticleTTS()" class="hidden flex-1 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold py-2.5 px-3 rounded-full transition flex items-center justify-center gap-1.5">
-              <span>⏸</span><span>暫停</span>
-            </button>
-            <button id="btnTtsResume" onclick="resumeArticleTTS()" class="hidden flex-1 bg-indigo-900 hover:bg-indigo-800 text-amber-100 text-xs font-bold py-2.5 px-3 rounded-full transition flex items-center justify-center gap-1.5">
-              <span>▶</span><span>繼續</span>
-            </button>
-            <button id="btnTtsStop" onclick="stopArticleTTS(false)" disabled class="bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold py-2.5 px-4 rounded-full transition opacity-40 flex items-center justify-center gap-1.5">
-              <span>⏹</span><span>停止</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="space-y-3">${paragraphsHtml}</div>
-      `;
-
-      updateArticlePlayerUI();
-    }
-
-    // --- TAB 2: 單字句庫 ---
-    function renderVocabTab(container) {
-      const langData = DATA[state.lang];
-      const cats = langData.categories;
-      const items = langData.vocab.filter((v) => state.vocabCat === '全部' || v.cat === state.vocabCat);
-
-      let toggleBarHtml = '';
-      if (state.lang === 'ja') {
-        toggleBarHtml = `
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="state.jaFurigana=!state.jaFurigana;saveState();renderCurrentView()" class="py-1.5 px-2.5 rounded-full text-xs font-semibold border transition ${state.jaFurigana ? 'bg-indigo-50 dark:bg-indigo-950/70 border-indigo-300 text-indigo-800 dark:text-amber-200' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">假名標註：${state.jaFurigana ? '開' : '關'}</button>
-            <button onclick="state.jaZh=!state.jaZh;saveState();renderCurrentView()" class="py-1.5 px-2.5 rounded-full text-xs font-semibold border transition ${state.jaZh ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-300 text-sky-800 dark:text-sky-200' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">中文翻譯：${state.jaZh ? '開' : '關'}</button>
-          </div>`;
-      } else if (state.lang === 'ko') {
-        toggleBarHtml = `
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="state.koRoman=!state.koRoman;saveState();renderCurrentView()" class="py-1.5 px-2.5 rounded-full text-xs font-semibold border transition ${state.koRoman ? 'bg-indigo-50 dark:bg-indigo-950/70 border-indigo-300 text-indigo-800 dark:text-amber-200' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">拼音／連音：${state.koRoman ? '開' : '關'}</button>
-            <button onclick="state.koZh=!state.koZh;saveState();renderCurrentView()" class="py-1.5 px-2.5 rounded-full text-xs font-semibold border transition ${state.koZh ? 'bg-sky-50 dark:bg-sky-950/60 border-sky-300 text-sky-800 dark:text-sky-200' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">中文翻譯：${state.koZh ? '開' : '關'}</button>
-          </div>`;
-      } else {
-        toggleBarHtml = `
-          <div class="grid grid-cols-3 gap-1.5">
-            <button onclick="state.thSpacing=!state.thSpacing;saveState();renderCurrentView()" class="py-1.5 px-1 rounded-full text-[11px] font-semibold border transition ${state.thSpacing ? 'bg-teal-50 dark:bg-teal-950/60 border-teal-300 text-teal-800 dark:text-teal-200' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">斷詞空格</button>
-            <button onclick="state.thPinyin=!state.thPinyin;saveState();renderCurrentView()" class="py-1.5 px-1 rounded-full text-[11px] font-semibold border transition ${state.thPinyin ? 'bg-indigo-50 dark:bg-indigo-950/70 border-indigo-300 text-indigo-800 dark:text-amber-200' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">拼音與聲調</button>
-            <button onclick="state.thToneColors=!state.thToneColors;saveState();renderCurrentView()" class="py-1.5 px-1 rounded-full text-[11px] font-semibold border transition ${state.thToneColors ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 text-amber-800 dark:text-amber-200' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">聲調色塊</button>
-          </div>`;
-      }
-
-      const cardsHtml = items.map((item) => {
-        const isDone = state.completed.includes(item.id);
-        const isBm = state.bookmarks.includes(item.id);
-
-        let mainTextHtml = '';
-        let subHintHtml = '';
-        let showZh = true;
-
-        if (state.lang === 'ja') {
-          mainTextHtml = `<div class="font-ja text-xl font-bold text-slate-900 dark:text-white leading-relaxed">${state.jaFurigana ? item.ruby : item.text}</div>`;
-          showZh = state.jaZh;
-        } else if (state.lang === 'ko') {
-          mainTextHtml = `<div class="font-ko text-xl font-bold text-slate-900 dark:text-white">${item.text}</div>`;
-          if (state.koRoman) subHintHtml = `<div class="text-xs font-medium text-indigo-600 dark:text-amber-200/90 mt-1">${item.roman}</div>`;
-          showZh = state.koZh;
-        } else {
-          showZh = state.thZh;
-          const chips = item.words.map((w) => {
-            const meta = TONE_META[w.tone];
-            const cls = state.thToneColors
-              ? `px-1.5 py-0.5 rounded-xl border ${meta.cls}`
-              : state.thSpacing ? 'px-1 py-0.5' : 'px-0 py-0.5';
-            const py = state.thPinyin ? `<span class="block text-[10px] font-sans font-semibold opacity-80 leading-none mb-0.5">${w.pinyin}</span>` : '';
-            return `<span class="inline-flex flex-col items-center ${cls}">${py}<span>${w.thai}</span></span>`;
-          }).join(state.thSpacing ? ' ' : '');
-          mainTextHtml = `<div class="font-th text-2xl font-semibold text-slate-900 dark:text-white flex flex-wrap items-end ${state.thSpacing ? 'gap-x-1.5 gap-y-2' : 'gap-x-0 gap-y-1'}">${chips}</div>`;
+      rec.onstart = () => { btnEl.classList.add('recording-ring'); statusEl.textContent = '🎙️ 聆聽中... 講完再點一下停止'; };
+      rec.onresult = (e) => {
+        let f = '', iStr = '';
+        for (let i = 0; i < e.results.length; i++) {
+          if (e.results[i].isFinal) f += e.results[i][0].transcript;
+          else iStr += e.results[i][0].transcript;
         }
+        collectedTranscript = (f + iStr).trim();
+        statusEl.textContent = `聆聽中：「${collectedTranscript}」`;
+        clearTimeout(silenceTimer);
+        silenceTimer = setTimeout(() => { if (activeRec) activeRec.stop(); }, 2500);
+      };
+      rec.onerror = () => { clearTimeout(silenceTimer); btnEl.classList.remove('recording-ring'); activeRec = null; if (!collectedTranscript) statusEl.textContent = '沒有聽到聲音，請再試一次'; };
+      rec.onend = () => {
+        clearTimeout(silenceTimer); btnEl.classList.remove('recording-ring');
+        const res = collectedTranscript; activeRec = null;
+        if (res) onFinal(res);
+      };
+      rec.start();
+    }
 
+    function calcSimilarity(a, b) {
+      const clean = s => (s || '').replace(/[、。！？\s〜～,.!?]/g, '');
+      const s1 = clean(a), s2 = clean(b);
+      if (!s1 || !s2) return 0;
+      if (s1 === s2) return 100;
+      let match = 0, used = {};
+      for (let ch of s1) { const idx = s2.indexOf(ch); if (idx !== -1 && !used[idx]) { match++; used[idx] = true; } }
+      return Math.min(100, Math.round((match / Math.max(s1.length, s2.length)) * 100));
+    }
+
+    // =========================================================================
+    // 5. Gemini API Helpers
+    // =========================================================================
+    async function callGeminiJSON(prompt) {
+      if (!state.apiKey) {
+        document.getElementById('settings-modal').classList.remove('hidden');
+        throw new Error('請先填入 Gemini API Key');
+      }
+      const key = state.apiKey.trim();
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error?.message || `API 錯誤 (${res.status})`);
+      }
+      const data = await res.json();
+      return JSON.parse(data.candidates[0].content.parts[0].text);
+    }
+
+    async function callGeminiText(prompt) {
+      if (!state.apiKey) {
+        document.getElementById('settings-modal').classList.remove('hidden');
+        throw new Error('請先填入 Gemini API Key');
+      }
+      const key = state.apiKey.trim();
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error?.message || `API 錯誤 (${res.status})`);
+      }
+      const data = await res.json();
+      return data.candidates[0].content.parts[0].text;
+    }
+
+    // =========================================================================
+    // 6. Render Functions: Vocab, Drill, Articles, Quiz, Tags
+    // =========================================================================
+    function renderLevelBar() {
+      const levels = LANG_CONFIG[activeLang].levels;
+      document.getElementById('vocab-level-bar').innerHTML =
+        `<span class="text-[11px] text-purple-400 shrink-0 mr-0.5 font-medium">等級</span>` +
+        levels.map(l => {
+          const active = activeVocabLevel === l;
+          return `<button onclick="setVocabLevel('${l}')" class="vlevel-btn shrink-0 px-3 py-1 rounded-full border transition ${active ? 'font-bold bg-violet-900 text-white border-violet-900' : 'font-medium bg-white text-purple-800 border-purple-200'}">${l === 'ALL' ? '全部' : l}</button>`;
+        }).join('');
+    }
+    window.setVocabLevel = function(l) { activeVocabLevel = l; renderLevelBar(); renderVocab(); };
+
+    function inferPosType(v) {
+      if (v.posType) return v.posType;
+      const p = v.pos || '';
+      if (p.includes('助詞') || p.includes('語氣')) return 'particle';
+      if (p.includes('形容詞')) return 'adj';
+      if (p.includes('名詞')) return 'noun';
+      return 'verb';
+    }
+
+    function renderTagBadges(itemId) {
+      const tags = state.itemTags[itemId] || [];
+      if (!tags.length) return '';
+      return `<div class="flex flex-wrap gap-1 mt-1.5">${tags.map(t => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-violet-800 font-medium">#${t}</span>`).join('')}</div>`;
+    }
+
+    function buildVocabCardHTML(v) {
+      const fontCls = LANG_CONFIG[activeLang].fontClass;
+      const pt = inferPosType(v);
+      const posColors = { verb: 'bg-sky-100 text-sky-800', noun: 'bg-amber-100 text-amber-800', adj: 'bg-pink-100 text-pink-800', particle: 'bg-emerald-100 text-emerald-800' };
+      const toneBadge = (activeLang === 'th' && v.tone && TONE_META[v.tone])
+        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${TONE_META[v.tone].cls}">${TONE_META[v.tone].label}</span>` : '';
+
+      const formsHTML = (v.forms || []).map((f, idx) => {
+        const key = `${v.id}_f${idx}`;
+        const prog = Math.min(3, state.progress[key] || 0);
         return `
-          <div class="pearl-card rounded-3xl p-4 shadow-sm space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50/90 dark:bg-slate-700 text-indigo-700 dark:text-amber-100">${item.cat}</span>
-              <div class="flex items-center gap-1.5">
-                <button onclick="toggleBookmark('${item.id}')" class="p-1.5 rounded-full border transition text-xs ${isBm ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 text-amber-500' : 'border-slate-200 dark:border-slate-700 text-slate-400'}">${isBm ? '★' : '☆'}</button>
-                <button onclick="toggleCompleted('${item.id}')" class="px-2.5 py-1 rounded-full border text-[11px] font-semibold transition ${isDone ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 text-emerald-700 dark:text-emerald-300' : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'}">${isDone ? '✓ 已熟練' : '標記熟練'}</button>
+          <div onclick="openDrillModalCustom('${key}', '${(f.label||'').replace(/'/g,"\\'")}', '${v.word}（${v.meaning}）', '${(f.jp||'').replace(/'/g,"\\'")}', '${(f.kana||'').replace(/'/g,"\\'")}', '', '${(f.ex ? '例句：'+f.ex+' '+(f.exZh||'') : '').replace(/'/g,"\\'")}')" class="p-3 rounded-2xl bg-purple-50/60 border border-purple-100 hover:border-pink-300 cursor-pointer transition">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold text-violet-700">${f.label}</div>
+                <div class="text-sm font-bold text-violet-950 ${fontCls}">${f.jp} <span class="text-xs font-normal text-pink-600">(${f.kana || ''})</span></div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[10px] font-bold ${prog >= 3 ? 'text-emerald-600' : 'text-purple-400'}">${prog}/3</span>
+                <button onclick="event.stopPropagation(); speakText('${(f.jp||'').replace(/'/g,"\\'")}')" class="w-7 h-7 rounded-full bg-white border border-purple-200 text-xs shadow-sm">🔊</button>
               </div>
             </div>
+            ${f.ex ? `<div class="mt-2 pt-2 border-t border-purple-200/60 flex items-start justify-between gap-2"><div><p class="text-xs text-violet-900 ${fontCls} font-medium">▸ ${f.ex}</p><p class="text-[11px] text-purple-600">${f.exZh||''}</p></div><button onclick="event.stopPropagation(); speakText('${f.ex.replace(/'/g,"\\'")}')" class="shrink-0 text-[11px] px-2 py-0.5 rounded-full bg-white border border-pink-200 text-pink-600">聽例句</button></div>` : ''}
+          </div>`;
+      }).join('');
+
+      return `
+        <article class="lune-card rounded-3xl p-4">
+          <div class="flex items-start justify-between gap-2 mb-3">
             <div>
-              ${mainTextHtml}
-              ${subHintHtml}
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-900 text-white">${v.level || '基礎'}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${posColors[pt] || 'bg-purple-100 text-purple-800'}">${v.pos || ''}</span>
+                ${toneBadge}
+                <h3 class="text-xl font-bold text-violet-950 ${fontCls}">${v.word}</h3>
+                <span class="text-sm text-pink-600">${v.kana || ''}</span>
+                <button onclick="speakText('${v.word.replace(/'/g,"\\'")}')" class="text-sm">🔊</button>
+              </div>
+              <p class="text-xs text-purple-900 mt-1"><strong>${v.meaning}</strong></p>
+              ${renderTagBadges(v.id)}
             </div>
-            ${showZh ? `<div class="text-sm font-semibold text-slate-700 dark:text-slate-200">${item.zh}</div>` : ''}
-            <div class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50/80 dark:bg-slate-900/50 rounded-2xl px-3 py-2">${item.note}</div>
-            <div class="pt-0.5 flex justify-end">
-              <button onclick="speakSingle('${item.text.replace(/'/g, "\\'")}', '${langData.speechLang}')" class="bg-indigo-900 hover:bg-indigo-800 text-amber-100 text-xs font-semibold px-4 py-2 rounded-full transition flex items-center gap-1.5 shadow-sm">
-                <span>🔊</span><span>播放發音</span>
-              </button>
+            <button onclick="openTagModal('${v.id}', '${v.word.replace(/'/g,"\\'")}')" class="text-xs px-2.5 py-1 rounded-full bg-purple-100 hover:bg-pink-100 text-violet-800 font-bold">🏷️+</button>
+          </div>
+          <div class="space-y-2">${formsHTML}</div>
+        </article>`;
+    }
+
+    function renderVocab() {
+      renderLevelBar();
+      const q = vocabSearchQuery.trim().toLowerCase();
+      const filtered = vocabList.filter(v => {
+        const lvlOk = activeVocabLevel === 'ALL' || (v.level || '') === activeVocabLevel;
+        const posOk = activeVocabPos === 'ALL' || inferPosType(v) === activeVocabPos;
+        const searchOk = !q || [v.word, v.kana, v.romaji, v.meaning, v.pos].some(s => (s || '').toLowerCase().includes(q));
+        return lvlOk && posOk && searchOk;
+      });
+      document.getElementById('vocab-container').innerHTML = filtered.length
+        ? filtered.map(buildVocabCardHTML).join('')
+        : `<div class="lune-card rounded-3xl p-8 text-center text-sm text-purple-500">找不到符合條件的單字，可以點右上角「+ AI 擴充」立即生成！</div>`;
+    }
+
+    function renderThaiTokensHTML(tokens) {
+      if (!tokens || !tokens.length) return '';
+      return tokens.map(tk => {
+        const meta = TONE_META[tk.tone] || TONE_META.mid;
+        const cls = thaiOpts.tones ? `px-1.5 py-0.5 rounded-xl border ${meta.cls}` : (thaiOpts.spacing ? 'px-1 py-0.5' : 'px-0 py-0.5');
+        const py = thaiOpts.pinyin && tk.p ? `<span class="block text-[10px] font-sans font-semibold opacity-80 leading-none mb-0.5">${tk.p}</span>` : '';
+        return `<span class="inline-flex flex-col items-center ${cls}">${py}<span>${tk.t}</span></span>`;
+      }).join(thaiOpts.spacing ? ' ' : '');
+    }
+
+    function updateThaiToggleUI() {
+      const s = document.getElementById('toggle-th-spacing');
+      const p = document.getElementById('toggle-th-pinyin');
+      const t = document.getElementById('toggle-th-tones');
+      if (s) { s.textContent = `斷詞空格：${thaiOpts.spacing ? '開' : '關'}`; s.className = thaiOpts.spacing ? 'px-2.5 py-1 rounded-full border border-teal-400 bg-teal-50 text-teal-800 font-bold' : 'px-2.5 py-1 rounded-full border border-purple-200 bg-white text-slate-400'; }
+      if (p) { p.textContent = `拼音與聲調：${thaiOpts.pinyin ? '開' : '關'}`; p.className = thaiOpts.pinyin ? 'px-2.5 py-1 rounded-full border border-indigo-400 bg-indigo-50 text-indigo-800 font-bold' : 'px-2.5 py-1 rounded-full border border-purple-200 bg-white text-slate-400'; }
+      if (t) { t.textContent = `聲調色塊：${thaiOpts.tones ? '開' : '關'}`; t.className = thaiOpts.tones ? 'px-2.5 py-1 rounded-full border border-amber-400 bg-amber-50 text-amber-800 font-bold' : 'px-2.5 py-1 rounded-full border border-purple-200 bg-white text-slate-400'; }
+    }
+
+    window.toggleThaiOpt = function(key) {
+      thaiOpts[key] = !thaiOpts[key];
+      updateThaiToggleUI();
+      if (activeTab === 'drill') renderCards();
+      if (activeTab === 'article' && currentArticleId) renderArticleSegments();
+    };
+
+    function renderCategoryBar() {
+      document.getElementById('category-bar').innerHTML = categories.map(cat => {
+        const active = cat.id === activeCategoryId;
+        const countLabel = cat.id === 'saved_quiz' ? ` (${cat.items.length})` : '';
+        return `<button onclick="selectCategory('${cat.id}')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition shadow-sm border ${active ? 'bg-violet-900 text-white border-violet-900' : 'bg-white text-purple-800 border-purple-200 hover:bg-purple-50'}">${cat.icon} ${cat.name}${countLabel}</button>`;
+      }).join('');
+    }
+    window.selectCategory = function(id) { activeCategoryId = id; renderCategoryBar(); renderCards(); };
+
+    function buildCardHTML(item) {
+      const fontCls = LANG_CONFIG[activeLang].fontClass;
+      const variantsHTML = (item.variants || []).map((v, idx) => {
+        const key = `${item.id}_${idx}`;
+        const prog = Math.min(3, state.progress[key] || 0);
+        const mainDisplay = (activeLang === 'th' && v.tokens)
+          ? `<div class="text-xl font-bold text-violet-950 ${fontCls} flex flex-wrap items-end ${thaiOpts.spacing ? 'gap-x-1.5 gap-y-2' : 'gap-x-0 gap-y-1'}">${renderThaiTokensHTML(v.tokens)}</div>`
+          : `<p class="text-base font-bold text-violet-950 ${fontCls} leading-snug">${v.jp}</p>`;
+
+        return `
+          <div onclick="openDrillModalCustom('${key}', '${(v.type||'').replace(/'/g,"\\'")}', '${(item.zh||'').replace(/'/g,"\\'")}', '${(v.jp||'').replace(/'/g,"\\'")}', '${(v.kana||'').replace(/'/g,"\\'")}', '${(v.romaji||'').replace(/'/g,"\\'")}', '${(v.note||'').replace(/'/g,"\\'")}')" class="p-3 rounded-2xl border border-purple-100 hover:border-pink-300 bg-purple-50/50 hover:bg-white transition cursor-pointer">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-800">${v.type}</span>
+              <span class="text-[11px] font-bold ${prog >= 3 ? 'text-emerald-600' : 'text-purple-400'}">${prog >= 3 ? '✓ 已熟練' : `練習 ${prog}/3`}</span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                ${mainDisplay}
+                ${hideKana ? '' : `<p class="text-xs text-pink-600 mt-1">${v.kana || ''}</p>`}
+                ${showRomaji ? `<p class="text-[11px] text-purple-400 mt-0.5">${v.romaji || ''}</p>` : ''}
+              </div>
+              <button onclick="event.stopPropagation(); speakText('${(v.jp||'').replace(/'/g,"\\'")}')" class="shrink-0 w-8 h-8 rounded-full bg-white border border-purple-200 flex items-center justify-center text-sm hover:bg-purple-50 shadow-sm">🔊</button>
             </div>
           </div>`;
       }).join('');
 
-      // 泰文專區：五聲調 SVG 音高曲線參考卡
-      const thaiToneRefHtml = state.lang === 'th' ? `
-        <div class="pearl-card rounded-3xl p-4 shadow-sm space-y-2.5">
-          <div class="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-white">
-            <span class="text-amber-500">✦</span><span>泰語五聲調音高曲線（點擊聽示範）</span>
+      return `
+        <article class="lune-card rounded-3xl p-4">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base font-bold text-violet-950 ${hideZh ? 'blur-sm select-none hover:blur-none transition' : ''}">${item.zh}</h3>
+              <p class="text-xs text-purple-500 mt-0.5">${item.hint || ''}</p>
+              ${renderTagBadges(item.id)}
+            </div>
+            <button onclick="openTagModal('${item.id}', '${(item.zh||'').replace(/'/g,"\\'")}')" class="shrink-0 text-xs px-2.5 py-1 rounded-full bg-purple-100 hover:bg-pink-100 text-violet-800 font-bold">🏷️+</button>
           </div>
-          <div class="grid grid-cols-1 gap-1.5">
-            ${Object.entries(TONE_META).map(([key, m]) => `
-              <button onclick="speakSingle('${m.example.split(' ')[0]}', 'th-TH')" class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border ${m.cls} hover:opacity-90 transition text-left">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  ${buildToneSvg(key, 'w-12 h-7')}
-                  <div>
-                    <div class="text-xs font-bold">${m.label} <span class="font-th font-normal opacity-80">${m.thName}</span></div>
-                    <div class="text-[10px] opacity-80">${m.desc}</div>
-                  </div>
-                </div>
-                <span class="font-th text-sm font-bold shrink-0">${m.example}</span>
-              </button>
-            `).join('')}
-          </div>
-        </div>` : '';
-
-      container.innerHTML = `
-        <div class="pearl-card rounded-3xl p-3 shadow-sm space-y-2.5">
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            ${cats.map((c) => `
-              <button onclick="state.vocabCat='${c}';renderCurrentView()" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${state.vocabCat === c ? 'bg-indigo-900 text-amber-100' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${c}</button>
-            `).join('')}
-          </div>
-          ${toggleBarHtml}
-        </div>
-        <div class="space-y-3">${cardsHtml}</div>
-        ${thaiToneRefHtml}
-      `;
+          <div class="space-y-2">${variantsHTML}</div>
+        </article>`;
     }
 
-    // --- TAB 3: 互動測驗 ---
-    function renderQuizTab(container) {
-      const langData = DATA[state.lang];
-      const list = langData.quizzes;
-      const idx = state.quizIndex[state.lang] % list.length;
-      const q = list[idx];
-      quizAnswered = false;
-
-      const svgHtml = q.toneKey ? `
-        <div class="flex items-center justify-center gap-3 bg-indigo-50/70 dark:bg-slate-900/60 rounded-2xl p-3 border border-indigo-100 dark:border-slate-700">
-          ${buildToneSvg(q.toneKey, 'w-16 h-9')}
-          <button onclick="speakSingle('${q.audioText}', '${langData.speechLang}')" class="px-3 py-1.5 rounded-full bg-indigo-900 text-amber-100 text-xs font-semibold">🔊 聽音高</button>
-        </div>` : (q.audioText ? `
-        <div class="flex justify-center">
-          <button onclick="speakSingle('${q.audioText}', '${langData.speechLang}')" class="px-4 py-1.5 rounded-full bg-indigo-900 text-amber-100 text-xs font-semibold">🔊 播放題目發音</button>
-        </div>` : '');
-
-      container.innerHTML = `
-        <div class="pearl-card rounded-3xl p-5 shadow-sm space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">✦ ${q.type}</span>
-            <span class="text-xs font-semibold text-slate-400">題目 ${idx + 1} / ${list.length}</span>
-          </div>
-          <div class="text-base font-bold text-slate-900 dark:text-white leading-relaxed text-center">${q.prompt}</div>
-          ${svgHtml}
-          <div class="grid grid-cols-1 gap-2" id="quizOptionsBox">
-            ${q.options.map((opt) => `
-              <button onclick="answerQuiz('${opt.replace(/'/g, "\\'")}', this)" class="quiz-opt text-left px-4 py-3 rounded-2xl border-2 border-slate-200/80 dark:border-slate-700 bg-white/80 dark:bg-slate-900/40 hover:border-indigo-400 font-semibold text-sm transition">${opt}</button>
-            `).join('')}
-          </div>
-          <div id="quizFeedbackBox" class="hidden rounded-2xl p-3.5 text-xs leading-relaxed border"></div>
-          <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden w-full py-3 rounded-full bg-indigo-900 hover:bg-indigo-800 text-amber-100 font-semibold text-sm transition shadow-sm">下一題 →</button>
-        </div>
-      `;
-    }
-
-    function answerQuiz(selected, btnEl) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const lang = state.lang;
-      const list = DATA[lang].quizzes;
-      const q = list[state.quizIndex[lang] % list.length];
-      const ok = selected === q.answer;
-
-      document.querySelectorAll('.quiz-opt').forEach((b) => {
-        b.disabled = true;
-        if (b.textContent === q.answer) {
-          b.className = 'quiz-opt text-left px-4 py-3 rounded-2xl border-2 border-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-semibold text-sm';
-        } else if (b === btnEl && !ok) {
-          b.className = 'quiz-opt text-left px-4 py-3 rounded-2xl border-2 border-rose-300 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-semibold text-sm';
-        } else {
-          b.className = 'quiz-opt text-left px-4 py-3 rounded-2xl border-2 border-slate-100 dark:border-slate-800 opacity-50 font-semibold text-sm';
-        }
-      });
-
-      const fb = document.getElementById('quizFeedbackBox');
-      fb.classList.remove('hidden');
-      fb.className = `rounded-2xl p-3.5 text-xs leading-relaxed border ${ok ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'}`;
-      fb.innerHTML = `<div class="font-bold mb-1">${ok ? '✦ 答對了！太棒了！' : `💡 正確答案：${q.answer}（已收進錯題本）`}</div><div>${q.explain}</div>`;
-
-      if (!ok) {
-        if (!state.wrongs[lang].includes(q.id)) state.wrongs[lang].push(q.id);
-      } else {
-        if (!state.completed.includes(q.id)) state.completed.push(q.id);
+    function renderCards() {
+      document.getElementById('thai-drill-toggles').classList.toggle('hidden', activeLang !== 'th');
+      if (activeLang === 'th') updateThaiToggleUI();
+      const cat = categories.find(c => c.id === activeCategoryId) || categories[0];
+      const container = document.getElementById('cards-container');
+      if (!cat || !cat.items.length) {
+        container.innerHTML = `<div class="lune-card rounded-3xl p-8 text-center text-sm text-purple-500">這個分類目前還沒有句子喔！</div>`;
+        return;
       }
-      saveState();
-      document.getElementById('quizNextBtn').classList.remove('hidden');
+      container.innerHTML = cat.items.map(buildCardHTML).join('');
     }
 
-    function nextQuizQuestion() {
-      const lang = state.lang;
-      state.quizIndex[lang] = (state.quizIndex[lang] + 1) % DATA[lang].quizzes.length;
-      renderCurrentView();
+    // --- Upgraded Article Reader Rendering ---
+    function normalizeArticleSegments(art) {
+      if (art.segments && art.segments.length) return art.segments;
+      const lines = (art.raw || '').split(/(?<=[。！？!?\n])/).map(s => s.trim()).filter(Boolean);
+      return lines.map(t => ({ text: t, zh: '', tokens: [] }));
     }
 
-    // --- TAB 4: 收藏與錯題 ---
-    function renderReviewTab(container) {
-      const langData = DATA[state.lang];
-      const bookmarkedItems = langData.vocab.filter((v) => state.bookmarks.includes(v.id));
-      const wrongItems = langData.quizzes.filter((q) => (state.wrongs[state.lang] || []).includes(q.id));
-
-      container.innerHTML = `
-        <div class="space-y-3">
-          <h3 class="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-1.5"><span>⭐</span><span>已收藏句庫 (${bookmarkedItems.length})</span></h3>
-          ${bookmarkedItems.length === 0
-            ? `<div class="pearl-card rounded-3xl p-5 text-center text-xs text-slate-400">目前還沒有收藏的 ${langData.name} 句子喔 ✦</div>`
-            : bookmarkedItems.map((v) => `
-              <div class="pearl-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${v.text}</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${v.zh}</div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button onclick="speakSingle('${v.text.replace(/'/g, "\\'")}', '${langData.speechLang}')" class="p-2 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-800 dark:text-amber-200 text-xs">🔊</button>
-                  <button onclick="toggleBookmark('${v.id}')" class="px-2.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 text-xs">移除</button>
-                </div>
-              </div>`).join('')}
-        </div>
-
-        <div class="space-y-3 pt-2">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-800 dark:text-white flex items-center gap-1.5"><span>🌙</span><span>錯題本 (${wrongItems.length})</span></h3>
-            ${wrongItems.length > 0 ? `<button onclick="state.wrongs['${state.lang}']=[];saveState();renderCurrentView()" class="text-[11px] font-semibold text-rose-500">全部清空</button>` : ''}
+    function renderArticleList() {
+      stopQueueTTS(true);
+      document.getElementById('article-list-panel').classList.remove('hidden');
+      document.getElementById('article-reader-panel').classList.add('hidden');
+      const container = document.getElementById('articles-list-container');
+      if (!articles.length) {
+        container.innerHTML = `<div class="lune-card rounded-3xl p-8 text-center text-sm text-purple-500">書櫃裡還沒有文章，點右上角 <strong>「＋ 新增文章」</strong> 吧！</div>`;
+        return;
+      }
+      container.innerHTML = articles.map(a => `
+        <article onclick="openArticleReader('${a.id}')" class="lune-card rounded-3xl p-4 cursor-pointer hover:border-pink-300 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <h3 class="font-bold text-violet-950 text-base truncate">${a.title}</h3>
+              <p class="text-xs text-purple-600 line-clamp-2 mt-1 ${LANG_CONFIG[activeLang].fontClass}">${a.raw}</p>
+            </div>
+            <span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">${a.createdAt || ''}</span>
           </div>
-          ${wrongItems.length === 0
-            ? `<div class="pearl-card rounded-3xl p-5 text-center text-xs text-slate-400">太棒了，${langData.name}目前沒有錯題！</div>`
-            : wrongItems.map((q) => `
-              <div class="pearl-card rounded-2xl p-3.5 border-rose-200/80 dark:border-rose-900/50 space-y-1.5">
-                <div class="text-xs font-bold text-slate-800 dark:text-white">${q.prompt}</div>
-                <div class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">正確答案：${q.answer}</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400">${q.explain}</div>
-                <div class="pt-1 flex justify-end">
-                  <button onclick="removeWrong('${q.id}')" class="text-[11px] font-semibold px-3 py-1 rounded-full bg-indigo-50 dark:bg-slate-700 text-indigo-800 dark:text-slate-200">標記已懂並移除</button>
-                </div>
-              </div>`).join('')}
-        </div>
-      `;
+        </article>`).join('');
     }
 
-    // =========================================================================
-    // 7. 收藏 / 熟練 / 錯題 / JSON 備份
-    // =========================================================================
-    function toggleBookmark(id) {
-      if (state.bookmarks.includes(id)) {
-        state.bookmarks = state.bookmarks.filter((x) => x !== id);
-        showToast('已從收藏移除');
-      } else {
-        state.bookmarks.push(id);
-        showToast('已加入月光收藏 ⭐');
-      }
-      saveState();
-      renderCurrentView();
-    }
+    window.openArticleReader = function(id) {
+      const art = articles.find(a => a.id === id);
+      if (!art) return;
+      art.segments = normalizeArticleSegments(art);
+      currentArticleId = id;
+      cameFromArticle = false;
+      document.getElementById('return-article-banner').classList.add('hidden');
+      document.getElementById('article-list-panel').classList.add('hidden');
+      document.getElementById('article-reader-panel').classList.remove('hidden');
+      document.getElementById('reader-title').textContent = art.title;
+      document.getElementById('thai-article-toggles').classList.toggle('hidden', activeLang !== 'th');
+      stopQueueTTS(false);
+      renderArticleSegments();
+    };
 
-    function toggleCompleted(id) {
-      if (state.completed.includes(id)) {
-        state.completed = state.completed.filter((x) => x !== id);
-      } else {
-        state.completed.push(id);
-        showToast('已標記熟練 ✦');
-      }
-      saveState();
-      renderCurrentView();
-    }
-
-    function removeWrong(id) {
-      state.wrongs[state.lang] = (state.wrongs[state.lang] || []).filter((x) => x !== id);
-      saveState();
-      renderCurrentView();
-    }
-
-    function openBackupModal() {
-      document.getElementById('backupModal').classList.remove('hidden');
-    }
-    function closeBackupModal() {
-      document.getElementById('backupModal').classList.add('hidden');
-    }
-
-    function exportProgress() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `lunespeak-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('已匯出 LUNÉ✦Speak 備份檔');
-    }
-
-    function importProgress(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed && typeof parsed === 'object') {
-            state = { ...state, ...parsed };
-            saveState();
-            applyTheme();
-            renderCurrentView();
-            closeBackupModal();
-            showToast('學習進度已成功還原 ✦');
+    function renderArticleSegments() {
+      const art = articles.find(a => a.id === currentArticleId);
+      if (!art) return;
+      const fontCls = LANG_CONFIG[activeLang].fontClass;
+      document.getElementById('reader-segments').innerHTML = (art.segments || []).map((seg, sIdx) => {
+        let contentHTML = '';
+        if (seg.tokens && seg.tokens.length) {
+          if (activeLang === 'th') {
+            contentHTML = `<div class="${fontCls} text-lg font-medium flex flex-wrap items-end ${thaiOpts.spacing ? 'gap-x-1.5 gap-y-2' : 'gap-x-0 gap-y-1'}">` +
+              seg.tokens.map((tk, tIdx) => {
+                const meta = TONE_META[tk.tone] || TONE_META.mid;
+                const cls = thaiOpts.tones ? `px-1.5 py-0.5 rounded-xl border ${meta.cls}` : (thaiOpts.spacing ? 'px-1 py-0.5' : 'px-0 py-0.5');
+                const py = thaiOpts.pinyin && tk.r ? `<span class="block text-[10px] font-sans font-semibold opacity-80 leading-none mb-0.5">${tk.r}</span>` : '';
+                return `<span onclick="openWordPopup(${sIdx}, ${tIdx})" class="inline-flex flex-col items-center cursor-pointer hover:opacity-80 ${cls}">${py}<span>${tk.t}</span></span>`;
+              }).join(thaiOpts.spacing ? ' ' : '') + `</div>`;
+          } else {
+            contentHTML = `<div class="${fontCls} text-base leading-[2] flex flex-wrap gap-x-0.5 gap-y-1 items-baseline">` +
+              seg.tokens.map((tk, tIdx) => {
+                if (tk.p === '標點' || !tk.m) return `<span>${tk.t}</span>`;
+                return `<span onclick="openWordPopup(${sIdx}, ${tIdx})" class="px-1 py-0.5 rounded-lg hover:bg-pink-100 hover:text-pink-700 cursor-pointer border-b border-dashed border-purple-300/80 transition">${tk.t}</span>`;
+              }).join('') + `</div>`;
           }
-        } catch (err) {
-          showToast('匯入失敗，請確認檔案格式正確');
+        } else {
+          contentHTML = `<p class="${fontCls} text-base leading-relaxed text-violet-950 font-medium">${seg.text}</p>`;
         }
+
+        return `
+          <div id="seg-card-${sIdx}" data-seg-idx="${sIdx}" class="lune-card rounded-2xl p-3.5 transition space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex-1 min-w-0">${contentHTML}</div>
+              <button type="button" onclick="startArticleFrom(${sIdx})" class="shrink-0 w-8 h-8 rounded-full bg-purple-100 hover:bg-pink-500 hover:text-white text-violet-900 flex items-center justify-center text-xs font-bold shadow-sm transition" title="從此句開始朗讀">▶</button>
+            </div>
+            ${seg.zh ? `<p class="text-xs text-purple-600 pt-1 border-t border-purple-100/80">${seg.zh}</p>` : ''}
+          </div>`;
+      }).join('');
+      updateTTSPlayerUI();
+    }
+
+    window.openWordPopup = function(sIdx, tIdx) {
+      const art = articles.find(a => a.id === currentArticleId);
+      const tk = art?.segments?.[sIdx]?.tokens?.[tIdx];
+      if (!tk) return;
+      currentPopupToken = tk;
+      document.getElementById('pop-surface').textContent = tk.t;
+      document.getElementById('pop-reading').textContent = tk.r || '';
+      document.getElementById('pop-pos').textContent = tk.p || '';
+      document.getElementById('pop-meaning').textContent = tk.m || '';
+      document.getElementById('pop-status').textContent = '';
+
+      const baseRow = document.getElementById('pop-base-row');
+      if (tk.b && (tk.b !== tk.t || tk.note)) {
+        document.getElementById('pop-base').textContent = tk.b;
+        document.getElementById('pop-form-note').textContent = tk.note ? `（${tk.note}）` : '';
+        baseRow.classList.remove('hidden');
+      } else baseRow.classList.add('hidden');
+
+      const lookupWord = (tk.b || tk.t).trim();
+      const matched = vocabList.find(v => v.word === lookupWord || v.word === tk.t);
+      const jumpBtn = document.getElementById('btn-pop-jump-vocab');
+      const addBtn = document.getElementById('btn-pop-ai-add-vocab');
+
+      if (matched) {
+        jumpBtn.classList.remove('hidden'); addBtn.classList.add('hidden');
+        jumpBtn.onclick = () => {
+          document.getElementById('word-popup-backdrop').classList.add('hidden');
+          cameFromArticle = true;
+          document.getElementById('return-article-title').textContent = art.title;
+          document.getElementById('return-article-banner').classList.remove('hidden');
+          vocabSearchQuery = matched.word;
+          document.getElementById('vocab-search-input').value = matched.word;
+          switchTab('vocab');
+        };
+      } else {
+        jumpBtn.classList.add('hidden'); addBtn.classList.remove('hidden');
+        addBtn.onclick = () => {
+          document.getElementById('word-popup-backdrop').classList.add('hidden');
+          document.getElementById('ai-word-input').value = lookupWord;
+          switchTab('ai'); selectAiMode('word');
+        };
+      }
+      document.getElementById('word-popup-backdrop').classList.remove('hidden');
+    };
+
+    window.returnToArticle = function() {
+      cameFromArticle = false;
+      document.getElementById('return-article-banner').classList.add('hidden');
+      vocabSearchQuery = '';
+      document.getElementById('vocab-search-input').value = '';
+      switchTab('article');
+      if (currentArticleId) openArticleReader(currentArticleId);
+    };
+
+    // --- Quiz ---
+    function loadNextQuiz() {
+      let kind = activeQuizMode;
+      if (kind === 'mixed') kind = ['sentence', 'vocab', 'conj', 'particle'][Math.floor(Math.random() * 4)];
+      if (kind === 'sentence') {
+        const pool = categories.flatMap(c => c.items.map(item => ({ item, cat: c })));
+        if (pool.length) {
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          currentQuizData = { kind: 'sentence', badge: `💬 句子 · ${pick.cat.name}`, item: pick.item };
+        } else kind = 'vocab';
+      }
+      if (kind === 'vocab') {
+        const v = vocabList[Math.floor(Math.random() * vocabList.length)];
+        currentQuizData = { kind: 'vocab', badge: `📖 單字 · ${v.level || ''}`, vocab: v };
+      }
+      if (kind === 'conj') {
+        const pool = vocabList.filter(v => (v.forms || []).length);
+        const v = pool[Math.floor(Math.random() * pool.length)] || vocabList[0];
+        const f = v.forms[Math.floor(Math.random() * v.forms.length)];
+        currentQuizData = { kind: 'conj', badge: `🔄 變化`, vocab: v, form: f };
+      }
+      if (kind === 'particle') {
+        const pList = DEFAULT_QUIZZES_BY_LANG[activeLang];
+        const p = pList[Math.floor(Math.random() * pList.length)];
+        currentQuizData = { kind: 'particle', badge: activeLang === 'th' ? '🧩 語氣／聲調' : '🧩 助詞測驗', particle: p };
+      }
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      if (!currentQuizData) return;
+      document.getElementById('qz-badge').textContent = currentQuizData.badge;
+      document.getElementById('qz-status').textContent = '點擊開始說話，講完再點一次停止';
+      document.getElementById('qz-user-input').value = '';
+      document.getElementById('qz-ai-feedback').classList.add('hidden');
+      document.getElementById('qz-answer-box').classList.add('hidden');
+      document.getElementById('qz-tone-svg').classList.add('hidden');
+      document.getElementById('btn-qz-save-to-drill').classList.toggle('hidden', currentQuizData.kind !== 'sentence');
+
+      if (currentQuizData.kind === 'sentence') {
+        document.getElementById('qz-instruction').textContent = `請用${LANG_CONFIG[activeLang].name}開口說出這句話：`;
+        document.getElementById('qz-prompt-main').textContent = currentQuizData.item.zh;
+        document.getElementById('qz-prompt-sub').textContent = '';
+        document.getElementById('qz-hint').textContent = currentQuizData.item.hint ? `提示：${currentQuizData.item.hint}` : '';
+      } else if (currentQuizData.kind === 'vocab') {
+        document.getElementById('qz-instruction').textContent = `請說出對應的${LANG_CONFIG[activeLang].name}單字：`;
+        document.getElementById('qz-prompt-main').textContent = currentQuizData.vocab.meaning;
+        document.getElementById('qz-prompt-sub').textContent = '';
+        document.getElementById('qz-hint').textContent = `詞性：${currentQuizData.vocab.pos || ''}`;
+      } else if (currentQuizData.kind === 'conj') {
+        document.getElementById('qz-instruction').textContent = '請說出指定的變化／用法：';
+        document.getElementById('qz-prompt-main').textContent = `${currentQuizData.vocab.word}（${currentQuizData.vocab.meaning}）`;
+        document.getElementById('qz-prompt-sub').textContent = `👉 ${currentQuizData.form.label}`;
+        document.getElementById('qz-hint').textContent = currentQuizData.vocab.kana || '';
+      } else if (currentQuizData.kind === 'particle') {
+        const p = currentQuizData.particle;
+        document.getElementById('qz-instruction').textContent = '請回答正確助詞／聲調：';
+        document.getElementById('qz-prompt-main').textContent = p.zh;
+        document.getElementById('qz-prompt-sub').textContent = p.jpMask;
+        document.getElementById('qz-hint').textContent = `提示：${p.hint}`;
+        if (p.toneKey) {
+          const svgBox = document.getElementById('qz-tone-svg');
+          svgBox.innerHTML = buildToneSvg(p.toneKey);
+          svgBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    // --- Tags View ---
+    function renderTagsView() {
+      const bar = document.getElementById('tags-filter-bar');
+      if (!activeTagFilter || !state.tags.includes(activeTagFilter)) activeTagFilter = state.tags[0] || '';
+      bar.innerHTML = state.tags.map(t => {
+        const active = t === activeTagFilter;
+        const count = Object.values(state.itemTags).filter(arr => arr.includes(t)).length;
+        return `<button onclick="selectTagFilter('${t.replace(/'/g,"\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${active ? 'bg-violet-700 text-white border-violet-700' : 'bg-white text-purple-800 border-purple-200'}">#${t} (${count})</button>`;
+      }).join('');
+
+      const container = document.getElementById('tags-content-container');
+      let html = '';
+      if (activeTagCat === 'vocab') html = vocabList.filter(v => inferPosType(v) !== 'particle' && (state.itemTags[v.id] || []).includes(activeTagFilter)).map(buildVocabCardHTML).join('');
+      else if (activeTagCat === 'particle') html = vocabList.filter(v => inferPosType(v) === 'particle' && (state.itemTags[v.id] || []).includes(activeTagFilter)).map(buildVocabCardHTML).join('');
+      else html = categories.flatMap(c => c.items).filter(it => (state.itemTags[it.id] || []).includes(activeTagFilter)).map(buildCardHTML).join('');
+
+      container.innerHTML = html || `<div class="lune-card rounded-3xl p-8 text-center text-sm text-purple-500">「#${activeTagFilter}」在這個分類裡還沒有項目喔！</div>`;
+    }
+    window.selectTagFilter = function(t) { activeTagFilter = t; renderTagsView(); };
+
+    // =========================================================================
+    // 7. Modals & Event Wiring
+    // =========================================================================
+    window.openDrillModalCustom = function(progressKey, badge, zh, jp, kana, romaji, note) {
+      currentModalTarget = { progressKey, jp };
+      document.getElementById('modal-variant-badge').textContent = badge;
+      document.getElementById('modal-zh').textContent = zh;
+      document.getElementById('modal-jp').textContent = jp;
+      document.getElementById('modal-kana').textContent = kana;
+      document.getElementById('modal-romaji').textContent = romaji;
+      document.getElementById('modal-note').textContent = '💡 ' + (note || '反覆跟讀到不用思考就能講出來。');
+      document.getElementById('modal-eval-box').classList.add('hidden');
+      document.getElementById('drill-modal').classList.remove('hidden');
+    };
+    document.getElementById('btn-close-modal').onclick = () => { stopQueueTTS(true); clearTimeout(loopTimer); if (activeRec) activeRec.stop(); document.getElementById('drill-modal').classList.add('hidden'); };
+    document.getElementById('btn-modal-play').onclick = () => currentModalTarget && speakText(currentModalTarget.jp);
+    document.getElementById('btn-modal-loop').onclick = () => currentModalTarget && loopSpeak(currentModalTarget.jp, 3);
+    document.getElementById('btn-modal-manual').onclick = () => {
+      if (!currentModalTarget) return;
+      state.progress[currentModalTarget.progressKey] = (state.progress[currentModalTarget.progressKey] || 0) + 1;
+      recordPractice();
+      if (activeTab === 'drill') renderCards();
+      if (activeTab === 'vocab') renderVocab();
+      showToast('已紀錄練習 +1 ✦');
+    };
+    document.getElementById('btn-modal-mic').onclick = () => {
+      if (!currentModalTarget) return;
+      toggleSpeechRecognition(document.getElementById('btn-modal-mic'), document.getElementById('modal-mic-status'), (t) => {
+        const score = calcSimilarity(t, currentModalTarget.jp);
+        document.getElementById('modal-eval-box').classList.remove('hidden');
+        document.getElementById('modal-recognized').textContent = t;
+        document.getElementById('modal-score').textContent = `相似度 ${score}%`;
+        document.getElementById('modal-feedback').textContent = score >= 70 ? '太棒了！發音非常準確！' : '很接近囉，可以再聽一次跟讀！';
+        if (score >= 70) { state.progress[currentModalTarget.progressKey] = (state.progress[currentModalTarget.progressKey] || 0) + 1; recordPractice(); }
+      });
+    };
+
+    window.openTagModal = function(itemId, title) {
+      currentTagTargetId = itemId;
+      document.getElementById('tag-modal-target-title').textContent = `為「${title}」加上標籤：`;
+      renderTagModalList();
+      document.getElementById('tag-modal').classList.remove('hidden');
+    };
+    function renderTagModalList() {
+      const assigned = state.itemTags[currentTagTargetId] || [];
+      document.getElementById('tag-modal-list').innerHTML = state.tags.map(t => `<button onclick="toggleItemTag('${t.replace(/'/g,"\\'")}')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${assigned.includes(t) ? 'bg-violet-600 text-white border-violet-600' : 'bg-purple-50 text-purple-800 border-purple-200'}">${assigned.includes(t) ? '✓ ' : '+ '}${t}</button>`).join('');
+    }
+    window.toggleItemTag = function(tag) {
+      if (!state.itemTags[currentTagTargetId]) state.itemTags[currentTagTargetId] = [];
+      const arr = state.itemTags[currentTagTargetId];
+      const idx = arr.indexOf(tag);
+      if (idx === -1) arr.push(tag); else arr.splice(idx, 1);
+      saveAll(); renderTagModalList();
+      if (activeTab === 'drill') renderCards();
+      if (activeTab === 'vocab') renderVocab();
+      if (activeTab === 'tags') renderTagsView();
+    };
+    document.getElementById('btn-add-custom-tag').onclick = () => {
+      const val = document.getElementById('input-new-tag').value.trim();
+      if (!val) return;
+      if (!state.tags.includes(val)) state.tags.push(val);
+      if (currentTagTargetId) { if (!state.itemTags[currentTagTargetId]) state.itemTags[currentTagTargetId] = []; state.itemTags[currentTagTargetId].push(val); }
+      document.getElementById('input-new-tag').value = '';
+      saveAll(); renderTagModalList();
+    };
+    document.getElementById('btn-close-tag-modal').onclick = () => document.getElementById('tag-modal').classList.add('hidden');
+
+    // Language Switcher
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.onclick = () => {
+        const nextLang = btn.dataset.lang;
+        if (nextLang === activeLang) return;
+        stopQueueTTS(true);
+        activeLang = nextLang;
+        loadLangData(activeLang);
+        document.querySelectorAll('.lang-btn').forEach(b => {
+          const active = b.dataset.lang === activeLang;
+          b.className = `lang-btn py-1.5 rounded-xl transition flex items-center justify-center gap-1 ${active ? 'bg-white text-violet-950 shadow-sm' : 'text-purple-100 hover:bg-white/10'}`;
+        });
+        updateStatsUI();
+        switchTab(activeTab);
+        showToast(`已切換至 ${LANG_CONFIG[activeLang].flag} ${LANG_CONFIG[activeLang].name}`);
+      };
+    });
+
+    // Tab Switcher
+    window.switchTab = function(tab) {
+      activeTab = tab;
+      stopQueueTTS(true);
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `tab-btn shrink-0 px-3.5 py-1.5 rounded-full transition ${active ? 'font-bold bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-sm' : 'font-medium bg-white/10 text-purple-100 hover:bg-white/20'}`;
+      });
+      ['vocab', 'drill', 'article', 'quiz', 'tags', 'ai'].forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab));
+      if (tab === 'vocab') renderVocab();
+      if (tab === 'drill') { renderCategoryBar(); renderCards(); }
+      if (tab === 'article') renderArticleList();
+      if (tab === 'quiz') { if (!currentQuizData) loadNextQuiz(); else renderQuiz(); }
+      if (tab === 'tags') renderTagsView();
+    };
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.onclick = () => switchTab(btn.dataset.tab));
+
+    // Drill Toggles
+    document.getElementById('vocab-search-input').oninput = (e) => { vocabSearchQuery = e.target.value; renderVocab(); };
+    document.querySelectorAll('.vpos-btn').forEach(btn => {
+      btn.onclick = () => {
+        activeVocabPos = btn.dataset.vpos;
+        document.querySelectorAll('.vpos-btn').forEach(b => b.className = `vpos-btn shrink-0 px-3 py-1 rounded-full border transition ${b.dataset.vpos === activeVocabPos ? 'font-bold bg-pink-500 text-white border-pink-500' : 'font-medium bg-white text-purple-800 border-purple-200'}`);
+        renderVocab();
+      };
+    });
+    document.getElementById('toggle-kana').onclick = () => { hideKana = !hideKana; renderCards(); };
+    document.getElementById('toggle-zh').onclick = () => { hideZh = !hideZh; renderCards(); };
+    document.getElementById('toggle-romaji').onclick = () => { showRomaji = !showRomaji; renderCards(); };
+    document.getElementById('toggle-th-spacing').onclick = () => toggleThaiOpt('spacing');
+    document.getElementById('toggle-th-pinyin').onclick = () => toggleThaiOpt('pinyin');
+    document.getElementById('toggle-th-tones').onclick = () => toggleThaiOpt('tones');
+    document.querySelectorAll('.rate-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.speechRate = parseFloat(btn.dataset.rate);
+        document.querySelectorAll('.rate-btn').forEach(b => b.className = parseFloat(b.dataset.rate) === state.speechRate ? 'rate-btn px-2.5 py-1 rounded-full border border-pink-400 bg-pink-50 text-pink-600 font-bold' : 'rate-btn px-2.5 py-1 rounded-full border border-purple-200 text-purple-700 bg-white');
+        saveAll();
+      };
+    });
+
+    // Quiz Events
+    document.querySelectorAll('.qmode-btn').forEach(btn => {
+      btn.onclick = () => {
+        activeQuizMode = btn.dataset.qmode;
+        document.querySelectorAll('.qmode-btn').forEach(b => b.className = `qmode-btn shrink-0 px-3 py-2 rounded-xl transition ${b.dataset.qmode === activeQuizMode ? 'font-bold bg-white text-violet-900 shadow-sm' : 'font-medium text-purple-700'}`);
+        loadNextQuiz();
+      };
+    });
+    document.getElementById('btn-qz-next').onclick = loadNextQuiz;
+    document.getElementById('btn-qz-reveal').onclick = () => {
+      if (!currentQuizData) return;
+      const box = document.getElementById('qz-answer-box');
+      if (currentQuizData.kind === 'sentence') {
+        box.innerHTML = (currentQuizData.item.variants || []).map(v => `<div class="p-3 rounded-2xl bg-purple-50 border border-purple-100 flex justify-between gap-2"><div><span class="text-[11px] font-bold text-pink-600">${v.type}</span><p class="text-base font-bold text-violet-950">${v.jp}</p><p class="text-xs text-purple-600">${v.kana||''}</p></div><button onclick="speakText('${(v.jp||'').replace(/'/g,"\\'")}')" class="w-8 h-8 rounded-full bg-white border border-purple-200 shrink-0">🔊</button></div>`).join('');
+      } else if (currentQuizData.kind === 'vocab') {
+        const v = currentQuizData.vocab;
+        box.innerHTML = `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex justify-between items-center"><div><p class="text-lg font-bold text-violet-950">${v.word}</p><p class="text-xs text-pink-600">${v.kana||''}</p></div><button onclick="speakText('${v.word.replace(/'/g,"\\'")}')" class="w-8 h-8 rounded-full bg-white border border-emerald-200">🔊</button></div>`;
+      } else if (currentQuizData.kind === 'conj') {
+        const f = currentQuizData.form;
+        box.innerHTML = `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex justify-between items-center"><div><p class="text-lg font-bold text-violet-950">${f.jp}</p><p class="text-xs text-pink-600">${f.kana||''}</p></div><button onclick="speakText('${f.jp.replace(/'/g,"\\'")}')" class="w-8 h-8 rounded-full bg-white border border-emerald-200">🔊</button></div>`;
+      } else if (currentQuizData.kind === 'particle') {
+        const p = currentQuizData.particle;
+        box.innerHTML = `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200"><p class="text-xs font-bold text-emerald-700">答案：${p.particle}</p><p class="text-base font-bold text-violet-950 mt-1">${p.jp}</p><p class="text-xs text-purple-800 mt-1">💡 ${p.explain}</p></div>`;
+      }
+      box.classList.remove('hidden');
+    };
+    document.getElementById('btn-qz-save-to-drill').onclick = () => {
+      if (!currentQuizData || currentQuizData.kind !== 'sentence') return;
+      const saved = categories.find(c => c.id === 'saved_quiz');
+      if (!saved.items.some(x => x.zh === currentQuizData.item.zh)) {
+        const copy = JSON.parse(JSON.stringify(currentQuizData.item)); copy.id = 'sq_' + Date.now();
+        saved.items.unshift(copy); saveAll();
+      }
+      showToast('已收錄至句庫「📌 測驗收錄」！');
+    };
+    document.getElementById('btn-qz-mic').onclick = () => toggleSpeechRecognition(document.getElementById('btn-qz-mic'), document.getElementById('qz-status'), t => { document.getElementById('qz-user-input').value = t; recordPractice(); document.getElementById('btn-qz-reveal').click(); });
+
+    // Article Events
+    document.getElementById('btn-back-article-list').onclick = renderArticleList;
+    document.getElementById('btn-delete-article').onclick = () => {
+      articles = articles.filter(a => a.id !== currentArticleId); saveAll(); renderArticleList(); showToast('已刪除文章');
+    };
+    document.getElementById('btn-open-new-article').onclick = () => document.getElementById('new-article-modal').classList.remove('hidden');
+    document.getElementById('btn-close-new-article').onclick = () => document.getElementById('new-article-modal').classList.add('hidden');
+    document.getElementById('btn-save-new-article').onclick = async () => {
+      const title = document.getElementById('input-article-title').value.trim() || '未命名文章';
+      const content = document.getElementById('input-article-content').value.trim();
+      if (!content) { showToast('請先貼上文章內容'); return; }
+      const st = document.getElementById('new-article-status');
+      let segments = content.split(/(?<=[。！？!?\n])/).map(s => s.trim()).filter(Boolean).map(t => ({ text: t, zh: '', tokens: [] }));
+      if (state.apiKey) {
+        st.textContent = '✨ AI 正在自動分段與翻譯...';
+        try {
+          const parsed = await callGeminiJSON(`請把這篇${LANG_CONFIG[activeLang].name}文章依句子切分並翻譯成繁體中文，嚴格回傳 JSON 陣列：[{"text":"原句","zh":"繁體中文翻譯"}]\n內容：\n${content}`);
+          if (Array.isArray(parsed) && parsed.length) segments = parsed.map(x => ({ text: x.text, zh: x.zh || '', tokens: [] }));
+        } catch (e) { /* fallback to line-split */ }
+      }
+      const newArt = { id: 'art_' + Date.now(), title, raw: content, createdAt: new Date().toISOString().slice(0, 10), segments };
+      articles.unshift(newArt); saveAll();
+      document.getElementById('input-article-title').value = '';
+      document.getElementById('input-article-content').value = '';
+      st.textContent = '';
+      document.getElementById('new-article-modal').classList.add('hidden');
+      openArticleReader(newArt.id);
+    };
+
+    // Word Popup & AI Tutor
+    document.getElementById('btn-close-word-popup').onclick = () => document.getElementById('word-popup-backdrop').classList.add('hidden');
+    document.getElementById('btn-pop-speak').onclick = () => currentPopupToken && speakText(currentPopupToken.b || currentPopupToken.t);
+    window.askArticleAI = async function(q) {
+      const art = articles.find(a => a.id === currentArticleId);
+      if (!art || !q.trim()) return;
+      const log = document.getElementById('art-ai-chat-log');
+      log.innerHTML += `<div class="flex justify-end"><div class="max-w-[85%] px-3 py-2 rounded-2xl bg-violet-900 text-white">${q}</div></div>`;
+      const id = 'ai_' + Date.now();
+      log.innerHTML += `<div class="flex justify-start"><div id="${id}" class="max-w-[92%] px-3 py-2 rounded-2xl bg-purple-50 border border-purple-200 text-violet-950">✨ 思考中...</div></div>`;
+      log.scrollTop = log.scrollHeight;
+      try {
+        const reply = await callGeminiText(`你是親切的${LANG_CONFIG[activeLang].name}老師，請針對以下文章回答問題：\n「${art.raw}」\n問題：${q}`);
+        document.getElementById(id).textContent = reply;
+      } catch (e) { document.getElementById(id).textContent = '❌ ' + e.message; }
+    };
+    document.getElementById('btn-art-ai-send').onclick = () => { const inp = document.getElementById('art-ai-input'); if (inp.value.trim()) { askArticleAI(inp.value.trim()); inp.value = ''; } };
+    document.getElementById('btn-art-ai-clear').onclick = () => { document.getElementById('art-ai-chat-log').innerHTML = ''; };
+    document.getElementById('btn-pop-ask-ai').onclick = () => { if (currentPopupToken) { document.getElementById('word-popup-backdrop').classList.add('hidden'); askArticleAI(`請問「${currentPopupToken.t}」在這裡的意思跟用法？`); } };
+
+    // Tags Category
+    document.querySelectorAll('.tcat-btn').forEach(btn => {
+      btn.onclick = () => {
+        activeTagCat = btn.dataset.tcat;
+        document.querySelectorAll('.tcat-btn').forEach(b => b.className = `tcat-btn flex-1 py-1.5 rounded-xl transition ${b.dataset.tcat === activeTagCat ? 'font-bold bg-white text-violet-900 shadow-sm' : 'font-medium text-purple-700'}`);
+        renderTagsView();
+      };
+    });
+
+    // AI Mode Switcher
+    window.selectAiMode = function(mode) {
+      document.querySelectorAll('.ai-mode-btn').forEach(b => b.className = `ai-mode-btn py-2 rounded-xl transition ${b.dataset.aimode === mode ? 'font-bold bg-white text-violet-900 shadow-sm' : 'font-medium text-purple-700'}`);
+      ['random', 'word', 'topic'].forEach(m => document.getElementById(`ai-panel-${m}`).classList.toggle('hidden', m !== mode));
+    };
+    document.querySelectorAll('.ai-mode-btn').forEach(b => b.onclick = () => selectAiMode(b.dataset.aimode));
+
+    // Settings & Backup
+    document.getElementById('btn-open-settings').onclick = () => { document.getElementById('input-api-key').value = state.apiKey || ''; document.getElementById('settings-modal').classList.remove('hidden'); };
+    document.getElementById('btn-close-settings').onclick = () => document.getElementById('settings-modal').classList.add('hidden');
+    document.getElementById('btn-save-settings').onclick = () => { state.apiKey = document.getElementById('input-api-key').value.trim(); saveAll(); document.getElementById('settings-modal').classList.add('hidden'); showToast('設定已儲存 ✦'); };
+    document.getElementById('btn-reset-progress').onclick = () => { state.progress = {}; saveAll(); renderVocab(); document.getElementById('settings-modal').classList.add('hidden'); showToast('已重置目前語言熟練度'); };
+    document.getElementById('btn-export-json').onclick = () => {
+      const backup = { shared: sharedPrefs, ja: {}, ko: {}, th: {} };
+      ['ja', 'ko', 'th'].forEach(l => {
+        const k = LANG_CONFIG[l].keys;
+        backup[l] = { data: JSON.parse(localStorage.getItem(k.data) || 'null'), vocab: JSON.parse(localStorage.getItem(k.vocab) || 'null'), state: JSON.parse(localStorage.getItem(k.state) || 'null'), articles: JSON.parse(localStorage.getItem(k.articles) || 'null') };
+      });
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `lunespeak-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+      showToast('已匯出三語備份檔');
+    };
+    document.getElementById('input-import-json').onchange = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const b = JSON.parse(ev.target.result);
+          if (b.shared) localStorage.setItem(SHARED_KEY, JSON.stringify(b.shared));
+          ['ja', 'ko', 'th'].forEach(l => {
+            if (!b[l]) return;
+            const k = LANG_CONFIG[l].keys;
+            if (b[l].data) localStorage.setItem(k.data, JSON.stringify(b[l].data));
+            if (b[l].vocab) localStorage.setItem(k.vocab, JSON.stringify(b[l].vocab));
+            if (b[l].state) localStorage.setItem(k.state, JSON.stringify(b[l].state));
+            if (b[l].articles) localStorage.setItem(k.articles, JSON.stringify(b[l].articles));
+          });
+          loadLangData(activeLang); switchTab(activeTab); showToast('備份還原成功 ✦');
+        } catch (err) { showToast('匯入失敗，請確認檔案格式'); }
       };
       reader.readAsText(file);
+    };
+
+    // Sound FX
+    let sfxEnabled = JSON.parse(localStorage.getItem('hanaspeak_sfx') ?? 'true');
+    let audioCtx = null;
+    function playTone(freq, endFreq, duration) {
+      if (!sfxEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, audioCtx.currentTime + duration);
+        g.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(g); g.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
     }
+    const sfxBtn = document.getElementById('btn-toggle-sfx');
+    sfxBtn.textContent = sfxEnabled ? '🔊' : '🔇';
+    sfxBtn.onclick = () => { sfxEnabled = !sfxEnabled; localStorage.setItem('hanaspeak_sfx', JSON.stringify(sfxEnabled)); sfxBtn.textContent = sfxEnabled ? '🔊' : '🔇'; if (sfxEnabled) playTone(680, 920, 0.08); };
+    document.addEventListener('click', e => { if (e.target.closest('button') && e.target.id !== 'btn-toggle-sfx') playTone(680, 900, 0.05); }, true);
 
-    // =========================================================================
-    // 8. 事件綁定與初始化
-    // =========================================================================
-    function initEvents() {
-      document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          stopArticleTTS(true);
-          state.lang = btn.getAttribute('data-lang');
-          state.vocabCat = '全部';
-          document.querySelectorAll('.lang-btn').forEach((b) => {
-            const active = b.getAttribute('data-lang') === state.lang;
-            b.className = `lang-btn py-2 rounded-xl transition flex items-center justify-center gap-1 ${active ? 'bg-white text-indigo-950 shadow-sm' : 'text-indigo-100/85 hover:bg-white/10'}`;
-          });
-          saveState();
-          renderCurrentView();
-        });
-      });
-
-      document.querySelectorAll('.speed-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.speed = Number(btn.getAttribute('data-speed'));
-          document.querySelectorAll('.speed-btn').forEach((b) => {
-            const active = Number(b.getAttribute('data-speed')) === state.speed;
-            b.className = `speed-btn px-2.5 py-1 rounded-full font-semibold transition ${active ? 'bg-white dark:bg-indigo-900 text-indigo-900 dark:text-amber-200 shadow-sm' : 'text-slate-600 dark:text-slate-300'}`;
-          });
-          saveState();
-          showToast(`朗讀語速已設為 ${state.speed}x`);
-        });
-      });
-
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          stopArticleTTS(true);
-          state.tab = btn.getAttribute('data-tab');
-          document.querySelectorAll('.nav-btn').forEach((b) => {
-            const active = b.getAttribute('data-tab') === state.tab;
-            b.className = `nav-btn py-1.5 px-1 rounded-2xl flex flex-col items-center gap-0.5 text-[11px] font-semibold transition ${active ? 'text-indigo-900 dark:text-amber-200 bg-indigo-50 dark:bg-indigo-950/70' : 'text-slate-500 dark:text-slate-400'}`;
-          });
-          saveState();
-          renderCurrentView();
-          document.getElementById('mainScroll').scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      initEvents();
-      renderCurrentView();
+    // Boot
+    loadLangData(activeLang);
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      const active = b.dataset.lang === activeLang;
+      b.className = `lang-btn py-1.5 rounded-xl transition flex items-center justify-center gap-1 ${active ? 'bg-white text-violet-950 shadow-sm' : 'text-purple-100 hover:bg-white/10'}`;
     });
+    updateStatsUI();
+    renderVocab();
   </script>
 </body>
 </html>
