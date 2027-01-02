@@ -1222,12 +1222,23 @@
       return `<div class="flex flex-wrap gap-1 mt-1.5">${tags.map(t => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-violet-800 font-medium">#${t}</span>`).join('')}</div>`;
     }
 
-    // ✅ 已完全修復排版：標題與「✨ 展開完整變化」在上方，所有變化列表滿版排在下方
+    // 切換單字卡片的變化與例句展開／摺疊
+    window.toggleVocabForms = function(vocabId, count) {
+      const box = document.getElementById(`vforms-${vocabId}`);
+      const btn = document.getElementById(`vforms-btn-${vocabId}`);
+      if (!box || !btn) return;
+      const isHidden = box.classList.toggle('hidden');
+      btn.innerHTML = isHidden
+        ? `<span>▾ 展開變化與例句（共 ${count} 種）</span>`
+        : `<span>▴ 收合變化與例句</span>`;
+    };
+
     function buildVocabCardHTML(v) {
       const fontCls = LANG_CONFIG[activeLang].fontClass, pt = inferPosType(v);
       const posColors = { verb: 'bg-sky-100 text-sky-800', noun: 'bg-amber-100 text-amber-800', adj: 'bg-pink-100 text-pink-800', particle: 'bg-emerald-100 text-emerald-800' };
       const toneBadge = (activeLang === 'th' && v.tone && TONE_META[v.tone]) ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${TONE_META[v.tone].cls}">${TONE_META[v.tone].label}</span>` : '';
-      const formsHTML = (v.forms || []).map((f, idx) => {
+      const forms = v.forms || [];
+      const formsHTML = forms.map((f, idx) => {
         const key = `${v.id}_f${idx}`, prog = Math.min(3, state.progress[key] || 0);
         return `
           <div onclick="openDrillModalCustom('${key}', '${(f.label||'').replace(/'/g,"\\'")}', '${v.word}（${v.meaning}）', '${(f.jp||'').replace(/'/g,"\\'")}', '${(f.kana||'').replace(/'/g,"\\'")}', '', '${(f.ex ? '例句：'+f.ex+' '+(f.exZh||'') : '').replace(/'/g,"\\'")}')" class="p-3 rounded-2xl bg-purple-50/60 border border-purple-100 hover:border-pink-300 cursor-pointer transition">
@@ -1251,6 +1262,15 @@
           </div>`;
       }).join('');
 
+      const collapsibleForms = forms.length
+        ? `<div class="pt-1 border-t border-purple-100/80">
+             <button type="button" onclick="toggleVocabForms('${v.id}', ${forms.length})" id="vforms-btn-${v.id}" class="w-full py-1.5 rounded-2xl bg-purple-50/80 hover:bg-pink-50 text-violet-700 text-xs font-bold transition flex items-center justify-center gap-1">
+               <span>▾ 展開變化與例句（共 ${forms.length} 種）</span>
+             </button>
+             <div id="vforms-${v.id}" class="hidden space-y-2 mt-2">${formsHTML}</div>
+           </div>`
+        : '';
+
       return `
         <article class="lune-card rounded-3xl p-4">
           <div class="flex items-start justify-between gap-2 mb-3">
@@ -1271,7 +1291,7 @@
               ${pt === 'verb' ? `<button onclick="expandFullForms('${v.id}')" class="text-[10px] px-2.5 py-1 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 text-white font-bold shadow-sm hover:opacity-95 whitespace-nowrap">✨ 展開完整變化</button>` : ''}
             </div>
           </div>
-          <div class="space-y-2">${formsHTML}</div>
+          ${collapsibleForms}
         </article>`;
     }
 
@@ -1371,6 +1391,43 @@
       pushAppHistory('article-reader');
     };
 
+    // 切換該句的繁中翻譯顯示／收合
+    window.toggleSegZh = function(sIdx) {
+      const p = document.getElementById(`seg-zh-${sIdx}`);
+      const btn = document.getElementById(`seg-zh-btn-${sIdx}`);
+      if (!p || !btn) return;
+      const isHidden = p.classList.toggle('hidden');
+      btn.textContent = isHidden ? '👁 顯示中文翻譯' : '🙈 隱藏中文翻譯';
+    };
+
+    // 若舊文章該句沒有翻譯，現場呼叫 AI 翻譯並存起來
+    window.fetchSegZh = async function(sIdx) {
+      const art = articles.find(a => a.id === currentArticleId);
+      const seg = art?.segments?.[sIdx];
+      const p = document.getElementById(`seg-zh-${sIdx}`);
+      const btn = document.getElementById(`seg-zh-btn-${sIdx}`);
+      if (!seg || !p || !btn) return;
+
+      if (seg.zh) {
+        p.textContent = seg.zh;
+        window.toggleSegZh(sIdx);
+        return;
+      }
+
+      btn.textContent = '✨ 翻譯中...';
+      try {
+        const zh = await callGeminiText(`請將下面這句${LANG_CONFIG[activeLang].name}自然地翻譯成繁體中文，只回傳翻譯結果即可：\n${seg.text}`);
+        seg.zh = zh.trim();
+        saveAll();
+        p.textContent = seg.zh;
+        p.classList.remove('hidden');
+        btn.textContent = '🙈 隱藏中文翻譯';
+      } catch (e) {
+        btn.textContent = '✨ AI 翻譯此句';
+        showToast('❌ 翻譯失敗：' + e.message);
+      }
+    };
+
     function renderArticleSegments() {
       const art = articles.find(a => a.id === currentArticleId); if (!art) return;
       const fontCls = LANG_CONFIG[activeLang].fontClass;
@@ -1392,13 +1449,24 @@
         } else {
           contentHTML = `<p class="${fontCls} text-base leading-relaxed text-violet-950 font-medium">${seg.text}</p>`;
         }
+
+        const zhBlock = seg.zh
+          ? `<div class="pl-10 pt-1">
+               <button type="button" onclick="toggleSegZh(${sIdx})" id="seg-zh-btn-${sIdx}" class="text-[11px] font-medium text-purple-400 hover:text-pink-600 transition">👁 顯示中文翻譯</button>
+               <p id="seg-zh-${sIdx}" class="hidden text-xs text-purple-700 mt-1 pt-1 border-t border-purple-100/80">${seg.zh}</p>
+             </div>`
+          : `<div class="pl-10 pt-1">
+               <button type="button" onclick="fetchSegZh(${sIdx})" id="seg-zh-btn-${sIdx}" class="text-[11px] font-medium text-purple-400 hover:text-pink-600 transition">✨ AI 翻譯此句</button>
+               <p id="seg-zh-${sIdx}" class="hidden text-xs text-purple-700 mt-1 pt-1 border-t border-purple-100/80"></p>
+             </div>`;
+
         return `
           <div id="seg-card-${sIdx}" data-seg-idx="${sIdx}" class="lune-card rounded-2xl p-3.5 transition space-y-1.5">
             <div class="flex items-start gap-2.5">
               <button type="button" onclick="startArticleFrom(${sIdx})" class="shrink-0 mt-0.5 w-8 h-8 rounded-full bg-purple-100 hover:bg-pink-500 hover:text-white text-violet-900 flex items-center justify-center text-xs font-bold shadow-sm transition" title="從此句開始朗讀">▶</button>
               <div class="flex-1 min-w-0">${contentHTML}</div>
             </div>
-            ${seg.zh ? `<p class="text-xs text-purple-600 pl-10 pt-1 border-t border-purple-100/80">${seg.zh}</p>` : ''}
+            ${zhBlock}
           </div>`;
       }).join('');
       updateTTSPlayerUI();
@@ -1719,7 +1787,6 @@
     window.selectAiMode = function(mode) { document.querySelectorAll('.ai-mode-btn').forEach(b => b.className = `ai-mode-btn py-2 rounded-xl transition ${b.dataset.aimode === mode ? 'font-bold bg-white text-violet-900 shadow-sm' : 'font-medium text-purple-700'}`); ['random', 'word', 'topic'].forEach(m => document.getElementById(`ai-panel-${m}`).classList.toggle('hidden', m !== mode)); };
     document.querySelectorAll('.ai-mode-btn').forEach(b => b.onclick = () => selectAiMode(b.dataset.aimode));
 
-    // ✅ 三語專屬完整變化／句型公式規則
     function getFullFormsRule(lang) {
       if (lang === 'ja') {
         return '如果這個字是「動詞」，forms 陣列請務必完整列出所有 14 種核心活用變化：ます形、て形、た形、ない形、なかった形、可能形、意向形、仮定形(ば)、命令形、禁止形、受身形(被動)、使役形、使役受身形、たい形，每個變化都要附 1 句自然例句與中文翻譯；如果是名詞或形容詞，列出常用變化或搭配即可。';
