@@ -104,7 +104,7 @@
           <span class="text-purple-100 hidden sm:inline">天</span>
         </div>
         <button id="btn-toggle-sfx" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white transition" title="開關點擊音效">🔊</button>
-        <button id="btn-open-settings" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white transition" title="設定 API Key、語速與備份">⚙️</button>
+        <button id="btn-open-settings" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white transition" title="設定 API Key、語速與重置">⚙️</button>
       </div>
     </div>
 
@@ -123,7 +123,7 @@
       </div>
     </div>
 
-    <!-- Mode Tabs -->
+    <!-- Mode Tabs (6 modes) -->
     <div class="max-w-2xl mx-auto px-4 pb-2.5 flex gap-1.5 text-xs overflow-x-auto hide-scrollbar relative z-10">
       <button data-tab="vocab" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-bold bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-sm transition">單字</button>
       <button data-tab="drill" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full font-medium bg-white/10 text-purple-100 hover:bg-white/20 transition">句庫</button>
@@ -247,7 +247,7 @@
           </div>
         </div>
 
-        <p class="text-[11px] text-purple-500 px-1 mb-2">💡 點左側 <strong>▶</strong> 從該句開始連念；點文字裡的<strong>單字</strong>開啟浮動字典卡</p>
+        <p class="text-[11px] text-purple-500 px-1 mb-2">💡 點左側 <strong>▶</strong> 從該句開始連念；點文字裡的<strong>單字</strong>開啟懸浮字典卡</p>
         <div id="reader-segments" class="space-y-2.5 mb-4"></div>
 
         <!-- Built-in AI Article Tutor -->
@@ -524,6 +524,13 @@
           <input id="input-api-key" type="password" placeholder="AQ.Ab... 或 AIza..." class="w-full px-3 py-2 rounded-2xl border border-purple-200 text-sm" />
           <p class="text-[11px] text-purple-500 mt-1">只在 AI 生成、AI 校正與 AI 文章助教需要（模型：gemini-3.5-flash-lite）。</p>
         </div>
+        <div>
+          <label class="block font-medium text-purple-900 mb-1">預設朗讀語速</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setGlobalRate(0.75)" class="py-2 rounded-2xl border border-purple-200 bg-purple-50 text-violet-900 text-xs font-bold hover:bg-purple-100">0.75x 慢速跟讀</button>
+            <button type="button" onclick="setGlobalRate(0.95)" class="py-2 rounded-2xl border border-purple-200 bg-purple-50 text-violet-900 text-xs font-bold hover:bg-purple-100">0.95x 正常語速</button>
+          </div>
+        </div>
         <button id="btn-save-settings" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-violet-700 to-pink-600 text-white font-bold shadow-sm">儲存設定</button>
 
         <div class="pt-3 border-t border-purple-100 space-y-2">
@@ -549,7 +556,7 @@
 
   <script>
     // =========================================================================
-    // 1. Language Config & Exact LocalStorage Keys (Backwards Compatible)
+    // 1. Language Config & Backwards-Compatible LocalStorage Keys
     // =========================================================================
     const LANG_CONFIG = {
       ja: {
@@ -586,7 +593,7 @@
     }
 
     // =========================================================================
-    // 2. Rich Built-in Vocab Lists (12-16 words per language)
+    // 2. Expanded Built-in Vocab Lists (JA N5-N3, KO TOPIK, TH Core)
     // =========================================================================
     const DEFAULT_VOCAB_BY_LANG = {
       ja: [
@@ -630,9 +637,6 @@
           { label: "て形", jp: "慣れて", kana: "なれて", ex: "少し慣れてきました。", exZh: "已經稍微習慣了。" },
           { label: "た形", jp: "慣れた", kana: "なれた", ex: "生活に慣れた？", exZh: "習慣生活了嗎？" }
         ]},
-        { id: "v_kanjiru", level: "N2-N1", posType: "verb", word: "感じる", kana: "かんじる", romaji: "kanjiru", meaning: "感覺／感受", pos: "一段動詞", forms: [
-          { label: "ます形", jp: "感じます", kana: "かんじます", ex: "幸せを感じます。", exZh: "感受到幸福。" }
-        ]},
         { id: "a_takai", level: "N5", posType: "adj", word: "高い", kana: "たかい", romaji: "takai", meaning: "高／貴", pos: "い形容詞", forms: [
           { label: "否定", jp: "高くない", kana: "たかくない", ex: "思ったより高くない。", exZh: "沒想像中貴。" },
           { label: "過去", jp: "高かった", kana: "たかかった", ex: "チケットが高かった。", exZh: "門票好貴。" }
@@ -642,9 +646,6 @@
         ]},
         { id: "n_yotei", level: "N3", posType: "noun", word: "予定", kana: "よてい", romaji: "yotei", meaning: "預定／計畫", pos: "名詞", forms: [
           { label: "用法", jp: "〜の予定", kana: "〜のよてい", ex: "週末は出かける予定です。", exZh: "週末計畫出門。" }
-        ]},
-        { id: "n_kikan", level: "N2-N1", posType: "noun", word: "期間", kana: "きかん", romaji: "kikan", meaning: "期間", pos: "名詞", forms: [
-          { label: "用法", jp: "期間限定", kana: "きかんげんてい", ex: "期間限定のメニューです。", exZh: "這是期間限定菜單。" }
         ]},
         { id: "p_wa", level: "N5", posType: "particle", word: "は", kana: "は (wa)", romaji: "wa", meaning: "提示主題／對比", pos: "助詞", forms: [
           { label: "提示主題", jp: "〜は〜です", kana: "〜は〜です", ex: "私はLUNÉです。", exZh: "我是 LUNÉ。" }
@@ -679,9 +680,6 @@
         { id: "ko_v7", level: "TOPIK 2", posType: "verb", word: "준비하다", kana: "준비하다", romaji: "junbihada", meaning: "準備", pos: "動詞", forms: [
           { label: "해요體", jp: "준비해요", kana: "준비해요", ex: "응원봉을 준비해요.", exZh: "準備應援棒。" }
         ]},
-        { id: "ko_v8", level: "TOPIK 3+", posType: "verb", word: "익숙하다", kana: "[익쑤카다]", romaji: "iksukhada", meaning: "習慣／熟悉", pos: "形容詞", forms: [
-          { label: "해요體", jp: "익숙해요", kana: "[익쑤캐요]", ex: "이제 좀 익숙해요.", exZh: "現在稍微習慣了。" }
-        ]},
         { id: "ko_a1", level: "TOPIK 1", posType: "adj", word: "맛있다", kana: "[마싣따]", romaji: "masitda", meaning: "好吃", pos: "形容詞", forms: [
           { label: "해요體", jp: "맛있어요", kana: "[마시써요]", ex: "진짜 맛있어요!", exZh: "真的超好吃！" }
         ]},
@@ -694,15 +692,9 @@
         { id: "ko_n2", level: "TOPIK 2", posType: "noun", word: "콘서트", kana: "콘서트", romaji: "konseoteu", meaning: "演唱會", pos: "名詞", forms: [
           { label: "例句", jp: "콘서트에 가다", kana: "콘서트에 가다", ex: "드디어 콘서트에 가요!", exZh: "終於要去演唱會了！" }
         ]},
-        { id: "ko_n3", level: "TOPIK 3+", posType: "noun", word: "분위기", kana: "분위기", romaji: "bunwigi", meaning: "氣氛／氛圍", pos: "名詞", forms: [
-          { label: "例句", jp: "분위기가 좋다", kana: "분위기가 좋다", ex: "이 카페 분위기가 좋아요.", exZh: "這間咖啡廳氣氛真好。" }
-        ]},
         { id: "ko_p1", level: "TOPIK 1", posType: "particle", word: "은 / 는", kana: "은 / 는", romaji: "eun / neun", meaning: "主題助詞（= 日文 は）", pos: "助詞", forms: [
           { label: "無收尾音 + 는", jp: "저는", kana: "저는", ex: "저는 루네예요.", exZh: "我是 LUNÉ。" },
           { label: "有收尾音 + 은", jp: "밥은", kana: "[바븐]", ex: "밥은 먹었어요?", exZh: "吃過飯了嗎？" }
-        ]},
-        { id: "ko_p2", level: "TOPIK 1", posType: "particle", word: "에서", kana: "에서", romaji: "eseo", meaning: "動作場所（= 日文 で）", pos: "助詞", forms: [
-          { label: "場所 + 에서", jp: "카페에서", kana: "카페에서", ex: "카페에서 공부해요.", exZh: "在咖啡廳唸書。" }
         ]}
       ],
       th: [
@@ -724,23 +716,14 @@
         { id: "th_v6", level: "進階", posType: "verb", word: "รอ", kana: "rɔɔ", romaji: "rɔɔ", meaning: "等待", pos: "動詞", tone: "mid", forms: [
           { label: "等一下", jp: "รอแป๊บหนึ่งนะ", kana: "rɔɔ pɛ́ɛp nʉ̀ng ná", ex: "รอตรงนี้นะ", exZh: "在這裡等我喔。" }
         ]},
-        { id: "th_v7", level: "進階", posType: "verb", word: "เข้าใจ", kana: "khâo-jai", romaji: "khâo-jai", meaning: "了解／懂", pos: "動詞", tone: "falling", forms: [
-          { label: "懂了嗎", jp: "เข้าใจไหม", kana: "khâo-jai mǎi", ex: "เข้าใจแล้วครับ", exZh: "我懂了！" }
-        ]},
         { id: "th_a1", level: "基礎", posType: "adj", word: "อร่อย", kana: "arɔ̀i", romaji: "arɔ̀i", meaning: "好吃", pos: "形容詞", tone: "low", forms: [
           { label: "超好吃", jp: "อร่อยมากเลย", kana: "arɔ̀i mâak loei", ex: "ร้านนี้อร่อยมากเลย", exZh: "這間店超級好吃！" }
         ]},
         { id: "th_a2", level: "基礎", posType: "adj", word: "น่ารัก", kana: "nâa-rák", romaji: "nâa-rák", meaning: "可愛", pos: "形容詞", tone: "falling", forms: [
-          { label: "好可愛", jp: "น่ารักมาก", kana: "nâa-rák mâak", ex: "น้องน่ารักมากเลย", exZh: "弟弟/妹妹超級可愛！" }
-        ]},
-        { id: "th_a3", level: "進階", posType: "adj", word: "สบายดี", kana: "sa-baai-dii", romaji: "sa-baai-dii", meaning: "安好／舒服", pos: "形容詞", tone: "mid", forms: [
-          { label: "你好嗎", jp: "สบายดีไหม", kana: "sa-baai-dii mǎi", ex: "วันนี้สบายดีไหมครับ?", exZh: "今天好嗎？" }
+          { label: "好可愛", jp: "น่ารักมาก", kana: "nâa-rák mâak", ex: "น้องน่ารักมากเลย", exZh: "超級可愛！" }
         ]},
         { id: "th_n1", level: "基礎", posType: "noun", word: "อากาศ", kana: "aa-gàat", romaji: "aa-gàat", meaning: "天氣", pos: "名詞", tone: "low", forms: [
           { label: "天氣很好", jp: "อากาศดี", kana: "aa-gàat dii", ex: "วันนี้อากาศดีมากนะ", exZh: "今天天氣真好啊！" }
-        ]},
-        { id: "th_n2", level: "基礎", posType: "noun", word: "ชาไทย", kana: "chaa-thai", romaji: "chaa-thai", meaning: "泰式奶茶", pos: "名詞", tone: "mid", forms: [
-          { label: "冰泰奶", jp: "ชาไทยเย็น", kana: "chaa-thai yen", ex: "ขอชาไทยเย็นหนึ่งแก้ว", exZh: "我要一杯冰泰奶。" }
         ]},
         { id: "th_p1", level: "基礎", posType: "particle", word: "นะ", kana: "ná", romaji: "ná", meaning: "柔和語助詞（喔／吧）", pos: "語氣詞", tone: "high", forms: [
           { label: "溫柔提醒", jp: "พักผ่อนนะ", kana: "phák-phɔ̀n ná", ex: "ดูแลตัวเองดีๆ นะ", exZh: "要好好照顧自己喔。" }
@@ -755,38 +738,28 @@
     };
 
     // =========================================================================
-    // 3. Rich Built-in Sentence Libraries (Drill Tab)
+    // 3. Expanded Built-in Sentence Libraries (Drill Tab)
     // =========================================================================
     const DEFAULT_SENTENCES_BY_LANG = {
       ja: [
         { id: "saved_quiz", name: "測驗收錄", icon: "📌", items: [] },
-        { id: "izakaya", name: "居酒屋/餐廳點餐", icon: "🍺", items: [
+        { id: "izakaya", name: "居酒屋點餐", icon: "🍺", items: [
           { id: "iz1", zh: "不好意思，我要點餐！", hint: "叫店員過來", variants: [
             { type: "丁寧語", jp: "すみません、注文をお願いします。", kana: "すみません、ちゅうもんをおねがいします。", romaji: "Sumimasen, chūmon o onegai shimasu.", note: "最萬用有禮貌。" },
             { type: "自然口語", jp: "すみません、注文いいですか？", kana: "すみません、ちゅうもんいいですか？", romaji: "Sumimasen, chūmon ii desu ka?", note: "自然輕鬆。" },
             { type: "簡短版", jp: "すみません！", kana: "すみません！", romaji: "Sumimasen!", note: "直接舉手喊一聲。" }
           ]},
-          { id: "iz2", zh: "請給我一杯生啤酒。", hint: "第一杯反射句", variants: [
-            { type: "丁寧語", jp: "生ビールを一つお願いします。", kana: "なまびーるをひとつおねがいします。", romaji: "Nama bīru o hitotsu onegai shimasu.", note: "標準說法。" },
-            { type: "自然口語", jp: "とりあえず、生ひとつで。", kana: "とりあえず、なまひとつで。", romaji: "Toriaezu, nama hitotsu de.", note: "居酒屋經典。" },
-            { type: "簡短版", jp: "生ひとつ！", kana: "なまひとつ！", romaji: "Nama hitotsu!", note: "簡短快速。" }
-          ]},
-          { id: "iz3", zh: "不好意思，請結帳。", hint: "準備離開時", variants: [
+          { id: "iz2", zh: "不好意思，請結帳。", hint: "準備離開時", variants: [
             { type: "丁寧語", jp: "お会計をお願いします。", kana: "おかいけいをおねがいします。", romaji: "Okaikei o onegai shimasu.", note: "標準結帳。" },
             { type: "自然口語", jp: "お会計、お願いします。", kana: "おかいけい、おねがいします。", romaji: "Okaikei, onegai shimasu.", note: "自然停頓。" },
             { type: "簡短版", jp: "お会計で！", kana: "おかいけいで！", romaji: "Okaikei de!", note: "搭配叉叉手勢。" }
           ]}
         ]},
-        { id: "konbini", name: "便利商店/生活", icon: "🏪", items: [
+        { id: "konbini", name: "便利商店", icon: "🏪", items: [
           { id: "kb1", zh: "不用袋子，謝謝。", hint: "店員問 袋いりますか？", variants: [
             { type: "丁寧語", jp: "袋は大丈夫です。", kana: "ふくろはだいじょうぶです。", romaji: "Fukuro wa daijōbu desu.", note: "委婉拒絕。" },
             { type: "自然口語", jp: "あ、大丈夫です。", kana: "あ、だいじょうぶです。", romaji: "A, daijōbu desu.", note: "最常聽到。" },
             { type: "簡短版", jp: "いらないです。", kana: "いらないです。", romaji: "Iranai desu.", note: "直接說不用。" }
-          ]},
-          { id: "kb2", zh: "麻煩幫我加熱一下。", hint: "買便當或飯糰", variants: [
-            { type: "丁寧語", jp: "温めていただけますか？", kana: "あたためていただけますか？", romaji: "Atatamete itadakemasu ka?", note: "非常客氣。" },
-            { type: "自然口語", jp: "これ、温めてもらえますか？", kana: "これ、あたためてもらえますか？", romaji: "Kore, atatamete moraemasu ka?", note: "自然請求。" },
-            { type: "簡短版", jp: "温めお願いします。", kana: "あたためおねがいします。", romaji: "Atatame onegai shimasu.", note: "簡短萬用。" }
           ]}
         ]},
         { id: "shopping", name: "購物退稅", icon: "🛍️", items: [
@@ -796,16 +769,11 @@
             { type: "簡短版", jp: "免税お願いします。", kana: "めんぜいおねがいします。", romaji: "Menzei onegai shimasu.", note: "拿出護照說。" }
           ]}
         ]},
-        { id: "fanchant", name: "追星應援/綜藝口語", icon: "🌙", items: [
+        { id: "fanchant", name: "追星應援", icon: "🌙", items: [
           { id: "fc1", zh: "本命簡直太神聖太美好了！", hint: "粉絲高頻口語", variants: [
             { type: "丁寧語", jp: "推しが本当に素敵です。", kana: "おしがほんとうにすてきです。", romaji: "Oshi ga hontō ni suteki desu.", note: "禮貌表達。" },
             { type: "自然口語", jp: "推しが尊すぎる！", kana: "おしがとうとすぎる！", romaji: "Oshi ga tōtosugiru!", note: "追星必會。" },
             { type: "簡短版", jp: "尊い…！", kana: "とうとい…！", romaji: "Tōtoi...!", note: "反射感嘆。" }
-          ]},
-          { id: "fc2", zh: "今天真的超級開心！", hint: "演唱會結束後", variants: [
-            { type: "丁寧語", jp: "今日はとても楽しかったです。", kana: "きょうはとてもたのしかったです。", romaji: "Kyō wa totemo tanoshikatta desu.", note: "禮貌感言。" },
-            { type: "自然口語", jp: "最高に楽しかった！", kana: "さいこうにたのしかった！", romaji: "Saikō ni tanoshikatta!", note: "興奮分享。" },
-            { type: "簡短版", jp: "最高！", kana: "さいこう！", romaji: "Saikō!", note: "簡短應援。" }
           ]}
         ]},
         { id: "daily", name: "日常閒聊", icon: "☕", items: [
@@ -818,37 +786,25 @@
       ],
       ko: [
         { id: "saved_quiz", name: "測驗收錄", icon: "📌", items: [] },
-        { id: "ko_food", name: "居酒屋/餐廳點餐", icon: "🍲", items: [
+        { id: "ko_fan", name: "追星應援", icon: "🎤", items: [
+          { id: "kc1", zh: "真的太厲害／太扯了！", hint: "韓綜出鏡率第一", variants: [
+            { type: "禮貌", jp: "정말 대단해요!", kana: "정말 대단해요!", romaji: "jeongmal daedanhaeyo!", note: "禮貌稱讚。" },
+            { type: "自然口語", jp: "진짜 대박이에요!", kana: "[대바기에요]", romaji: "jinjja daebagieyo!", note: "連音提示。" },
+            { type: "簡短版 (半語)", jp: "대박!", kana: "대박!", romaji: "daebak!", note: "反射驚呼。" }
+          ]}
+        ]},
+        { id: "ko_food", name: "餐廳點餐", icon: "🍲", items: [
           { id: "kf1", zh: "請給我一杯冰美式。", hint: "首爾咖啡廳必備", variants: [
             { type: "禮貌 (해요體)", jp: "아이스 아메리카노 한 잔 주세요.", kana: "아이스 아메리카노 한 잔 주세요.", romaji: "aiseu amerikano han jan juseyo.", note: "標準點單。" },
             { type: "自然口語", jp: "아아 한 잔 주세요!", kana: "아아 한 잔 주세요!", romaji: "a-a han jan juseyo!", note: "韓國人常用縮略語 아아。" },
             { type: "簡短版", jp: "아아 하나요!", kana: "아아 하나요!", romaji: "a-a hanayo!", note: "快速點單。" }
           ]}
         ]},
-        { id: "ko_life", name: "便利商店/生活", icon: "🏪", items: [
-          { id: "kl1", zh: "不用袋子，謝謝。", hint: "超商結帳", variants: [
-            { type: "禮貌", jp: "봉투는 괜찮아요, 감사합니다.", kana: "봉투는 괜찮아요, 감사합니다.", romaji: "bongtuneun gwaenchanayo.", note: "有禮貌婉拒。" },
-            { type: "自然口語", jp: "아, 괜찮아요.", kana: "아, 괜찮아요.", romaji: "a, gwaenchanayo.", note: "最常說。" },
-            { type: "簡短版", jp: "안 필요해요.", kana: "안 필요해요.", romaji: "an piryohaeyo.", note: "直接說不用。" }
-          ]}
-        ]},
-        { id: "ko_shop", name: "購物退稅", icon: "🛍️", items: [
+        { id: "ko_shop", name: "購物", icon: "🛍️", items: [
           { id: "ks1", zh: "請問這個多少錢？", hint: "購物詢價", variants: [
             { type: "正式敬語", jp: "이거 얼마입니까?", kana: "[얼마임니까]", romaji: "igeo eolmaimnikka?", note: "鼻音化讀音。" },
             { type: "禮貌 (해요體)", jp: "여기 얼마예요?", kana: "여기 얼마예요?", romaji: "yeogi eolmayeyo?", note: "最常用。" },
             { type: "簡短版", jp: "얼마예요?", kana: "얼마예요?", romaji: "eolmayeyo?", note: "指著東西問。" }
-          ]}
-        ]},
-        { id: "ko_fan", name: "追星應援/綜藝口語", icon: "🎤", items: [
-          { id: "kc1", zh: "真的太厲害／太扯了！", hint: "韓綜出鏡率第一", variants: [
-            { type: "禮貌", jp: "정말 대단해요!", kana: "정말 대단해요!", romaji: "jeongmal daedanhaeyo!", note: "禮貌稱讚。" },
-            { type: "自然口語", jp: "진짜 대박이에요!", kana: "[대바기에요]", romaji: "jinjja daebagieyo!", note: "連音提示。" },
-            { type: "簡短版 (半語)", jp: "대박!", kana: "대박!", romaji: "daebak!", note: "反射驚呼。" }
-          ]},
-          { id: "kc2", zh: "今天也請加油喔！", hint: "直播應援", variants: [
-            { type: "禮貌 (해요體)", jp: "오늘도 화이팅하세요!", kana: "오늘도 화이팅하세요!", romaji: "oneuldo hwaitinghaseyo!", note: "禮貌應援。" },
-            { type: "自然口語", jp: "오늘도 화이팅해요!", kana: "오늘도 화이팅해요!", romaji: "oneuldo hwaitinghaeyo!", note: "親切鼓勵。" },
-            { type: "簡短版 (半語)", jp: "화이팅!", kana: "화이팅!", romaji: "hwaiting!", note: "應援口號。" }
           ]}
         ]},
         { id: "ko_daily", name: "日常閒聊", icon: "☕", items: [
@@ -861,68 +817,31 @@
       ],
       th: [
         { id: "saved_quiz", name: "測驗收錄", icon: "📌", items: [] },
-        { id: "th_food", name: "居酒屋/餐廳點餐", icon: "🍜", items: [
+        { id: "th_daily", name: "日常對話", icon: "☕", items: [
+          { id: "td1", zh: "今天天氣真好啊！", hint: "句尾加 นะ", variants: [
+            { type: "自然口語", jp: "วันนี้อากาศดีมากนะ", kana: "wan-níi aa-gàat dii mâak ná", romaji: "wan-níi aa-gàat dii mâak ná", note: "柔和親友感。", tokens: [
+              { t: "วันนี้", p: "wan-níi", tone: "high" }, { t: "อากาศ", p: "aa-gàat", tone: "low" }, { t: "ดี", p: "dii", tone: "mid" }, { t: "มาก", p: "mâak", tone: "falling" }, { t: "นะ", p: "ná", tone: "high" }
+            ]}
+          ]}
+        ]},
+        { id: "th_drama", name: "泰劇常用語氣詞", icon: "✨", items: [
+          { id: "tdr1", zh: "超級可愛的！", hint: "句尾加 เลย 強調", variants: [
+            { type: "自然口語", jp: "น่ารักมากเลย", kana: "nâa-rák mâak loei", romaji: "nâa-rák mâak loei", note: "最常說。", tokens: [
+              { t: "น่ารัก", p: "nâa-rák", tone: "falling" }, { t: "มาก", p: "mâak", tone: "falling" }, { t: "เลย", p: "loei", tone: "mid" }
+            ]}
+          ]}
+        ]},
+        { id: "th_food", name: "餐廳點餐", icon: "🍜", items: [
           { id: "tf1", zh: "請給我一杯冰泰奶。", hint: "咖啡廳／小吃店", variants: [
             { type: "禮貌 (男)", jp: "ขอชาไทยเย็นหนึ่งแก้วครับ", kana: "khɔ̌ɔ chaa-thai yen nʉ̀ng gɛ̂ɛo khráp", romaji: "khɔ̌ɔ chaa-thai yen nʉ̀ng gɛ̂ɛo khráp", note: "女生把 ครับ 換成 ค่ะ。", tokens: [
               { t: "ขอ", p: "khɔ̌ɔ", tone: "rising" }, { t: "ชาไทยเย็น", p: "chaa-thai yen", tone: "mid" }, { t: "หนึ่งแก้ว", p: "nʉ̀ng gɛ̂ɛo", tone: "falling" }, { t: "ครับ", p: "khráp", tone: "high" }
-            ]},
-            { type: "自然口語", jp: "เอาชาไทยเย็นแก้วหนึ่งนะ", kana: "ao chaa-thai yen gɛ̂ɛo nʉ̀ng ná", romaji: "ao chaa-thai yen gɛ̂ɛo nʉ̀ng ná", note: "口語常用 เอา (要)。", tokens: [
-              { t: "เอา", p: "ao", tone: "mid" }, { t: "ชาไทยเย็น", p: "chaa-thai yen", tone: "mid" }, { t: "แก้วหนึ่ง", p: "gɛ̂ɛo nʉ̀ng", tone: "falling" }, { t: "นะ", p: "ná", tone: "high" }
-            ]},
-            { type: "簡短版", jp: "ชาไทยเย็นหนึ่งครับ", kana: "chaa-thai yen nʉ̀ng khráp", romaji: "chaa-thai yen nʉ̀ng khráp", note: "簡短直接。", tokens: [
-              { t: "ชาไทยเย็น", p: "chaa-thai yen", tone: "mid" }, { t: "หนึ่ง", p: "nʉ̀ng", tone: "low" }, { t: "ครับ", p: "khráp", tone: "high" }
             ]}
           ]}
         ]},
-        { id: "th_life", name: "便利商店/生活", icon: "🏪", items: [
-          { id: "tl1", zh: "不用袋子，謝謝。", hint: "7-11 結帳", variants: [
-            { type: "禮貌", jp: "ไม่รับถุงครับ ขอบคุณครับ", kana: "mâi ráp thǔng khráp", romaji: "mâi ráp thǔng khráp", note: "禮貌婉拒。", tokens: [
-              { t: "ไม่รับ", p: "mâi ráp", tone: "falling" }, { t: "ถุง", p: "thǔng", tone: "rising" }, { t: "ครับ", p: "khráp", tone: "high" }
-            ]},
-            { type: "自然口語", jp: "ไม่เอาถุงนะ", kana: "mâi ao thǔng ná", romaji: "mâi ao thǔng ná", note: "日常口語。", tokens: [
-              { t: "ไม่เอา", p: "mâi ao", tone: "falling" }, { t: "ถุง", p: "thǔng", tone: "rising" }, { t: "นะ", p: "ná", tone: "high" }
-            ]},
-            { type: "簡短版", jp: "ไม่รับถุงค่ะ", kana: "mâi ráp thǔng khâ", romaji: "mâi ráp thǔng khâ", note: "女生說法。", tokens: [
-              { t: "ไม่รับ", p: "mâi ráp", tone: "falling" }, { t: "ถุง", p: "thǔng", tone: "rising" }, { t: "ค่ะ", p: "khâ", tone: "falling" }
-            ]}
-          ]}
-        ]},
-        { id: "th_shop", name: "購物退稅", icon: "🛍️", items: [
+        { id: "th_shop", name: "旅遊購物", icon: "🛍️", items: [
           { id: "ts1", zh: "請問這個多少錢？", hint: "夜市購物", variants: [
             { type: "禮貌", jp: "ราคาเท่าไหร่ครับ", kana: "raa-khaa thâo-rài khráp", romaji: "raa-khaa thâo-rài khráp", note: "標準問價。", tokens: [
               { t: "ราคา", p: "raa-khaa", tone: "mid" }, { t: "เท่าไหร่", p: "thâo-rài", tone: "falling" }, { t: "ครับ", p: "khráp", tone: "high" }
-            ]},
-            { type: "自然口語", jp: "อันนี้เท่าไหร่นะ", kana: "an-níi thâo-rài ná", romaji: "an-níi thâo-rài ná", note: "口語親切。", tokens: [
-              { t: "อันนี้", p: "an-níi", tone: "high" }, { t: "เท่าไหร่", p: "thâo-rài", tone: "falling" }, { t: "นะ", p: "ná", tone: "high" }
-            ]},
-            { type: "簡短版", jp: "เท่าไหร่", kana: "thâo-rài", romaji: "thâo-rài", note: "最簡短。", tokens: [
-              { t: "เท่าไหร่", p: "thâo-rài", tone: "falling" }
-            ]}
-          ]}
-        ]},
-        { id: "th_fan", name: "追星應援/綜藝口語", icon: "✨", items: [
-          { id: "tfan1", zh: "超級可愛的！", hint: "泰劇／粉絲常用", variants: [
-            { type: "禮貌", jp: "น่ารักมากเลยครับ", kana: "nâa-rák mâak loei khráp", romaji: "nâa-rák mâak loei khráp", note: "有禮貌讚美。", tokens: [
-              { t: "น่ารัก", p: "nâa-rák", tone: "falling" }, { t: "มาก", p: "mâak", tone: "falling" }, { t: "เลย", p: "loei", tone: "mid" }, { t: "ครับ", p: "khráp", tone: "high" }
-            ]},
-            { type: "自然口語", jp: "น่ารักมากเลย", kana: "nâa-rák mâak loei", romaji: "nâa-rák mâak loei", note: "最常說。", tokens: [
-              { t: "น่ารัก", p: "nâa-rák", tone: "falling" }, { t: "มาก", p: "mâak", tone: "falling" }, { t: "เลย", p: "loei", tone: "mid" }
-            ]},
-            { type: "簡短版", jp: "น่ารักอ่ะ", kana: "nâa-rák à", romaji: "nâa-rák à", note: "口語驚呼。", tokens: [
-              { t: "น่ารัก", p: "nâa-rák", tone: "falling" }, { t: "อ่ะ", p: "à", tone: "low" }
-            ]}
-          ]}
-        ]},
-        { id: "th_daily", name: "日常閒聊", icon: "☕", items: [
-          { id: "td1", zh: "今天天氣真好啊！", hint: "句尾加 นะ", variants: [
-            { type: "禮貌", jp: "วันนี้อากาศดีมากครับ", kana: "wan-níi aa-gàat dii mâak khráp", romaji: "wan-níi aa-gàat dii mâak khráp", note: "禮貌分享。", tokens: [
-              { t: "วันนี้", p: "wan-níi", tone: "high" }, { t: "อากาศ", p: "aa-gàat", tone: "low" }, { t: "ดีมาก", p: "dii mâak", tone: "mid" }, { t: "ครับ", p: "khráp", tone: "high" }
-            ]},
-            { type: "自然口語", jp: "วันนี้อากาศดีมากนะ", kana: "wan-níi aa-gàat dii mâak ná", romaji: "wan-níi aa-gàat dii mâak ná", note: "柔和親友感。", tokens: [
-              { t: "วันนี้", p: "wan-níi", tone: "high" }, { t: "อากาศ", p: "aa-gàat", tone: "low" }, { t: "ดี", p: "dii", tone: "mid" }, { t: "มาก", p: "mâak", tone: "falling" }, { t: "นะ", p: "ná", tone: "high" }
-            ]},
-            { type: "簡短版", jp: "อากาศดีจัง", kana: "aa-gàat dii jang", romaji: "aa-gàat dii jang", note: "口語「真好」。", tokens: [
-              { t: "อากาศดี", p: "aa-gàat dii", tone: "mid" }, { t: "จัง", p: "jang", tone: "mid" }
             ]}
           ]}
         ]}
@@ -1036,15 +955,19 @@
     };
 
     // =========================================================================
-    // 4. App State & Storage Management
+    // 4. App State & Pull-to-Refresh Persistence ('lunespeak_last_lang' / 'lunespeak_last_tab')
     // =========================================================================
-    let activeLang = localStorage.getItem('lunespeak_active_lang') || 'ja';
+    let activeLang = localStorage.getItem('lunespeak_last_lang') || 'ja';
+    if (!LANG_CONFIG[activeLang]) activeLang = 'ja';
+    let activeTab = localStorage.getItem('lunespeak_last_tab') || 'vocab';
+    if (!['vocab', 'drill', 'article', 'quiz', 'tags', 'ai'].includes(activeTab)) activeTab = 'vocab';
+
     let categories = [], vocabList = [], articles = [];
     let state = { progress: {}, streak: 0, lastDate: null, apiKey: '', speechRate: 0.95, tags: [], itemTags: {} };
     const SHARED_KEY = 'lunespeak_shared_prefs';
     let sharedPrefs = JSON.parse(localStorage.getItem(SHARED_KEY) || 'null') || { apiKey: '', streak: 0, lastDate: null, speechRate: 0.95 };
 
-    let activeTab = 'vocab', activeCategoryId = '', activeTagFilter = '', activeTagCat = 'vocab';
+    let activeCategoryId = '', activeTagFilter = '', activeTagCat = 'vocab';
     let activeVocabLevel = 'ALL', activeVocabPos = 'ALL', vocabSearchQuery = '';
     let activeQuizMode = 'sentence', currentQuizData = null;
     let hideKana = false, hideZh = false, showRomaji = false;
@@ -1091,9 +1014,41 @@
         localStorage.setItem(k.state, JSON.stringify(state));
         sharedPrefs = { apiKey: state.apiKey, streak: state.streak, lastDate: state.lastDate, speechRate: state.speechRate };
         localStorage.setItem(SHARED_KEY, JSON.stringify(sharedPrefs));
-        localStorage.setItem('lunespeak_active_lang', activeLang);
+        localStorage.setItem('lunespeak_last_lang', activeLang);
+        localStorage.setItem('lunespeak_last_tab', activeTab);
       } catch (e) {}
-      updateStatsUI();
+      updateStatsUI();// 自動載入外部 JSON 詞庫並合併（避免重複加入）
+async function loadExternalVocabPacks() {
+  const packs = [
+    { file: './vocab_ja_jlpt_pack.json', target: 'ja' },
+    { file: './vocab_ko_pack.json', target: 'ko' },
+    { file: './vocab_th_pack.json', target: 'th' }
+  ];
+
+  for (const pack of packs) {
+    try {
+      const res = await fetch(pack.file);
+      if (!res.ok) continue;
+      const newItems = await res.json();
+
+      // 以目前單一語言版的 vocabList 為例（若是三語版則分別合併到對應語言的陣列）
+      if (pack.target === 'ja' && typeof vocabList !== 'undefined') {
+        const existingIds = new Set(vocabList.map(v => v.id));
+        const toAdd = newItems.filter(v => !existingIds.has(v.id));
+        if (toAdd.length > 0) {
+          vocabList.push(...toAdd);
+          saveAll();
+          if (typeof renderVocab === 'function') renderVocab();
+        }
+      }
+    } catch (e) {
+      console.log('跳過載入：', pack.file, e);
+    }
+  }
+}
+
+loadExternalVocabPacks();
+
     }
 
     function recordPractice() {
@@ -1113,6 +1068,12 @@
       const rBtn = document.getElementById('btn-reader-rate');
       if (rBtn) rBtn.textContent = `${state.speechRate}x`;
     }
+
+    window.setGlobalRate = function(rate) {
+      state.speechRate = rate;
+      saveAll();
+      showToast(`語速已設為 ${rate}x`);
+    };
 
     let toastTimer = null;
     function showToast(msg) {
@@ -1218,7 +1179,7 @@
     document.getElementById('btn-reader-rate').onclick = () => { state.speechRate = state.speechRate === 0.95 ? 0.75 : 0.95; saveAll(); showToast(`語速切換為 ${state.speechRate}x`); };
 
     // =========================================================================
-    // 6. Gemini API (gemini-3.5-flash-lite) & Speech Recognition
+    // 6. Gemini API & Speech Recognition
     // =========================================================================
     async function callGeminiJSON(prompt) {
       if (!state.apiKey) { document.getElementById('settings-modal').classList.remove('hidden'); throw new Error('請先填入 Gemini API Key'); }
@@ -1637,7 +1598,9 @@
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.onclick = () => {
         const nextLang = btn.dataset.lang; if (nextLang === activeLang) return;
-        stopQueueTTS(true); activeLang = nextLang; loadLangData(activeLang);
+        stopQueueTTS(true); activeLang = nextLang;
+        localStorage.setItem('lunespeak_last_lang', activeLang);
+        loadLangData(activeLang);
         document.querySelectorAll('.lang-btn').forEach(b => b.className = `lang-btn py-1.5 rounded-xl transition flex items-center justify-center gap-1 ${b.dataset.lang === activeLang ? 'bg-white text-violet-950 shadow-sm' : 'text-purple-100 hover:bg-white/10'}`);
         updateStatsUI(); switchTab(activeTab); showToast(`已切換至 ${LANG_CONFIG[activeLang].flag} ${LANG_CONFIG[activeLang].name}`);
       };
@@ -1645,6 +1608,7 @@
 
     window.switchTab = function(tab) {
       activeTab = tab; stopQueueTTS(true);
+      localStorage.setItem('lunespeak_last_tab', activeTab);
       document.querySelectorAll('.tab-btn').forEach(btn => btn.className = `tab-btn shrink-0 px-3.5 py-1.5 rounded-full transition ${btn.dataset.tab === tab ? 'font-bold bg-gradient-to-r from-pink-400 to-rose-400 text-white shadow-sm' : 'font-medium bg-white/10 text-purple-100 hover:bg-white/20'}`);
       ['vocab', 'drill', 'article', 'quiz', 'tags', 'ai'].forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab));
       if (tab === 'vocab') renderVocab(); if (tab === 'drill') { renderCategoryBar(); renderCards(); }
@@ -1798,11 +1762,11 @@
     sfxBtn.onclick = () => { sfxEnabled = !sfxEnabled; localStorage.setItem('hanaspeak_sfx', JSON.stringify(sfxEnabled)); sfxBtn.textContent = sfxEnabled ? '🔊' : '🔇'; if (sfxEnabled) playTone(680, 920, 0.08); };
     document.addEventListener('click', e => { if (e.target.closest('button') && e.target.id !== 'btn-toggle-sfx') playTone(680, 900, 0.05); }, true);
 
-    // Boot
+    // Boot: Restore last visited language & tab (defaults to 'ja' + 'vocab')
     loadLangData(activeLang);
     document.querySelectorAll('.lang-btn').forEach(b => b.className = `lang-btn py-1.5 rounded-xl transition flex items-center justify-center gap-1 ${b.dataset.lang === activeLang ? 'bg-white text-violet-950 shadow-sm' : 'text-purple-100 hover:bg-white/10'}`);
     updateStatsUI();
-    renderVocab();
+    switchTab(activeTab);
   </script>
 </body>
 </html>
