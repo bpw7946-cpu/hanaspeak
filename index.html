@@ -167,6 +167,27 @@
           <p class="text-[11px] text-purple-500 mb-3">💡 點擊任何日文單字，下方會滑出重點字典卡</p>
           <div id="reader-tokens" class="text-base leading-[2.2] tracking-wide jp-font flex flex-wrap gap-x-0.5 gap-y-1.5 items-baseline"></div>
         </div>
+
+        <!-- 🤖 AI 文章助教 (內建 Gemini 對話解析) -->
+        <div class="lune-card rounded-3xl p-4 mt-4">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-violet-950 flex items-center gap-1.5">🤖 AI 文章助教 <span class="text-[10px] font-normal text-purple-500">（自動結合這篇文章解答）</span></h3>
+            <button id="btn-art-ai-clear" class="text-[11px] text-purple-400 hover:text-purple-700">清空紀錄</button>
+          </div>
+          <!-- 快捷提問按鈕 -->
+          <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-2 mb-2 text-[11px]">
+            <button onclick="askArticleAI('請幫我把這篇文章自然地翻譯成繁體中文')" class="shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-violet-800 border border-purple-200 hover:bg-purple-100">📝 全文翻譯</button>
+            <button onclick="askArticleAI('請幫我整理這篇文章最重要的 2～3 個文法重點')" class="shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-violet-800 border border-purple-200 hover:bg-purple-100">💡 文法重點</button>
+            <button onclick="askArticleAI('這篇文章的語氣是偏禮貌、日常口語還是書面語？')" class="shrink-0 px-2.5 py-1 rounded-full bg-purple-50 text-violet-800 border border-purple-200 hover:bg-purple-100">🗣️ 語氣分析</button>
+          </div>
+          <!-- 對話紀錄 -->
+          <div id="art-ai-chat-log" class="space-y-2.5 max-h-72 overflow-y-auto mb-3 pr-1 text-xs"></div>
+          <!-- 輸入框 -->
+          <div class="flex gap-2">
+            <input id="art-ai-input" type="text" placeholder="針對這篇文章發問（如：為什麼這裡用で？）" class="flex-1 px-3 py-2 rounded-2xl border border-purple-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-pink-400" />
+            <button id="btn-art-ai-send" class="shrink-0 px-3.5 py-2 rounded-2xl bg-gradient-to-r from-violet-600 to-pink-500 text-white text-xs font-bold shadow-sm hover:opacity-95">送出</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -409,6 +430,9 @@
         </button>
         <button id="btn-pop-ai-add-vocab" class="hidden flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-pink-500 to-violet-500 text-white text-xs font-bold shadow hover:opacity-95 transition">
           ✨ 請 AI 補進字典（產生變形與例句）
+        </button>
+        <button id="btn-pop-ask-ai" class="flex-1 py-2.5 rounded-2xl bg-purple-100 text-violet-900 border border-purple-200 text-xs font-bold hover:bg-purple-200 transition">
+          ❓ 問 AI 這裡怎麼用
         </button>
       </div>
       <p id="pop-status" class="text-xs text-center text-purple-600 mt-2 min-h-[16px]"></p>
@@ -1714,6 +1738,107 @@ ${content}`;
       }
     };
 
+
+
+    // ======= 🤖 AI 文章助教 (內建 Gemini 對話) =======
+    async function callGeminiText(prompt) {
+      if (!state.apiKey) {
+        document.getElementById('settings-modal').classList.remove('hidden');
+        throw new Error('請先填入 Gemini API Key');
+      }
+      const key = state.apiKey.trim();
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }]
+        })
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        const msg = errData.error?.message || `HTTP ${res.status}`;
+        throw new Error(`API 錯誤 (${res.status})：${msg}`);
+      }
+      const data = await res.json();
+      return data.candidates[0].content.parts[0].text;
+    }
+
+    function appendArtChatMsg(role, text) {
+      const log = document.getElementById('art-ai-chat-log');
+      if (!log) return;
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        div.innerHTML = `<div class="max-w-[85%] px-3 py-2 rounded-2xl rounded-tr-sm bg-violet-900 text-white leading-relaxed whitespace-pre-wrap">${text}</div>`;
+      } else {
+        div.className = 'flex justify-start';
+        const formatted = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        div.innerHTML = `<div class="max-w-[92%] px-3 py-2 rounded-2xl rounded-tl-sm bg-purple-50 border border-purple-200 text-violet-950 leading-relaxed whitespace-pre-wrap">${formatted}</div>`;
+      }
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      return div;
+    }
+
+    window.askArticleAI = async function(question) {
+      const art = articles.find(a => a.id === currentArticleId);
+      if (!art || !question.trim()) return;
+      const q = question.trim();
+      appendArtChatMsg('user', q);
+      const loadingDiv = appendArtChatMsg('ai', '✨ 正在閱讀文章並整理說明...');
+      try {
+        const prompt = `你是親切的日文老師，正在陪學生閱讀這篇日文文章：
+「${art.raw}」
+
+學生的問題是：「${q}」
+請結合這篇文章的上下文，用繁體中文簡潔、清楚、好懂地回答，必要時舉例說明。`;
+        const reply = await callGeminiText(prompt);
+        loadingDiv.querySelector('div').innerHTML = reply.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        sfxSparkle();
+      } catch (err) {
+        loadingDiv.querySelector('div').textContent = '❌ ' + err.message;
+      }
+    };
+
+    const artAiSendBtn = document.getElementById('btn-art-ai-send');
+    if (artAiSendBtn) {
+      artAiSendBtn.onclick = () => {
+        const inp = document.getElementById('art-ai-input');
+        const q = inp.value.trim();
+        if (!q) return;
+        inp.value = '';
+        askArticleAI(q);
+      };
+    }
+
+    const artAiInput = document.getElementById('art-ai-input');
+    if (artAiInput) {
+      artAiInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          artAiSendBtn.click();
+        }
+      });
+    }
+
+    const artAiClearBtn = document.getElementById('btn-art-ai-clear');
+    if (artAiClearBtn) {
+      artAiClearBtn.onclick = () => {
+        const log = document.getElementById('art-ai-chat-log');
+        if (log) log.innerHTML = '';
+      };
+    }
+
+    const popAskAiBtn = document.getElementById('btn-pop-ask-ai');
+    if (popAskAiBtn) {
+      popAskAiBtn.onclick = () => {
+        if (!currentPopupToken) return;
+        const t = currentPopupToken.t;
+        const b = currentPopupToken.b || t;
+        document.getElementById('word-popup-backdrop').classList.add('hidden');
+        askArticleAI(`請問文章裡的「${t}」（原形：${b}）在這裡為什麼會這樣使用？意思跟用法是什麼？`);
+      };
+    }
 
     // ======= 手機側滑返回手勢支援 (History API / popstate) =======
     function pushNavState(stateName) {
